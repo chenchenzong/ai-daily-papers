@@ -3,7 +3,7 @@
     {
       "date": "2026-12-13",
       "headline": "选哪些样本、怎么算标注成本、拿到标签后怎么训练？",
-      "paper_count": 12
+      "paper_count": 18
     },
     {
       "date": "2026-12-12",
@@ -14,57 +14,9 @@
   "edition": {
     "curatedIntro": true,
     "date": "2026-12-13",
-    "generatedAt": "2026-12-13T04:23:09Z",
+    "generatedAt": "2026-12-13T05:30:48Z",
     "headline": "选哪些样本、怎么算标注成本、拿到标签后怎么训练？",
     "papers": [
-      {
-        "abstract": "Online active learning on imbalanced and drifting streams needs to adapt from scarce supervision that it selects itself. Selectively acquired labels may not reflect the stream's class composition, and realized annotation counts can deviate from nominal budgets. The first distorts what the learner adapts to, and the second lets equal nominal budgets hide unequal label use. We present ReHedge, a replay-enhanced Hedge system that couples predictor adaptation, budget settlement, and label acquisition in one strict prequential loop. Specifically, its multi-depth Hedge learner aggregates classifiers attached at successive network depths and performs one bounded, class-balanced replay update per purchased label. Token-gated settlement charges initialization and keeps realized label use within one label of the target on every sample path. A complementary acquisition rule tracks cumulative class composition with candidate-level inverse propensity weights and raises its exploration floor as estimated imbalance grows. Evaluated on 14 streams against six baselines at four budgets, ReHedge attains the highest mean Macro-F1 and AUC at the two main budgets, with margins of at least 2.7 and 4.2 percentage points over the strongest baseline for each metric. Ablations indicate that most of these gains stem from multi-depth aggregation and balanced replay, with smaller acquisition effects concentrated on ranking quality and class-composition tracking. Cost audits reveal substantial deviations from nominal budgets in several baselines, while matched-cost reruns retain ReHedge's advantage, supporting joint reporting of performance and realized annotation cost.",
-        "analysisStatus": "human-reviewed",
-        "authors": [
-          "Haopeng Duan",
-          "Hang Zhang",
-          "Jibing Wu",
-          "Mao Wang",
-          "Yanmin Li",
-          "Lihua Liu",
-          "Hongbin Huang"
-        ],
-        "codeUrl": null,
-        "date": "2026-12-08",
-        "dateType": "arXiv 首次提交",
-        "hasMoreAuthors": false,
-        "id": "arxiv-2612.13138",
-        "paperUrl": "https://arxiv.org/abs/2612.13138",
-        "pdfUrl": "https://arxiv.org/pdf/2612.13138",
-        "priority": "focus",
-        "publicationNote": "按 arXiv 版本收录",
-        "readBasis": "abstract",
-        "readingHint": "核查训练、回放和查询各自消耗的标签是否被统一计费；不要只比较名义查询比例。",
-        "relevance": "与你关注的预算分配、类别不平衡及鲁棒主动学习相关。其标注成本核算方式，以及将查询收益和训练收益分开验证的设计值得参考。",
-        "score": 9.5,
-        "sources": [
-          "https://arxiv.org/abs/2612.13138"
-        ],
-        "summary": "面向类别不平衡且分布漂移的数据流，ReHedge 将预测器集成、类别平衡回放和样本查询结合，并核算实际标注次数。论文区分训练机制和查询策略的贡献，讨论相同名义预算下真实标签使用量可能不同的问题。",
-        "tags": [
-          "主动学习",
-          "分布漂移",
-          "标注成本"
-        ],
-        "title": "ReHedge: Replay-Enhanced Hedge for Active Learning Under Audited Annotation Budgets on Imbalanced Drifting Streams",
-        "titleZh": "主动学习比较，要核对实际使用了多少标签",
-        "topic": "active",
-        "updatedAt": "2026-12-08T13:11:41Z",
-        "venue": {
-          "evidence": "arxiv-comment",
-          "name": "AAAI",
-          "rank": "CCF A",
-          "rankUrl": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
-          "status": "accepted",
-          "url": "https://arxiv.org/abs/2612.13138",
-          "year": 2027
-        }
-      },
       {
         "abstract": "Federated active learning (FAL) reduces annotation costs by selectively labeling data distributed across clients. However, under global class imbalance, the class proportions in the aggregate labeled data may differ substantially from those desired for evaluation (target prior), limiting the global model's performance. Existing FAL methods mainly improve sample acquisition, leaving this mismatch insufficiently addressed during local training. Sharpness-aware minimization (SAM) offers a promising foundation for local training by seeking parameters whose loss remains low under nearby perturbations. Yet, its empirical-gradient perturbation does not explicitly account for the mismatch between global labeled and target class priors. To address this limitation, we propose FalOTS, a target-aware SAM optimizer for local training within FAL loop. At each acquisition phase, FalOTS constructs class weights from the ratio between the target prior and current global labeled prior. It computes a target-aware gradient on each labeled mini-batch and adds its normalized orthogonal residual to SAM perturbation. This correction preserves SAM empirical-gradient component while adding a complementary direction. The subsequent descent step uses the original unweighted loss. Our analysis characterizes the correction's geometric properties and provides sufficient conditions for a lower target risk after one update than SAM. FalOTS improves global model accuracy under limited labeling budgets, outperforming FAL baselines using SGD- and SAM-based optimizers across diverse benchmarks and settings.",
         "analysisStatus": "human-reviewed",
@@ -90,7 +42,7 @@
         "readBasis": "abstract",
         "readingHint": "重点核查目标先验的可获得性、类统计的通信要求，以及相同查询策略下优化器的独立增益。以上为基于摘要的阅读建议。",
         "relevance": "与 FAIRFAL 及你当前的全局类别不平衡研究直接相关。可以比较预算分配、样本查询和训练阶段先验校正各自解决的问题。",
-        "score": 9.5,
+        "score": 12.0,
         "sources": [
           "https://arxiv.org/abs/2612.12503"
         ],
@@ -104,6 +56,493 @@
         "titleZh": "全局类别不平衡，也需要训练阶段的校正",
         "topic": "federated",
         "updatedAt": "2026-12-08T05:33:36Z"
+      },
+      {
+        "abstract": "Online active learning on imbalanced and drifting streams needs to adapt from scarce supervision that it selects itself. Selectively acquired labels may not reflect the stream's class composition, and realized annotation counts can deviate from nominal budgets. The first distorts what the learner adapts to, and the second lets equal nominal budgets hide unequal label use. We present ReHedge, a replay-enhanced Hedge system that couples predictor adaptation, budget settlement, and label acquisition in one strict prequential loop. Specifically, its multi-depth Hedge learner aggregates classifiers attached at successive network depths and performs one bounded, class-balanced replay update per purchased label. Token-gated settlement charges initialization and keeps realized label use within one label of the target on every sample path. A complementary acquisition rule tracks cumulative class composition with candidate-level inverse propensity weights and raises its exploration floor as estimated imbalance grows. Evaluated on 14 streams against six baselines at four budgets, ReHedge attains the highest mean Macro-F1 and AUC at the two main budgets, with margins of at least 2.7 and 4.2 percentage points over the strongest baseline for each metric. Ablations indicate that most of these gains stem from multi-depth aggregation and balanced replay, with smaller acquisition effects concentrated on ranking quality and class-composition tracking. Cost audits reveal substantial deviations from nominal budgets in several baselines, while matched-cost reruns retain ReHedge's advantage, supporting joint reporting of performance and realized annotation cost.",
+        "analysisStatus": "human-reviewed",
+        "authors": [
+          "Haopeng Duan",
+          "Hang Zhang",
+          "Jibing Wu",
+          "Mao Wang",
+          "Yanmin Li",
+          "Lihua Liu",
+          "Hongbin Huang"
+        ],
+        "codeUrl": null,
+        "date": "2026-12-08",
+        "dateType": "arXiv 首次提交",
+        "hasMoreAuthors": false,
+        "id": "arxiv-2612.13138",
+        "paperUrl": "https://arxiv.org/abs/2612.13138",
+        "pdfUrl": "https://arxiv.org/pdf/2612.13138",
+        "priority": "focus",
+        "publicationNote": "按 arXiv 版本收录",
+        "readBasis": "abstract",
+        "readingHint": "核查训练、回放和查询各自消耗的标签是否被统一计费；不要只比较名义查询比例。",
+        "relevance": "与你关注的预算分配、类别不平衡及鲁棒主动学习相关。其标注成本核算方式，以及将查询收益和训练收益分开验证的设计值得参考。",
+        "score": 10.0,
+        "sources": [
+          "https://arxiv.org/abs/2612.13138"
+        ],
+        "summary": "面向类别不平衡且分布漂移的数据流，ReHedge 将预测器集成、类别平衡回放和样本查询结合，并核算实际标注次数。论文区分训练机制和查询策略的贡献，讨论相同名义预算下真实标签使用量可能不同的问题。",
+        "tags": [
+          "主动学习",
+          "分布漂移",
+          "标注成本"
+        ],
+        "title": "ReHedge: Replay-Enhanced Hedge for Active Learning Under Audited Annotation Budgets on Imbalanced Drifting Streams",
+        "titleZh": "主动学习比较，要核对实际使用了多少标签",
+        "topic": "active",
+        "updatedAt": "2026-12-08T13:11:41Z",
+        "venue": {
+          "evidence": "arxiv-comment",
+          "name": "AAAI",
+          "rank": "CCF A",
+          "rankUrl": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+          "status": "accepted",
+          "url": "https://arxiv.org/abs/2612.13138",
+          "year": 2027
+        }
+      },
+      {
+        "abstract": "Learning with noisy labels (LNL) aims to recover clean-label patterns from corrupted supervision, and it largely relies on the early-learning effect, where deep networks tend to fit clean and simple patterns before gradually memorizing noise. However, existing methods mainly exploit the early-learning effect at the classifier output (e.g., loss/confidence) or the feature representation layer, while overlooking the rest of the network's ability to distinguish clean data from noisy data. Motivated by this limitation, we propose NOVA, a neuron-centric framework that audits the early-learning effect at the neuron/channel granularity. To efficiently extract early-learning information across the entire network, NOVA extends neuron-importance propagation to noisy supervision and derives a conditional upper bound on the approximation error induced by noisy-label importance estimation under fixed layer-wise neuron budgets. Moreover, we introduce a hierarchical monotone dynamic programming strategy to allocate layer-wise selection quotas, enabling robust sample discrimination from informative neurons and redundant neurons. Extensive experiments show that NOVA selects more clean samples and improves accuracy, demonstrating its ability to effectively mine implicit early-learning effects in deep networks.",
+        "analysisModel": "OpenAI Codex",
+        "analysisStatus": "ai-enriched",
+        "analysisUpdatedAt": "2026-12-09T02:03:19Z",
+        "authors": [
+          "Ruiyi Su",
+          "Yuanzhuo Xu",
+          "Pengfei Sun",
+          "Liwei Jing",
+          "Kejiang Xiao",
+          "Steve Drew",
+          "Xiaoguang Niu"
+        ],
+        "codeUrl": null,
+        "date": "2026-12-09",
+        "dateType": "arXiv 首次提交",
+        "hasMoreAuthors": false,
+        "id": "arxiv-2612.14176",
+        "paperUrl": "https://arxiv.org/abs/2612.14176",
+        "pdfUrl": "https://arxiv.org/pdf/2612.14176",
+        "priority": "explore",
+        "publicationNote": "arXiv 预印本 · 本期由 Codex 根据公开摘要整理，未核对全文",
+        "readBasis": "abstract",
+        "readingHint": "在相同筛选比例下，与仅看损失或置信度相比，NOVA 会不会误删更多标注正确的少数类样本？",
+        "relevance": "可把不同网络层的早期学习信号用于错标复核，尤其关注高损失样本中哪些只是难学，哪些可能真的标错了。",
+        "score": 9.0,
+        "sources": [
+          "https://arxiv.org/abs/2612.14176"
+        ],
+        "summary": "深度网络往往先学到简单、干净的模式，随后逐渐记住噪声。NOVA 将神经元重要性传播扩展到含噪监督，用分层单调动态规划分配各层筛选名额，结合信息丰富与冗余神经元的信号辨别样本。作者报告选出了更多干净样本，分类准确率也有所提高。",
+        "tags": [
+          "噪声标签",
+          "早期学习",
+          "样本筛选",
+          "神经元重要性"
+        ],
+        "title": "NOVA: Neural Observation for Informative-Redundant View Auditing in Learning with Noisy Labels",
+        "titleZh": "NOVA：从神经元和通道的早期学习信号中辨别噪声标签",
+        "topic": "noise",
+        "updatedAt": "2026-12-09T02:03:19Z",
+        "venue": {
+          "evidence": "arxiv-comment",
+          "name": "AAAI",
+          "rank": "CCF A",
+          "rankUrl": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+          "status": "accepted",
+          "url": "https://arxiv.org/abs/2612.14176",
+          "year": 2027
+        }
+      },
+      {
+        "abstract": "Large language models (LLMs) have shown strong in-context learning (ICL) abilities, but their performance remains limited in annotation-scarce classification tasks with large and fine-grained label spaces. Existing ICL methods mainly focus on demonstration retrieval while treating prediction over the full label space as a single-stage decision process. As the label space grows, this formulation introduces excessive label competition and makes fine-grained semantic distinctions increasingly difficult. In this paper, we propose LEAP, a Label-Efficient Evidence-Augmented Prompting framework for annotation-scarce large-label-space ICL. We reformulate this ICL task as a two-stage semantic reasoning problem. Instead of directly predicting labels from the entire label space, LEAP first localizes a compact candidate label set and then performs semantic boundary refinement within the reduced search space. In the first stage, a Query-Label Matching Retriever (QLMR) scores query-label pairs to recall a compact candidate label set with high gold-label coverage. Then, LEAP performs ICL within the recalled label space using demonstrations and label cards as label-level evidence for fine-grained discrimination. Experiments on seven datasets ranging from 28 to 451 labels and eight LLMs show that the accuracy of LEAP consistently outperforms the strongest baselines by 1.79%--3.52%. Extensive analyses further verify the complementary roles of candidate label localization and semantic boundary refinement, validating the effectiveness of the proposed two-stage reasoning framework.",
+        "analysisModel": "OpenAI Codex",
+        "analysisStatus": "ai-enriched",
+        "analysisUpdatedAt": "2026-12-08T08:17:02Z",
+        "authors": [
+          "Ruixuan Sun",
+          "Fausto Giunchiglia",
+          "Yingji Li",
+          "Rui Song",
+          "Hao Xu"
+        ],
+        "codeUrl": null,
+        "date": "2026-12-08",
+        "dateType": "arXiv 首次提交",
+        "hasMoreAuthors": false,
+        "id": "arxiv-2612.12709",
+        "paperUrl": "https://arxiv.org/abs/2612.12709",
+        "pdfUrl": "https://arxiv.org/pdf/2612.12709",
+        "priority": "explore",
+        "publicationNote": "arXiv 预印本 · 本期由 Codex 根据公开摘要整理，未核对全文",
+        "readBasis": "abstract",
+        "readingHint": "缩小候选集时，稀有类别的召回率下降多少，第二阶段的判别收益能否抵消漏召回造成的损失？",
+        "relevance": "可把标注错误分成两类，一类是正确标签没被召回，另一类是候选标签难以区分。两类错误或许需要不同的人工查询策略。",
+        "score": 9.0,
+        "sources": [
+          "https://arxiv.org/abs/2612.12709"
+        ],
+        "summary": "LEAP 将大标签空间下的上下文学习分为两步。检索器先对输入与标签逐对打分，召回少量候选类别，再用示例和标签说明卡区分语义相近的类别。作者在七个数据集、八个大模型上评估，类别数从 28 到 451，报告准确率较最强基线提高 1.79% 至 3.52%。",
+        "tags": [
+          "上下文学习",
+          "候选标签",
+          "细粒度分类",
+          "少标注学习"
+        ],
+        "title": "LEAP: Label-Efficient Evidence-Augmented Prompting for Annotation-Scarce Large-Label-Space In-Context Learning",
+        "titleZh": "LEAP：标注少、类别多时，先缩小候选范围再区分相近标签",
+        "topic": "foundation",
+        "updatedAt": "2026-12-08T08:17:02Z",
+        "venue": {
+          "evidence": "arxiv-comment",
+          "name": "AAAI",
+          "rank": "CCF A",
+          "rankUrl": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+          "status": "accepted",
+          "url": "https://arxiv.org/abs/2612.12709",
+          "year": 2027
+        }
+      },
+      {
+        "abstract": "As a key form of human--AI collaboration, human--AI aggregation combines human and AI predictions to improve the reliability of final decisions. Existing aggregation methods incorporate sample features and combine human predictions with AI predictive distributions to produce joint predictive distributions. However, they typically represent human predictions as deterministic hard labels, causing a mismatch between the confidence and accuracy of the joint predictions. This raises two challenges: (1) how to incorporate structured human uncertainty into aggregation, and (2) how to adaptively calibrate human--AI joint predictions across samples. To address these challenges, we propose CalibHAI, a calibrated human--AI aggregation framework that reduces calibration error through a novel aggregation module that leverages category-level human uncertainty. It further improves confidence calibration by rescaling the aggregated logits using an instance-dependent temperature constrained within a fixed range. Experiments on five classification datasets with real human annotations and one multimodal dataset with newly collected annotations show that, compared with advanced human--AI aggregation methods, CalibHAI consistently achieves higher accuracy and reduces expected calibration error by 22.0% on average.",
+        "analysisModel": "@cf/openai/gpt-oss-120b",
+        "analysisStatus": "ai-enriched",
+        "analysisUpdatedAt": "2026-12-07T03:42:04Z",
+        "authors": [
+          "Xuehan Zhao",
+          "Minhui Zhang",
+          "Jiaqi Liu",
+          "Zhiwen Yu"
+        ],
+        "codeUrl": null,
+        "date": "2026-12-07",
+        "dateType": "arXiv 首次提交",
+        "hasMoreAuthors": false,
+        "id": "arxiv-2612.10274",
+        "paperUrl": "https://arxiv.org/abs/2612.10274",
+        "pdfUrl": "https://arxiv.org/pdf/2612.10274",
+        "priority": "explore",
+        "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+        "readBasis": "abstract",
+        "readingHint": "文中如何具体获取并量化“类别层次的人类不确定性”，以及温度缩放的固定范围是如何设定的，需要在原文中核实。",
+        "relevance": "可将人类不确定性作为主动学习的选样信号：在预算受限的标注场景下，利用 CalibHAI 产生的高置信度联合预测挑选易于决策的样本，或利用低置信度样本进行重点标注；在联邦标注或跨组织协作时，可将该框架的温度约束视为标签鲁棒训练的正则项，以降低不同标注者间的校准差异。直接迁移时需保证有类别层级的人工不确定性输入；若仅有硬标签，则需额外收集置信度或概率分布信息。",
+        "score": 9.0,
+        "sources": [
+          "https://arxiv.org/abs/2612.10274"
+        ],
+        "summary": "本文在已有的人机聚合方法只使用硬标签的基础上，引入了类别层次的人类不确定性，并通过一个新颖的聚合模块将其融入联合预测分布；随后在聚合得到的 logits 上施加实例相关的温度缩放，温度值被约束在固定区间内，从而实现自适应校准。实验在五个含真实人工标注的分类数据集和一个新收集的多模态数据集上进行，对比多种先进的人机聚合方法，CalibHAI 在提升整体准确率的同时，将期望校准误差平均降低了约22.0百分点，证明了结构化人类不确定性和实例依赖温度缩放的有效性。适用条件为：分类任务、可获取类别层面的人工不确定性（如概率分布或置信度），以及需要在固定温度范围内进行校准的场景。",
+        "tags": [
+          "人机聚合",
+          "置信度校准",
+          "不确定性建模",
+          "主动学习选样",
+          "标签鲁棒性"
+        ],
+        "title": "CalibHAI: Uncertainty-Enhanced Human-AI Aggregation with Adaptive Calibration",
+        "titleZh": "CalibHAI：带结构化人类不确定性的自适应校准聚合框架",
+        "topic": "uncertainty",
+        "updatedAt": "2026-12-07T03:42:04Z"
+      },
+      {
+        "abstract": "Online judge systems (OJS) are efficient at verifying the functional correctness of student programs (i.e., whether they pass all test cases), but they often fall short in evaluating whether students have truly mastered the intended underlying knowledge. It is not uncommon for students to ``fool'' the system by using hard-coded answers or workaround strategies. Although instructors can manually identify such cases, the effort becomes unsustainable at scale due to the overwhelming volume of submissions. To address this challenge, we propose an automated knowledge annotation framework powered by large language models (LLMs) to annotate 43907 functionally correct submissions collected from 380 programming tasks. The framework follows a two-phase, dual-role process: LLMs first act as a teacher to assess whether each code submission demonstrates the targeted knowledge, and then as a reviewer to validate annotation consistency and, if necessary, trigger re-annotation. Experimental results, including manual inspection and fine-grained analysis of 289 accepted solutions from three representative tasks, confirm a widespread discrepancy between answer correctness and knowledge mastery: only 38.4% of the accepted solutions fully reflected the target knowledge. The structured annotation reports generated by our framework can help instructors identify group-level conceptual blind spots and detect frequent avoidance strategies, informing task redesign and improving alignment between instructional intent and task execution. Moreover, this approach contributes toward building a dual-dimensional evaluation paradigm in OJS, assessing both functional correctness and knowledge mastery, and offers a scalable tool for fine-grained diagnostic feedback in large-scale programming education. Our code and dataset will be publicly available.",
+        "analysisModel": "OpenAI Codex",
+        "analysisStatus": "ai-enriched",
+        "analysisUpdatedAt": "2026-12-10T01:05:38Z",
+        "authors": [
+          "Zhizezhang Gao",
+          "Jiaqi Liu",
+          "Shiming Chen",
+          "Yingzhi Zhang",
+          "Mohammed Saqr",
+          "Ahmed Tlili",
+          "Jun Feng"
+        ],
+        "codeUrl": null,
+        "date": "2026-12-10",
+        "dateType": "arXiv 首次提交",
+        "hasMoreAuthors": false,
+        "id": "arxiv-2612.15956",
+        "paperUrl": "https://arxiv.org/abs/2612.15956",
+        "pdfUrl": "https://arxiv.org/pdf/2612.15956",
+        "priority": "explore",
+        "publicationNote": "arXiv 预印本 · 本期由 Codex 根据公开摘要整理，未核对全文",
+        "readBasis": "abstract",
+        "readingHint": "38.4% 的统计分母具体是哪批提交，三道人工复核题能否覆盖其他题目中常见的解题策略？",
+        "relevance": "程序通过测试只能提供间接监督。可将自动评测与知识点判断不一致的样本优先送审，检验能否以较少人工标注发现标签偏差。",
+        "score": 8.0,
+        "sources": [
+          "https://arxiv.org/abs/2612.15956"
+        ],
+        "summary": "作者对 380 道编程题的 43,907 份通过测试的提交进行标注。大模型先扮演教师，判断代码是否体现目标知识点，再以复核者身份检查一致性，必要时重新标注。研究还人工细查了三道代表题的 289 份解答，并报告仅 38.4% 的通过解答充分体现了目标知识点。",
+        "tags": [
+          "大模型标注",
+          "标签复核",
+          "弱监督",
+          "知识诊断"
+        ],
+        "title": "Does Answer Correctness Mean Knowledge Mastery? LLMs-Assisted Code Annotation for Knowledge Diagnosis",
+        "titleZh": "代码通过测试，就说明掌握了知识点吗？用大模型标注解题过程",
+        "topic": "foundation",
+        "updatedAt": "2026-12-10T01:05:38Z"
+      },
+      {
+        "abstract": "We study active learning of an unknown function that satisfies a known linear differential equation. How can the equation guide where to observe function values? Can the equation reduce the number of value observations needed for a given prediction accuracy, and by how much? We consider physics-informed kernel methods (PIKS), which combine value observations with observations of a linear differential operator applied to the function. We propose A-PIKS, a two-phase greedy algorithm that selects points with the highest uncertainty. The first phase collects differential observations until differential uncertainty falls below a prescribed threshold. The second selects value observations using the differential data until value uncertainty falls below a prescribed threshold. In the noiseless setting, we prove finite termination. Under a reconstruction assumption, we derive bounds that quantify how both observation budgets reduce prediction uncertainty throughout the domain. For a fixed number of value observations, the bound eventually saturates as the number of differential observations increases. Explicit rates for periodic Sobolev kernels and numerical experiments illustrate these results. An incremental implementation reduces the computational cost of greedy sampling.",
+        "analysisModel": "OpenAI Codex",
+        "analysisStatus": "ai-enriched",
+        "analysisUpdatedAt": "2026-12-08T18:13:41Z",
+        "authors": [
+          "Hubert Leroux",
+          "Luc Brogat-Motte",
+          "Joachim Bona-Pellissier",
+          "Lorenzo Rosasco"
+        ],
+        "codeUrl": null,
+        "date": "2026-12-08",
+        "dateType": "arXiv 首次提交",
+        "hasMoreAuthors": false,
+        "id": "arxiv-2612.15598",
+        "paperUrl": "https://arxiv.org/abs/2612.15598",
+        "pdfUrl": "https://arxiv.org/pdf/2612.15598",
+        "priority": "explore",
+        "publicationNote": "arXiv 预印本 · 本期由 Codex 根据公开摘要整理，未核对全文",
+        "readBasis": "abstract",
+        "readingHint": "阶段切换阈值如何随两类观测的相对成本变化，观测含噪时还有哪些结论成立？",
+        "relevance": "这项工作给出了两种监督信号之间分配预算的思路。可以借鉴它的停止条件，研究何时应从廉价弱标注切换到人工精标。",
+        "score": 8.0,
+        "sources": [
+          "https://arxiv.org/abs/2612.15598"
+        ],
+        "summary": "对满足已知线性微分方程的未知函数，A-PIKS 先在微分观测最不确定处采样，达到阈值后再利用这些数据选择函数值观测点。作者证明算法在无噪声时有限步终止。在重构假设下，函数值观测数量固定时，增加微分观测对降低不确定性上界的作用最终趋于饱和。",
+        "tags": [
+          "主动学习",
+          "核方法",
+          "观测预算",
+          "物理约束"
+        ],
+        "title": "A-PIKS: Active Learning for Physics-Informed Kernel Methods",
+        "titleZh": "A-PIKS：已知微分方程时，如何主动选择函数观测点？",
+        "topic": "active",
+        "updatedAt": "2026-12-08T18:13:41Z"
+      },
+      {
+        "abstract": "Open World Object Detection (OWOD) requires a detector to recognize known categories, detect unknown objects, and incrementally learn new classes. Recent work such as OW-OVD adapts a pre-trained Vision-Language Object Detector (VLOD) to OWOD through fine-tuning. However, this approach demands costly backpropagation and often degrades the detector's own zero-shot performance on known categories, calling into question whether training is necessary. In this paper, we propose CAVE (Clustering in Attribute-Visual Embedding space), a training-free framework that adapts a VLOD to OWOD without any parameter updates. From a single forward pass, CAVE collects visual and attribute statistics for each class via von Mises-Fisher-based clustering, along with attribute co-occurrence patterns, without any gradient computation. At inference, for known-class detection, CAVE fuses the original VLOD's text-based scores with the MAS (Mixture-Aggregate Score) derived from the collected statistics, while for unknown discovery, it uses the AOS (Attribute Objectness Score), which combines superclass responses with attribute co-occurrence patterns. Experiments on M-OWODB show that CAVE outperforms OW-OVD (+16.2 known-class mAP at Task 4 and +28.0 average unknown recall), while surpassing the zero-shot VLOD across all incremental tasks (+1.3 known-class mAP at Task 4).",
+        "analysisModel": "OpenAI Codex",
+        "analysisStatus": "ai-enriched",
+        "analysisUpdatedAt": "2026-12-08T05:29:37Z",
+        "authors": [
+          "Jun-Woo Heo",
+          "Chang-Sik Woo",
+          "Gyeong-Moon Park"
+        ],
+        "codeUrl": null,
+        "date": "2026-12-08",
+        "dateType": "arXiv 首次提交",
+        "hasMoreAuthors": false,
+        "id": "arxiv-2612.12499",
+        "paperUrl": "https://arxiv.org/abs/2612.12499",
+        "pdfUrl": "https://arxiv.org/pdf/2612.12499",
+        "priority": "explore",
+        "publicationNote": "arXiv 预印本 · 本期由 Codex 根据公开摘要整理，未核对全文",
+        "readBasis": "abstract",
+        "readingHint": "提高未知类召回率时，已知目标被误判为未知的比例如何变化，各增量阶段是否使用相同阈值？",
+        "relevance": "可将未知目标分数用作开放集主动学习的候选筛选信号，观察它能否减少重复标注同类未知样本的开销。",
+        "score": 8.0,
+        "sources": [
+          "https://arxiv.org/abs/2612.12499"
+        ],
+        "summary": "CAVE 在一次前向传播中聚类视觉与属性特征，统计属性共现关系，全程无需更新模型参数。推理时融合文本和聚类分数识别已知类，结合上位类响应和属性共现发现未知目标。在 M-OWODB 上，相较 OW-OVD，第四阶段已知类 mAP 提升 16.2，平均未知类召回率提升 28.0。",
+        "tags": [
+          "开放世界",
+          "未知类发现",
+          "目标检测",
+          "视觉语言模型"
+        ],
+        "title": "Training-Free Open World Object Detection",
+        "titleZh": "CAVE：冻结视觉语言检测器，利用属性共现发现未知目标",
+        "topic": "openworld",
+        "updatedAt": "2026-12-08T05:29:37Z",
+        "venue": {
+          "evidence": "arxiv-comment",
+          "name": "NeurIPS",
+          "rank": "CCF A",
+          "rankUrl": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+          "status": "accepted",
+          "url": "https://arxiv.org/abs/2612.12499",
+          "year": 2026
+        }
+      },
+      {
+        "abstract": "Conformal prediction provides distribution-free risk control for open-ended large language model (LLM) generation, yet constructing a reliable prediction set depends on both how many candidate answers are sampled and how those candidates are pruned. Existing conformal wrappers either fix the sampling budget at a large constant, such as twenty generations per query, and calibrate a single output threshold, or decouple sampling and filtering across separate risk budgets over unclustered raw generations without joint cost optimization or an end-to-end PAC guarantee. Fixed-budget wrappers waste sampling compute and induce tail-cluster inflation that can enlarge prediction sets at high budgets. Bringing the sampling budget inside clustered calibration resolves this bottleneck, yet it breaks classical monotone risk control. We jointly calibrate the sampling budget and a continuous cluster-support threshold, making the compute resource to be minimized an explicit coordinate of the calibration grid. Across eight open-weight LLMs on TriviaQA and CoQA under two automatic admissibility oracles, the grid reveals asymmetric monotonicity: miscoverage risk is weakly monotone in the support threshold at any fixed budget, whereas increasing the budget induces frequent pointwise non-monotonic flips. We introduce TriCal, a dual-track framework that optimizes a configurable compute-and-size cost under a single target risk level alpha. TriCal-CRC adapts non-monotone stability-based risk control for empirical marginal risk, while TriCal-LTT applies a zero-split uniform exact Bretz graphical test for end-to-end finite-sample PAC certification with explicit abstention. Across 200 calibration-test splits, TriCal meets target set miscoverage while sharply reducing generations per query, avoiding unclustered set bloat, and improving PAC deployment and co-deployed efficiency over native baselines.",
+        "analysisModel": "@cf/openai/gpt-oss-120b",
+        "analysisStatus": "ai-enriched",
+        "analysisUpdatedAt": "2026-12-07T15:39:14Z",
+        "authors": [
+          "Zijun Jia",
+          "Yiyao Qian",
+          "Tianyi Zhou",
+          "Diyin Tang",
+          "Jinsong Yu",
+          "Zhiyuan Wang"
+        ],
+        "codeUrl": null,
+        "date": "2026-12-07",
+        "dateType": "arXiv 首次提交",
+        "hasMoreAuthors": false,
+        "id": "arxiv-2612.11321",
+        "paperUrl": "https://arxiv.org/abs/2612.11321",
+        "pdfUrl": "https://arxiv.org/pdf/2612.11321",
+        "priority": "focus",
+        "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+        "readBasis": "abstract",
+        "readingHint": "TriCal‑LTT 中零分割均匀 Bretz 图检验的具体实现细节以及放弃策略是如何定义的？",
+        "relevance": "可借用本文的采样预算作为主动学习或成本约束的选样信号，将其纳入标签预算优化；聚类支持阈值可作为置信度/可接受性信号用于标签复核或鲁棒训练的样本筛选。论文结果提供在给定误覆盖率 α 下的最小生成次数和预测集大小的联合优化方案，迁移时需保证生成候选能够有效聚类且风险度量可评估，方可直接复用其双轨校准网格和 PAC 证书机制。",
+        "score": 8.0,
+        "sources": [
+          "https://arxiv.org/abs/2612.11321"
+        ],
+        "summary": "本文在保持分布无关风险控制的前提下，改进大语言模型开放式生成的预测集。将采样预算与聚类支持阈值共同校准，使计算资源成为显式坐标，突破固定预算做法。提出双轨框架 TriCal：TriCal‑CRC 用非单调稳定性控制经验边际风险，TriCal‑LTT 采用零分割均匀 Bretz 检验实现有限样本 PAC 证书并允许放弃。实验在八种开源 LLM 的 TriviaQA 与 CoQA 上，跨 200 次划分，证实在满足目标误覆盖率 α 时显著降低每查询的生成次数，避免集合膨胀，提升 PAC 部署效率。适用于可聚类候选并具备风险度量的场景。",
+        "tags": [
+          "风险控制",
+          "大语言模型",
+          "采样预算",
+          "聚类",
+          "PAC 证书"
+        ],
+        "title": "TriCal: Joint Risk-Controlled Calibration of Sampling and Prediction Sets for Open-Ended Language Generation",
+        "titleZh": "TriCal：联合风险控制的采样与预测集校准",
+        "topic": "uncertainty",
+        "updatedAt": "2026-12-07T15:39:14Z"
+      },
+      {
+        "abstract": "Recognizing out-of-distribution (OOD) samples is critical for the real-world deployment of machine learning systems, yet current methods for OOD detection largely rely on hand-crafted heuristics that separate seen from unseen classes. In this paper, we take a different approach. Similar to weight space learning, which studies the common structure of neural networks by analyzing and leveraging their parameters, we hypothesize that neural networks also exhibit common structures in their full activation traces on both normal and OOD samples. To exploit this, we propose a new learning paradigm called activation space learning (ASL), which uses full activation traces of open-source neural networks as a data modality with the goal of modeling and understanding their structure. Building on this, we create ASL-OOD, a transformer model that operates on tokenized activations across layers to distinguish normal from abnormal behavior. In turn, this allows us to perform OOD detection for unseen models without access to their training data, which we evaluate against strong baselines across unseen random seeds, training datasets, architectures, and tasks, showing the strong performance and generalization of ASL-OOD. We will release our code.",
+        "analysisModel": "@cf/openai/gpt-oss-120b",
+        "analysisStatus": "ai-enriched",
+        "analysisUpdatedAt": "2026-12-07T15:30:18Z",
+        "authors": [
+          "Lars Doorenbos",
+          "Juergen Gall"
+        ],
+        "codeUrl": null,
+        "date": "2026-12-07",
+        "dateType": "arXiv 首次提交",
+        "hasMoreAuthors": false,
+        "id": "arxiv-2612.11303",
+        "paperUrl": "https://arxiv.org/abs/2612.11303",
+        "pdfUrl": "https://arxiv.org/pdf/2612.11303",
+        "priority": "focus",
+        "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+        "readBasis": "abstract",
+        "readingHint": "需核实Transformer对不同网络架构的激活序列是否真的具备跨模型的泛化能力，以及激活标记化过程是否会导致信息损失。",
+        "relevance": "可作为主动学习的选样信号：在标注预算受限时，先用ASL‑OOD筛除可能的分布外样本，减少无效标注成本；亦可用于开放集标注或联邦学习场景中，服务器在不访问本地训练数据的前提下评估模型输出的异常程度。适用边界在于需要访问模型的内部激活；对仅提供黑盒输出的模型不适用。若结合标签鲁棒训练，可在检测到OOD后采用噪声标签或自监督方式提升模型稳健性。",
+        "score": 8.0,
+        "sources": [
+          "https://arxiv.org/abs/2612.11303"
+        ],
+        "summary": "本文将传统的基于手工启发式的分布外（OOD）检测改为学习激活空间的方式。作者提出激活空间学习（ASL）概念，将开源神经网络在正常样本和OOD样本上的完整激活轨迹视为一种数据模态，进而构建基于Transformer的ASL‑OOD模型，对跨层激活进行标记化并学习其结构差异，以区分正常与异常行为。核心机制是利用全激活序列捕捉网络的共性结构，而不是依赖单一层或统计特征。实验据称在未见的随机种子、训练数据、网络架构和任务上均优于强基线，展示了对未知模型的检测能力。该方法的成立前提是能够获取目标模型的完整激活轨迹并进行合理的标记化处理。",
+        "tags": [
+          "激活空间学习",
+          "分布外检测",
+          "Transformer",
+          "开放集",
+          "主动学习"
+        ],
+        "title": "Activation Space Learning for Out-of-Distribution Detection",
+        "titleZh": "激活空间学习用于分布外检测",
+        "topic": "openworld",
+        "updatedAt": "2026-12-07T15:30:18Z"
+      },
+      {
+        "abstract": "LLM judges that label items in place of human annotators are usually weighted equally, or by their accuracy on a few hand-labeled items. We cast judge weighting as a portfolio problem. Each judge is an asset whose return on an item is its correctness (1 or 0) minus the chance level. We propose JudgeFolio, to our knowledge the first method that selects and weights LLM judges by maximizing the Sharpe ratio of this portfolio, whose denominator grows when judges err together. The mean and covariance of judge returns are poorly estimated from a few labeled items, so JudgeFolio takes a training prior for each from historical tasks. The skill prior transfers only the part of a judge's historical accuracy not explained by agreement with the judges' majority vote; the correlation prior is the average correlation of judge returns. Both carry less weight as more items are labeled. JudgeFolio-1 is a simplified version with closed-form weights from first moments. With 30 frontier LLM judges, 197 training tasks, and 35 test tasks from 32 new data sources, the median Sharpe gain of both versions over equal weights, one-coin, the best single judge, and Dawid-Skene is positive at every labeling budget, and significant except against one-coin (JudgeFolio-1 significant at 17 of 19, JudgeFolio at 5). With 100 labeled items, JudgeFolio lowers the weighted-majority error rate by 11.5% relative to equal weights. Its aggregated labels then rank models at a Kendall correlation of 0.639 with the true ranking, against 0.310 for equal weights. JudgeFolio-1 matches one-coin in median Sharpe at 5, 10, and 20 labeled items with 38-43% fewer labels. With up to 50 labeled items the two versions are close; with 200 or more, JudgeFolio is significantly higher.",
+        "analysisModel": "@cf/openai/gpt-oss-120b",
+        "analysisStatus": "ai-enriched",
+        "analysisUpdatedAt": "2026-12-07T12:22:23Z",
+        "authors": [
+          "Chao Li",
+          "Yong Guan",
+          "Yingying Yu",
+          "Zhiyang Wang"
+        ],
+        "codeUrl": null,
+        "date": "2026-12-07",
+        "dateType": "arXiv 首次提交",
+        "hasMoreAuthors": false,
+        "id": "arxiv-2612.10937",
+        "paperUrl": "https://arxiv.org/abs/2612.10937",
+        "pdfUrl": "https://arxiv.org/pdf/2612.10937",
+        "priority": "focus",
+        "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+        "readBasis": "abstract",
+        "readingHint": "论文中如何具体计算并更新技能先验和相关性先验，尤其在新任务与历史任务相似度低时的鲁棒性如何保证？",
+        "relevance": "可将JudgeFolio的权重作为主动学习的选样信号——在加权后方差大的实例对应评审意见分歧，适合作为不确定性采样；在预算约束（如每轮仅可标注10‑20条）下，使用该权重可在少量标注下获得更可靠的聚合标签；在联邦或众包标注场景中，可通过共享历史任务统计构建先验，实现跨任务的鲁棒训练；若已有Dawid‑Skene或多数投票的基线，可直接在其上叠加JudgeFolio的权重层以提升标签质量。迁移设想：在无历史任务的全新领域，仅使用多数投票的相关性先验，仍可提供方差惩罚，适用边界为先验信息足够代表新任务的相似度。",
+        "score": 8.0,
+        "sources": [
+          "https://arxiv.org/abs/2612.10937"
+        ],
+        "summary": "本文将LLM评审的加权问题重新表述为投资组合优化，目标是最大化夏普比率——即评审正确率（相对随机水平）的均值除以评审错误共现的方差。为缓解少量标注样本导致的均值与协方差估计不稳，作者引入两类训练先验：①基于历史任务的技能先验，仅保留历史准确率中未被多数投票解释的部分；②基于历史任务的相关性先验，取评审返回的平均相关系数。先验随标注样本增多而衰减。提出完整的JudgeFolio和闭式解的简化版JudgeFolio‑1。实验在30个前沿LLM评审、197个训练任务和35个测试任务上，展示在各种标注预算（5–200+）下，两者相对等权、单评审及Dawid‑Skene基线的夏普比提升均为正，且在多数预算下显著；在100标注样本时，整体错误率下降11.5个百分点，模型排序Kendall相关提升至0.639。该方法在标注预算有限且拥有历史任务数据的情形下尤为有效。",
+        "tags": [
+          "标签聚合",
+          "主动学习",
+          "LLM评审",
+          "预算约束",
+          "鲁棒性"
+        ],
+        "title": "JudgeFolio: Weighting LLM Judges Like a Portfolio with Training Priors Across Labeling Budgets",
+        "titleZh": "JudgeFolio：像投资组合一样加权LLM评审的训练先验",
+        "topic": "foundation",
+        "updatedAt": "2026-12-07T12:22:23Z"
+      },
+      {
+        "abstract": "Out-of-distribution (OOD) detection aims to recognize in-distribution (ID) samples while rejecting inputs that do not belong to any known category. CLIP provides rich transferable visual-semantic knowledge for few-shot OOD detection, where only a small number of labeled ID samples are available. However, existing CLIP-based methods introduce negative evidence mainly through textual semantics, while both positive and negative concepts are evaluated using a single visual representation optimized for ID recognition. This lack of complementary visual-side evidence makes it difficult to distinguish ID samples from near-OOD samples that resemble known categories in appearance or context. We propose Dual-Negative Multimodal Prompt Learning (DNMPL), which models negative evidence in both the visual and semantic spaces. DNMPL learns a positive visual branch that preserves ID alignment and a gradient-reversed negative branch that provides a controlled complementary visual state. It further constructs confusion-guided negative semantics from ID prediction statistics. The positive and negative visual states are jointly evaluated against ID and negative semantic references to form a unified OOD score. Without auxiliary OOD data or external semantic resources, DNMPL achieves state-of-the-art performance among the compared few-shot methods. Compared with the strongest few-shot baseline for each metric, DNMPL improves FPR95/AUROC by 2.01/0.41 points on the standard benchmark and by 4.81/3.39 points in the more challenging near-OOD setting.",
+        "analysisModel": "@cf/openai/gpt-oss-120b",
+        "analysisStatus": "ai-enriched",
+        "analysisUpdatedAt": "2026-12-07T08:54:56Z",
+        "authors": [
+          "Jiahuang Yang",
+          "Chun Zhou",
+          "Yuhao Wang",
+          "Zhiguo Long",
+          "Zhengchun Zhou",
+          "Hua Meng"
+        ],
+        "codeUrl": null,
+        "date": "2026-12-07",
+        "dateType": "arXiv 首次提交",
+        "hasMoreAuthors": false,
+        "id": "arxiv-2612.10632",
+        "paperUrl": "https://arxiv.org/abs/2612.10632",
+        "pdfUrl": "https://arxiv.org/pdf/2612.10632",
+        "priority": "focus",
+        "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+        "readBasis": "abstract",
+        "readingHint": "需核实梯度反转负向视觉分支的实现细节以及混淆引导负向语义的具体构造方式。",
+        "relevance": "可将DNMPL输出的统一OOD分数作为主动学习的选样信号，用于挑选高不确定性或潜在OOD的未标样本，适用于少标预算（few‑shot）场景；在联邦标注或开放集任务中，可结合标签鲁棒训练，通过阈值过滤提升模型对未知类别的稳健性。迁移时需确保使用的视觉编码器具备CLIP的跨模态对齐能力，且负向视觉分支的梯度反转机制在目标数据上仍可产生互补特征。",
+        "score": 8.0,
+        "sources": [
+          "https://arxiv.org/abs/2612.10632"
+        ],
+        "summary": "在仅有少量标注ID样本的情形下，本文在CLIP框架上引入双负向证据：一条正向视觉分支保持ID对齐，一条梯度反转的负向视觉分支提供互补的视觉状态；并依据ID预测统计构造混淆引导的负向语义。正负视觉状态与正负语义参考共同计算统一的OOD分数。实验在标准Few‑Shot OOD基准上相较最强基线提升FPR95 2.01百分点、AUROC 0.41点，近OOD情形提升4.81百分点、3.39点，且无需额外OOD数据或外部语义资源。",
+        "tags": [
+          "Few‑Shot OOD检测",
+          "多模态提示学习",
+          "负向证据",
+          "CLIP",
+          "主动学习选样"
+        ],
+        "title": "DNMPL: Dual-Negative Multimodal Prompt Learning for Few-Shot Out-of-Distribution Detection",
+        "titleZh": "DNMPL：双负向多模态提示学习",
+        "topic": "openworld",
+        "updatedAt": "2026-12-07T08:54:56Z",
+        "venue": {
+          "evidence": "arxiv-comment",
+          "name": "AAAI",
+          "rank": "CCF A",
+          "rankUrl": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+          "status": "accepted",
+          "url": "https://arxiv.org/abs/2612.10632",
+          "year": 2027
+        }
       },
       {
         "abstract": "Multi-agent debate (MAD) has emerged as a powerful paradigm for enhancing the reasoning capabilities of large language models. However, existing methods mainly rely on heuristic aggregation, implicitly assuming that majority agreement indicates correctness. This assumption fails to hold in majority-incorrect scenarios, where most agents initially support an incorrect answer, suppressing minority reasoning and driving premature convergence to incorrect consensus. We refer to this failure mode as debate collapse and trace this vulnerability to scalar confidence scores, which cannot separately represent an agent's epistemic uncertainty and disagreements among agents. To address this issue, we propose EviMAD, the first training-free framework that reformulates multi-agent debate as evidential aggregation. Grounded in Dempster-Shafer Theory, EviMAD models agent beliefs as evidential mass functions to capture epistemic uncertainty and represents disagreements among agents as epistemic conflict. In addition, we introduce reliability calibration and trust evolution into multi-round interaction, enabling reliable evidential aggregation. Extensive experiments on six benchmarks demonstrate that EviMAD consistently outperforms state-of-the-art MAD baselines, achieving a 4.00% average accuracy gain. Further analysis shows that EviMAD effectively mitigates debate collapse and progressively recovers from incorrect early majorities.",
@@ -131,7 +570,7 @@
         "readBasis": "abstract",
         "readingHint": "当几个模型受相同偏差影响、自信地给出同一错误答案时，信任更新还能识别少数正确意见吗？",
         "relevance": "多模型协同标注时，可尝试分别衡量单个模型缺乏把握和多个模型互相矛盾，检验哪一类样本更值得交给人工复核。",
-        "score": 6.5,
+        "score": 7.0,
         "sources": [
           "https://arxiv.org/abs/2612.15896"
         ],
@@ -146,6 +585,171 @@
         "titleZh": "EviMAD：多数模型都答错时，如何避免辩论过早达成共识？",
         "topic": "uncertainty",
         "updatedAt": "2026-12-09T23:27:37Z"
+      },
+      {
+        "abstract": "Runtime monitors for deep perception classifiers, like in autonomous vehicles, typically read the output distribution and report a confidence, energy, or out-of-distribution score. These scores are functions of the logits at the current frame. Two frames can therefore carry similar logits, and so similar scores, while one of them sits far closer to a class change than the other, and neither score names a unit in which that distance could be stated. Degradation moves the input, so the distance of interest lives in the input space. We introduce FARRMAC, a runtime monitor that measures it there. For every frame it divides the logit margin by the local margin-gradient norm, at the cost of one additional backward pass, and obtains a first-order estimate of the $L_2$ distance from the current input to the nearest decision boundary. Split conformal prediction calibrates this estimate against an offline nearest-$L_2$ attack on held-out clean data and yields a distribution-free finite-sample guarantee: with probability at least $1-α$, $t^{*}(x)/s$ does not exceed the radius that the reference attack measures on a fresh input. Because the attack-measured radius upper-bounds the true boundary distance, the guarantee is relative to the reference rather than to the exact radius, and we quantify how far the reference lies from a minimum-norm attack. Across nine synthetic corruptions and five classifiers on GTSRB and CIFAR-100, the metric predicts from the clean frame alone which inputs fail first, leading all six label-free baselines on every CIFAR-100 corruption type by $0.17$ to $0.29$ Spearman, and tracks correctness under structured and weather corruptions within a 30 FPS (33 ms) budget. The calibrated factor is narrow and architecture-stable on GTSRB, between $1.52$ and $1.65$, but reaches $24$ on CIFAR-100 and varies with architecture, so it must be re-established per deployment setting.",
+        "analysisModel": "OpenAI Codex",
+        "analysisStatus": "ai-enriched",
+        "analysisUpdatedAt": "2026-12-09T10:03:40Z",
+        "authors": [
+          "Moritz Zink",
+          "Daniel Autenrieth",
+          "Martin Schön",
+          "Eric Sax"
+        ],
+        "codeUrl": null,
+        "date": "2026-12-09",
+        "dateType": "arXiv 首次提交",
+        "hasMoreAuthors": false,
+        "id": "arxiv-2612.14699",
+        "paperUrl": "https://arxiv.org/abs/2612.14699",
+        "pdfUrl": "https://arxiv.org/pdf/2612.14699",
+        "priority": "explore",
+        "publicationNote": "arXiv 预印本 · 本期由 Codex 根据公开摘要整理，未核对全文",
+        "readBasis": "abstract",
+        "readingHint": "模型架构或数据分布改变后，重新估计校准因子需要多少独立样本，原先的排序优势还能保留吗？",
+        "relevance": "预测置信度接近的样本可能离决策边界远近不一。可以比较两种选样排序，考察距离估计能否发现传统不确定性漏掉的易错样本。",
+        "score": 7.0,
+        "sources": [
+          "https://arxiv.org/abs/2612.14699"
+        ],
+        "summary": "FARRMAC 多做一次反向传播，将类别得分间隔除以局部间隔梯度的范数，近似估计输入到决策边界的距离。作者用划分式保形预测校准估计值，概率保证仅针对参考攻击测得的半径。校准因子在 GTSRB 上为 1.52 至 1.65，在 CIFAR-100 上最高达 24。",
+        "tags": [
+          "保形预测",
+          "决策边界",
+          "鲁棒性",
+          "不确定性校准"
+        ],
+        "title": "FARRMAC: Fast Approximate Runtime Robustness Metric with Adversarial Calibration",
+        "titleZh": "FARRMAC：用校准后的决策边界距离估计识别易失效样本",
+        "topic": "uncertainty",
+        "updatedAt": "2026-12-09T10:03:40Z"
+      },
+      {
+        "abstract": "We study how stochasticity affects implicit regularization in two-layer linear networks for matrix sensing. We compare full-batch gradient descent with stochastic gradient descent with additional label noise, using the same data and large initialization. For a low rank target, we prove that deterministic gradient descent does not recover the true matrix, while SGD with label noise achieves recovery to arbitrarily small error. The proof relies on the over-parameterization of two-layer linear networks, and we provide empirical results studying how the effect changes with depth.",
+        "analysisModel": "OpenAI Codex",
+        "analysisStatus": "ai-enriched",
+        "analysisUpdatedAt": "2026-12-08T17:42:11Z",
+        "authors": [
+          "Arthur Stéphanovitch",
+          "Austin Stromme"
+        ],
+        "codeUrl": null,
+        "date": "2026-12-08",
+        "dateType": "arXiv 首次提交",
+        "hasMoreAuthors": false,
+        "id": "arxiv-2612.13581",
+        "paperUrl": "https://arxiv.org/abs/2612.13581",
+        "pdfUrl": "https://arxiv.org/pdf/2612.13581",
+        "priority": "explore",
+        "publicationNote": "arXiv 预印本 · 本期由 Codex 根据公开摘要整理，未核对全文",
+        "readBasis": "abstract",
+        "readingHint": "论文是否设置了不额外添加标签噪声的随机梯度下降对照，以分离小批量随机性和标签扰动的作用？",
+        "relevance": "这个受控场景适合研究噪声怎样改变优化轨迹。把结论迁移到分类任务前，需要区分人为注入的训练噪声和数据本身的系统性错标。",
+        "score": 7.0,
+        "sources": [
+          "https://arxiv.org/abs/2612.13581"
+        ],
+        "summary": "作者在相同数据和较大初始化尺度下，比较全批量梯度下降与额外加入标签噪声的随机梯度下降。对于低秩目标，前者未能恢复真实矩阵，后者能把恢复误差降至任意小。证明依赖过参数化的双层线性网络，论文另用实验考察了网络深度的影响。",
+        "tags": [
+          "标签噪声",
+          "隐式正则化",
+          "矩阵感知",
+          "随机优化"
+        ],
+        "title": "Label noise improves implicit regularization in linear networks for matrix sensing",
+        "titleZh": "标签噪声为何能改善线性网络在矩阵感知中的隐式正则化？",
+        "topic": "noise",
+        "updatedAt": "2026-12-08T17:42:11Z"
+      },
+      {
+        "abstract": "Verified annotations for knee MRI are scarce, while radiology reports provide a potential source of weak supervision. We study MRI-only inference for anterior cruciate ligament (ACL) injury, medial meniscus tear, and joint effusion using the RSNA Knee Abnormalities Detection data, where 58 of 4,407 studies have verified labels. A rule-based extractor produced filtered report-derived labels for up to 1,609 additional studies; reports were not used as model input. Across repeated study-level three-fold cross-validation, the verified-only ResNet18 baseline achieved fold-run mean macro ROC-AUC 0.567 +/- 0.100, while the strongest single-seed configuration achieved 0.806+/-0.083 and a three-seed ensemble achieved 0.834+/-0.068. The pooled out-of-fold comparison between the full pseudo-label configuration and a verified-only control matched for optimizer steps was +0.106 macro AUC (95% bootstrap interval [0.039, 0.176]). The largest resolved ablation change was the ImageNet transfer-learning configuration, which also changed input-channel handling and normalization. Soft weighting and noisy-student filtering showed no resolvable improvement. These are exploratory internal-validation results: the filter was informed by errors in an 18-study audit that overlaps the cross-validation population; only 58 studies were verified, and patient-level independence could not be confirmed. Independent validation is required before drawing generalizable or clinical conclusions.",
+        "analysisModel": "OpenAI Codex",
+        "analysisStatus": "ai-enriched",
+        "analysisUpdatedAt": "2026-12-08T10:37:40Z",
+        "authors": [
+          "Hardik Runwal",
+          "Aaryan Utekar",
+          "Aadi Subramanya"
+        ],
+        "codeUrl": null,
+        "date": "2026-12-08",
+        "dateType": "arXiv 首次提交",
+        "hasMoreAuthors": false,
+        "id": "arxiv-2612.12896",
+        "paperUrl": "https://arxiv.org/abs/2612.12896",
+        "pdfUrl": "https://arxiv.org/pdf/2612.12896",
+        "priority": "explore",
+        "publicationNote": "arXiv 预印本 · 本期由 Codex 根据公开摘要整理，未核对全文",
+        "readBasis": "abstract",
+        "readingHint": "如果按患者独立划分数据，并把制定筛选规则的 18 例检查排除在验证集外，伪标签还能带来多少增益？",
+        "relevance": "这项研究适合用来检查弱监督实验能否区分额外数据、训练步数和迁移学习的贡献，还能提示规则开发阶段可能存在的验证偏差。",
+        "score": 7.0,
+        "sources": [
+          "https://arxiv.org/abs/2612.12896"
+        ],
+        "summary": "在 4,407 例检查中仅有 58 例标签经核验。作者用规则从报告提取伪标签，额外覆盖最多 1,609 例，推理时只输入影像。对齐优化步数后，伪标签方案的折外汇总宏平均 AUC 提高 0.106。筛选规则的开发样本与验证人群有重叠，结果仍待独立验证。",
+        "tags": [
+          "伪标签",
+          "弱监督",
+          "少样本学习",
+          "验证偏差"
+        ],
+        "title": "Report-Derived Pseudo-Labels for MRI-Only Knee Abnormality Classification Under Extreme Label Scarcity: An Exploratory Study",
+        "titleZh": "仅有 58 例核验标注时，膝关节 MRI 分类能从报告伪标签中获益吗？",
+        "topic": "noise",
+        "updatedAt": "2026-12-08T10:37:40Z"
+      },
+      {
+        "abstract": "Conformal prediction provides finite-sample prediction sets with marginal coverage guarantees under exchangeability. In many-class classification with only a few calibration examples per class, class-specific thresholds are unstable, whereas a global threshold ignores heterogeneous class difficulty. We propose SURE-CP, a support-driven framework for grouped conformal prediction under extreme data scarcity. SURE-CP learns a calibration-sharing structure from a separate support set, then pools calibration scores within the resulting groups to estimate group-specific thresholds while preserving the split-conformal procedure. Experiments across six balanced many-class benchmarks and three conformal scores show improved empirical class-level reliability. Across the six benchmarks, SURE-CP reduces the fraction of under-covered classes by 16.5% over Standard CP and 6.6% over Clustered CP, and reduces the mean undercoverage gap by 26.5% and 12.4%, respectively, while maintaining competitive coverage-efficiency trade-offs. These results support support-driven calibration sharing as an effective strategy for conformal prediction with extremely scarce calibration data.",
+        "analysisModel": "@cf/openai/gpt-oss-120b",
+        "analysisStatus": "ai-enriched",
+        "analysisUpdatedAt": "2026-12-10T05:17:00Z",
+        "authors": [
+          "Ganlin Feng",
+          "Jasper Zhongyuan Zhang",
+          "Yuxi Long",
+          "Lianghong Chen",
+          "Wei Xu",
+          "Pingzhao Hu"
+        ],
+        "codeUrl": null,
+        "date": "2026-12-07",
+        "dateType": "arXiv 首次提交",
+        "hasMoreAuthors": false,
+        "id": "arxiv-2612.12149",
+        "paperUrl": "https://arxiv.org/abs/2612.12149",
+        "pdfUrl": "https://arxiv.org/pdf/2612.12149",
+        "priority": "explore",
+        "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+        "readBasis": "abstract",
+        "readingHint": "需核实 SURE-CP 如何构建支持集以及在组划分过程中是否保持交换性假设，特别是支持集是否需要类标签或仅依赖特征相似性。",
+        "relevance": "可将 SURE-CP 的校准共享思路用于主动学习的选样信号——例如在标签预算极低时，以支持集构建的组信息指导不确定性或多样性采样，从而在少量标注样本上提升覆盖可靠性。适用于预算受限、标签获取成本高的场景；在标签噪声或类别不平衡严重时需谨慎，因为方法假设组内难度相对同质且支持集与目标分布近似。可结合标签复核（label review）或鲁棒训练（如噪声标签鲁棒损失）进一步提升在非平衡或噪声环境下的稳健性。",
+        "score": 7.0,
+        "sources": [
+          "https://arxiv.org/abs/2612.12149"
+        ],
+        "summary": "本文在每类校准样本极少的多类分类场景下，提出了 SURE-CP——一种利用独立支持集学习校准共享结构的分组共形预测框架。通过在支持集上发现可共享的校准组，并在同组内汇聚校准分数以估计组特定阈值，保持 split‑conformal 的有限样本覆盖保证。实验在六个平衡的多类基准以及三种共形得分上验证：SURE-CP 将未覆盖类比例相较于标准 CP 降低 16.5 个百分点、相较于聚类 CP 降低 6.6 个百分点；平均未覆盖差距分别降低 26.5 个百分点和 12.4 个百分点，同时保持竞争性的覆盖‑效率权衡。该结果表明，在极度校准数据稀缺时，支持驱动的校准共享是提升类级可靠性的有效手段，前提是存在可用于学习共享结构的额外支持集且类分布相对平衡。",
+        "tags": [
+          "共形预测",
+          "校准共享",
+          "极端稀缺",
+          "分组方法",
+          "主动学习"
+        ],
+        "title": "SURE-CP: Support-Driven Calibration Sharing for Grouped Conformal Prediction with Extremely Data-Scarce Classes",
+        "titleZh": "SURE-CP：极度数据稀缺类的支持驱动校准共享分组共形预测",
+        "topic": "uncertainty",
+        "updatedAt": "2026-12-10T05:17:00Z",
+        "venue": {
+          "evidence": "arxiv-comment",
+          "name": "AAAI",
+          "rank": "CCF A",
+          "rankUrl": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+          "status": "accepted",
+          "url": "https://arxiv.org/abs/2612.12149",
+          "year": 2027
+        }
       },
       {
         "abstract": "Rule-based explainable federated learning exposes a collaborative model's decision process through two complementary channels: the latent representation from which explanations are constructed and the predictive distribution that determines classification. Its reliance on costly, decentralized annotations, however, limits deployment. Federated active learning reduces label demand, but existing criteria typically emphasize predictive uncertainty and overlook the semantic representation underlying rule construction. These channels capture distinct deficiencies: predictive uncertainty can miss explanation-relevant discrepancies, whereas latent discrepancy can miss disagreement in final decisions. We therefore introduce Federated Model-Aware Discrepancy Sampling (FedMADS), which jointly compares local and global models in both channels to identify unresolved client-federation discrepancies. An information-bottleneck decomposition motivates an acquisition score combining latent Kullback-Leibler divergence with predictive cross-entropy. We prove that the observable top-$b$ batch achieves a conditional-score value within an explicit gap of the oracle and matches the oracle batch under a score-margin condition. Experiments on six explainable federated learning benchmarks show that FedMADS improves model accuracy with fewer queries, achieves the highest checkpoint mean in 11 of 12 rule-oriented IID comparisons, and improves rule-level performance under Dirichlet label skew.",
@@ -193,353 +797,11 @@
           "url": "https://arxiv.org/abs/2612.09536",
           "year": 2027
         }
-      },
-      {
-        "abstract": "Online judge systems (OJS) are efficient at verifying the functional correctness of student programs (i.e., whether they pass all test cases), but they often fall short in evaluating whether students have truly mastered the intended underlying knowledge. It is not uncommon for students to ``fool'' the system by using hard-coded answers or workaround strategies. Although instructors can manually identify such cases, the effort becomes unsustainable at scale due to the overwhelming volume of submissions. To address this challenge, we propose an automated knowledge annotation framework powered by large language models (LLMs) to annotate 43907 functionally correct submissions collected from 380 programming tasks. The framework follows a two-phase, dual-role process: LLMs first act as a teacher to assess whether each code submission demonstrates the targeted knowledge, and then as a reviewer to validate annotation consistency and, if necessary, trigger re-annotation. Experimental results, including manual inspection and fine-grained analysis of 289 accepted solutions from three representative tasks, confirm a widespread discrepancy between answer correctness and knowledge mastery: only 38.4% of the accepted solutions fully reflected the target knowledge. The structured annotation reports generated by our framework can help instructors identify group-level conceptual blind spots and detect frequent avoidance strategies, informing task redesign and improving alignment between instructional intent and task execution. Moreover, this approach contributes toward building a dual-dimensional evaluation paradigm in OJS, assessing both functional correctness and knowledge mastery, and offers a scalable tool for fine-grained diagnostic feedback in large-scale programming education. Our code and dataset will be publicly available.",
-        "analysisModel": "OpenAI Codex",
-        "analysisStatus": "ai-enriched",
-        "analysisUpdatedAt": "2026-12-10T01:05:38Z",
-        "authors": [
-          "Zhizezhang Gao",
-          "Jiaqi Liu",
-          "Shiming Chen",
-          "Yingzhi Zhang",
-          "Mohammed Saqr",
-          "Ahmed Tlili",
-          "Jun Feng"
-        ],
-        "codeUrl": null,
-        "date": "2026-12-10",
-        "dateType": "arXiv 首次提交",
-        "hasMoreAuthors": false,
-        "id": "arxiv-2612.15956",
-        "paperUrl": "https://arxiv.org/abs/2612.15956",
-        "pdfUrl": "https://arxiv.org/pdf/2612.15956",
-        "priority": "explore",
-        "publicationNote": "arXiv 预印本 · 本期由 Codex 根据公开摘要整理，未核对全文",
-        "readBasis": "abstract",
-        "readingHint": "38.4% 的统计分母具体是哪批提交，三道人工复核题能否覆盖其他题目中常见的解题策略？",
-        "relevance": "程序通过测试只能提供间接监督。可将自动评测与知识点判断不一致的样本优先送审，检验能否以较少人工标注发现标签偏差。",
-        "score": 5.5,
-        "sources": [
-          "https://arxiv.org/abs/2612.15956"
-        ],
-        "summary": "作者对 380 道编程题的 43,907 份通过测试的提交进行标注。大模型先扮演教师，判断代码是否体现目标知识点，再以复核者身份检查一致性，必要时重新标注。研究还人工细查了三道代表题的 289 份解答，并报告仅 38.4% 的通过解答充分体现了目标知识点。",
-        "tags": [
-          "大模型标注",
-          "标签复核",
-          "弱监督",
-          "知识诊断"
-        ],
-        "title": "Does Answer Correctness Mean Knowledge Mastery? LLMs-Assisted Code Annotation for Knowledge Diagnosis",
-        "titleZh": "代码通过测试，就说明掌握了知识点吗？用大模型标注解题过程",
-        "topic": "foundation",
-        "updatedAt": "2026-12-10T01:05:38Z"
-      },
-      {
-        "abstract": "Runtime monitors for deep perception classifiers, like in autonomous vehicles, typically read the output distribution and report a confidence, energy, or out-of-distribution score. These scores are functions of the logits at the current frame. Two frames can therefore carry similar logits, and so similar scores, while one of them sits far closer to a class change than the other, and neither score names a unit in which that distance could be stated. Degradation moves the input, so the distance of interest lives in the input space. We introduce FARRMAC, a runtime monitor that measures it there. For every frame it divides the logit margin by the local margin-gradient norm, at the cost of one additional backward pass, and obtains a first-order estimate of the $L_2$ distance from the current input to the nearest decision boundary. Split conformal prediction calibrates this estimate against an offline nearest-$L_2$ attack on held-out clean data and yields a distribution-free finite-sample guarantee: with probability at least $1-α$, $t^{*}(x)/s$ does not exceed the radius that the reference attack measures on a fresh input. Because the attack-measured radius upper-bounds the true boundary distance, the guarantee is relative to the reference rather than to the exact radius, and we quantify how far the reference lies from a minimum-norm attack. Across nine synthetic corruptions and five classifiers on GTSRB and CIFAR-100, the metric predicts from the clean frame alone which inputs fail first, leading all six label-free baselines on every CIFAR-100 corruption type by $0.17$ to $0.29$ Spearman, and tracks correctness under structured and weather corruptions within a 30 FPS (33 ms) budget. The calibrated factor is narrow and architecture-stable on GTSRB, between $1.52$ and $1.65$, but reaches $24$ on CIFAR-100 and varies with architecture, so it must be re-established per deployment setting.",
-        "analysisModel": "OpenAI Codex",
-        "analysisStatus": "ai-enriched",
-        "analysisUpdatedAt": "2026-12-09T10:03:40Z",
-        "authors": [
-          "Moritz Zink",
-          "Daniel Autenrieth",
-          "Martin Schön",
-          "Eric Sax"
-        ],
-        "codeUrl": null,
-        "date": "2026-12-09",
-        "dateType": "arXiv 首次提交",
-        "hasMoreAuthors": false,
-        "id": "arxiv-2612.14699",
-        "paperUrl": "https://arxiv.org/abs/2612.14699",
-        "pdfUrl": "https://arxiv.org/pdf/2612.14699",
-        "priority": "explore",
-        "publicationNote": "arXiv 预印本 · 本期由 Codex 根据公开摘要整理，未核对全文",
-        "readBasis": "abstract",
-        "readingHint": "模型架构或数据分布改变后，重新估计校准因子需要多少独立样本，原先的排序优势还能保留吗？",
-        "relevance": "预测置信度接近的样本可能离决策边界远近不一。可以比较两种选样排序，考察距离估计能否发现传统不确定性漏掉的易错样本。",
-        "score": 5.5,
-        "sources": [
-          "https://arxiv.org/abs/2612.14699"
-        ],
-        "summary": "FARRMAC 多做一次反向传播，将类别得分间隔除以局部间隔梯度的范数，近似估计输入到决策边界的距离。作者用划分式保形预测校准估计值，概率保证仅针对参考攻击测得的半径。校准因子在 GTSRB 上为 1.52 至 1.65，在 CIFAR-100 上最高达 24。",
-        "tags": [
-          "保形预测",
-          "决策边界",
-          "鲁棒性",
-          "不确定性校准"
-        ],
-        "title": "FARRMAC: Fast Approximate Runtime Robustness Metric with Adversarial Calibration",
-        "titleZh": "FARRMAC：用校准后的决策边界距离估计识别易失效样本",
-        "topic": "uncertainty",
-        "updatedAt": "2026-12-09T10:03:40Z"
-      },
-      {
-        "abstract": "Learning with noisy labels (LNL) aims to recover clean-label patterns from corrupted supervision, and it largely relies on the early-learning effect, where deep networks tend to fit clean and simple patterns before gradually memorizing noise. However, existing methods mainly exploit the early-learning effect at the classifier output (e.g., loss/confidence) or the feature representation layer, while overlooking the rest of the network's ability to distinguish clean data from noisy data. Motivated by this limitation, we propose NOVA, a neuron-centric framework that audits the early-learning effect at the neuron/channel granularity. To efficiently extract early-learning information across the entire network, NOVA extends neuron-importance propagation to noisy supervision and derives a conditional upper bound on the approximation error induced by noisy-label importance estimation under fixed layer-wise neuron budgets. Moreover, we introduce a hierarchical monotone dynamic programming strategy to allocate layer-wise selection quotas, enabling robust sample discrimination from informative neurons and redundant neurons. Extensive experiments show that NOVA selects more clean samples and improves accuracy, demonstrating its ability to effectively mine implicit early-learning effects in deep networks.",
-        "analysisModel": "OpenAI Codex",
-        "analysisStatus": "ai-enriched",
-        "analysisUpdatedAt": "2026-12-09T02:03:19Z",
-        "authors": [
-          "Ruiyi Su",
-          "Yuanzhuo Xu",
-          "Pengfei Sun",
-          "Liwei Jing",
-          "Kejiang Xiao",
-          "Steve Drew",
-          "Xiaoguang Niu"
-        ],
-        "codeUrl": null,
-        "date": "2026-12-09",
-        "dateType": "arXiv 首次提交",
-        "hasMoreAuthors": false,
-        "id": "arxiv-2612.14176",
-        "paperUrl": "https://arxiv.org/abs/2612.14176",
-        "pdfUrl": "https://arxiv.org/pdf/2612.14176",
-        "priority": "explore",
-        "publicationNote": "arXiv 预印本 · 本期由 Codex 根据公开摘要整理，未核对全文",
-        "readBasis": "abstract",
-        "readingHint": "在相同筛选比例下，与仅看损失或置信度相比，NOVA 会不会误删更多标注正确的少数类样本？",
-        "relevance": "可把不同网络层的早期学习信号用于错标复核，尤其关注高损失样本中哪些只是难学，哪些可能真的标错了。",
-        "score": 5.5,
-        "sources": [
-          "https://arxiv.org/abs/2612.14176"
-        ],
-        "summary": "深度网络往往先学到简单、干净的模式，随后逐渐记住噪声。NOVA 将神经元重要性传播扩展到含噪监督，用分层单调动态规划分配各层筛选名额，结合信息丰富与冗余神经元的信号辨别样本。作者报告选出了更多干净样本，分类准确率也有所提高。",
-        "tags": [
-          "噪声标签",
-          "早期学习",
-          "样本筛选",
-          "神经元重要性"
-        ],
-        "title": "NOVA: Neural Observation for Informative-Redundant View Auditing in Learning with Noisy Labels",
-        "titleZh": "NOVA：从神经元和通道的早期学习信号中辨别噪声标签",
-        "topic": "noise",
-        "updatedAt": "2026-12-09T02:03:19Z",
-        "venue": {
-          "evidence": "arxiv-comment",
-          "name": "AAAI",
-          "rank": "CCF A",
-          "rankUrl": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
-          "status": "accepted",
-          "url": "https://arxiv.org/abs/2612.14176",
-          "year": 2027
-        }
-      },
-      {
-        "abstract": "We study active learning of an unknown function that satisfies a known linear differential equation. How can the equation guide where to observe function values? Can the equation reduce the number of value observations needed for a given prediction accuracy, and by how much? We consider physics-informed kernel methods (PIKS), which combine value observations with observations of a linear differential operator applied to the function. We propose A-PIKS, a two-phase greedy algorithm that selects points with the highest uncertainty. The first phase collects differential observations until differential uncertainty falls below a prescribed threshold. The second selects value observations using the differential data until value uncertainty falls below a prescribed threshold. In the noiseless setting, we prove finite termination. Under a reconstruction assumption, we derive bounds that quantify how both observation budgets reduce prediction uncertainty throughout the domain. For a fixed number of value observations, the bound eventually saturates as the number of differential observations increases. Explicit rates for periodic Sobolev kernels and numerical experiments illustrate these results. An incremental implementation reduces the computational cost of greedy sampling.",
-        "analysisModel": "OpenAI Codex",
-        "analysisStatus": "ai-enriched",
-        "analysisUpdatedAt": "2026-12-08T18:13:41Z",
-        "authors": [
-          "Hubert Leroux",
-          "Luc Brogat-Motte",
-          "Joachim Bona-Pellissier",
-          "Lorenzo Rosasco"
-        ],
-        "codeUrl": null,
-        "date": "2026-12-08",
-        "dateType": "arXiv 首次提交",
-        "hasMoreAuthors": false,
-        "id": "arxiv-2612.15598",
-        "paperUrl": "https://arxiv.org/abs/2612.15598",
-        "pdfUrl": "https://arxiv.org/pdf/2612.15598",
-        "priority": "explore",
-        "publicationNote": "arXiv 预印本 · 本期由 Codex 根据公开摘要整理，未核对全文",
-        "readBasis": "abstract",
-        "readingHint": "阶段切换阈值如何随两类观测的相对成本变化，观测含噪时还有哪些结论成立？",
-        "relevance": "这项工作给出了两种监督信号之间分配预算的思路。可以借鉴它的停止条件，研究何时应从廉价弱标注切换到人工精标。",
-        "score": 5.5,
-        "sources": [
-          "https://arxiv.org/abs/2612.15598"
-        ],
-        "summary": "对满足已知线性微分方程的未知函数，A-PIKS 先在微分观测最不确定处采样，达到阈值后再利用这些数据选择函数值观测点。作者证明算法在无噪声时有限步终止。在重构假设下，函数值观测数量固定时，增加微分观测对降低不确定性上界的作用最终趋于饱和。",
-        "tags": [
-          "主动学习",
-          "核方法",
-          "观测预算",
-          "物理约束"
-        ],
-        "title": "A-PIKS: Active Learning for Physics-Informed Kernel Methods",
-        "titleZh": "A-PIKS：已知微分方程时，如何主动选择函数观测点？",
-        "topic": "active",
-        "updatedAt": "2026-12-08T18:13:41Z"
-      },
-      {
-        "abstract": "We study how stochasticity affects implicit regularization in two-layer linear networks for matrix sensing. We compare full-batch gradient descent with stochastic gradient descent with additional label noise, using the same data and large initialization. For a low rank target, we prove that deterministic gradient descent does not recover the true matrix, while SGD with label noise achieves recovery to arbitrarily small error. The proof relies on the over-parameterization of two-layer linear networks, and we provide empirical results studying how the effect changes with depth.",
-        "analysisModel": "OpenAI Codex",
-        "analysisStatus": "ai-enriched",
-        "analysisUpdatedAt": "2026-12-08T17:42:11Z",
-        "authors": [
-          "Arthur Stéphanovitch",
-          "Austin Stromme"
-        ],
-        "codeUrl": null,
-        "date": "2026-12-08",
-        "dateType": "arXiv 首次提交",
-        "hasMoreAuthors": false,
-        "id": "arxiv-2612.13581",
-        "paperUrl": "https://arxiv.org/abs/2612.13581",
-        "pdfUrl": "https://arxiv.org/pdf/2612.13581",
-        "priority": "explore",
-        "publicationNote": "arXiv 预印本 · 本期由 Codex 根据公开摘要整理，未核对全文",
-        "readBasis": "abstract",
-        "readingHint": "论文是否设置了不额外添加标签噪声的随机梯度下降对照，以分离小批量随机性和标签扰动的作用？",
-        "relevance": "这个受控场景适合研究噪声怎样改变优化轨迹。把结论迁移到分类任务前，需要区分人为注入的训练噪声和数据本身的系统性错标。",
-        "score": 5.5,
-        "sources": [
-          "https://arxiv.org/abs/2612.13581"
-        ],
-        "summary": "作者在相同数据和较大初始化尺度下，比较全批量梯度下降与额外加入标签噪声的随机梯度下降。对于低秩目标，前者未能恢复真实矩阵，后者能把恢复误差降至任意小。证明依赖过参数化的双层线性网络，论文另用实验考察了网络深度的影响。",
-        "tags": [
-          "标签噪声",
-          "隐式正则化",
-          "矩阵感知",
-          "随机优化"
-        ],
-        "title": "Label noise improves implicit regularization in linear networks for matrix sensing",
-        "titleZh": "标签噪声为何能改善线性网络在矩阵感知中的隐式正则化？",
-        "topic": "noise",
-        "updatedAt": "2026-12-08T17:42:11Z"
-      },
-      {
-        "abstract": "Verified annotations for knee MRI are scarce, while radiology reports provide a potential source of weak supervision. We study MRI-only inference for anterior cruciate ligament (ACL) injury, medial meniscus tear, and joint effusion using the RSNA Knee Abnormalities Detection data, where 58 of 4,407 studies have verified labels. A rule-based extractor produced filtered report-derived labels for up to 1,609 additional studies; reports were not used as model input. Across repeated study-level three-fold cross-validation, the verified-only ResNet18 baseline achieved fold-run mean macro ROC-AUC 0.567 +/- 0.100, while the strongest single-seed configuration achieved 0.806+/-0.083 and a three-seed ensemble achieved 0.834+/-0.068. The pooled out-of-fold comparison between the full pseudo-label configuration and a verified-only control matched for optimizer steps was +0.106 macro AUC (95% bootstrap interval [0.039, 0.176]). The largest resolved ablation change was the ImageNet transfer-learning configuration, which also changed input-channel handling and normalization. Soft weighting and noisy-student filtering showed no resolvable improvement. These are exploratory internal-validation results: the filter was informed by errors in an 18-study audit that overlaps the cross-validation population; only 58 studies were verified, and patient-level independence could not be confirmed. Independent validation is required before drawing generalizable or clinical conclusions.",
-        "analysisModel": "OpenAI Codex",
-        "analysisStatus": "ai-enriched",
-        "analysisUpdatedAt": "2026-12-08T10:37:40Z",
-        "authors": [
-          "Hardik Runwal",
-          "Aaryan Utekar",
-          "Aadi Subramanya"
-        ],
-        "codeUrl": null,
-        "date": "2026-12-08",
-        "dateType": "arXiv 首次提交",
-        "hasMoreAuthors": false,
-        "id": "arxiv-2612.12896",
-        "paperUrl": "https://arxiv.org/abs/2612.12896",
-        "pdfUrl": "https://arxiv.org/pdf/2612.12896",
-        "priority": "explore",
-        "publicationNote": "arXiv 预印本 · 本期由 Codex 根据公开摘要整理，未核对全文",
-        "readBasis": "abstract",
-        "readingHint": "如果按患者独立划分数据，并把制定筛选规则的 18 例检查排除在验证集外，伪标签还能带来多少增益？",
-        "relevance": "这项研究适合用来检查弱监督实验能否区分额外数据、训练步数和迁移学习的贡献，还能提示规则开发阶段可能存在的验证偏差。",
-        "score": 5.5,
-        "sources": [
-          "https://arxiv.org/abs/2612.12896"
-        ],
-        "summary": "在 4,407 例检查中仅有 58 例标签经核验。作者用规则从报告提取伪标签，额外覆盖最多 1,609 例，推理时只输入影像。对齐优化步数后，伪标签方案的折外汇总宏平均 AUC 提高 0.106。筛选规则的开发样本与验证人群有重叠，结果仍待独立验证。",
-        "tags": [
-          "伪标签",
-          "弱监督",
-          "少样本学习",
-          "验证偏差"
-        ],
-        "title": "Report-Derived Pseudo-Labels for MRI-Only Knee Abnormality Classification Under Extreme Label Scarcity: An Exploratory Study",
-        "titleZh": "仅有 58 例核验标注时，膝关节 MRI 分类能从报告伪标签中获益吗？",
-        "topic": "noise",
-        "updatedAt": "2026-12-08T10:37:40Z"
-      },
-      {
-        "abstract": "Large language models (LLMs) have shown strong in-context learning (ICL) abilities, but their performance remains limited in annotation-scarce classification tasks with large and fine-grained label spaces. Existing ICL methods mainly focus on demonstration retrieval while treating prediction over the full label space as a single-stage decision process. As the label space grows, this formulation introduces excessive label competition and makes fine-grained semantic distinctions increasingly difficult. In this paper, we propose LEAP, a Label-Efficient Evidence-Augmented Prompting framework for annotation-scarce large-label-space ICL. We reformulate this ICL task as a two-stage semantic reasoning problem. Instead of directly predicting labels from the entire label space, LEAP first localizes a compact candidate label set and then performs semantic boundary refinement within the reduced search space. In the first stage, a Query-Label Matching Retriever (QLMR) scores query-label pairs to recall a compact candidate label set with high gold-label coverage. Then, LEAP performs ICL within the recalled label space using demonstrations and label cards as label-level evidence for fine-grained discrimination. Experiments on seven datasets ranging from 28 to 451 labels and eight LLMs show that the accuracy of LEAP consistently outperforms the strongest baselines by 1.79%--3.52%. Extensive analyses further verify the complementary roles of candidate label localization and semantic boundary refinement, validating the effectiveness of the proposed two-stage reasoning framework.",
-        "analysisModel": "OpenAI Codex",
-        "analysisStatus": "ai-enriched",
-        "analysisUpdatedAt": "2026-12-08T08:17:02Z",
-        "authors": [
-          "Ruixuan Sun",
-          "Fausto Giunchiglia",
-          "Yingji Li",
-          "Rui Song",
-          "Hao Xu"
-        ],
-        "codeUrl": null,
-        "date": "2026-12-08",
-        "dateType": "arXiv 首次提交",
-        "hasMoreAuthors": false,
-        "id": "arxiv-2612.12709",
-        "paperUrl": "https://arxiv.org/abs/2612.12709",
-        "pdfUrl": "https://arxiv.org/pdf/2612.12709",
-        "priority": "explore",
-        "publicationNote": "arXiv 预印本 · 本期由 Codex 根据公开摘要整理，未核对全文",
-        "readBasis": "abstract",
-        "readingHint": "缩小候选集时，稀有类别的召回率下降多少，第二阶段的判别收益能否抵消漏召回造成的损失？",
-        "relevance": "可把标注错误分成两类，一类是正确标签没被召回，另一类是候选标签难以区分。两类错误或许需要不同的人工查询策略。",
-        "score": 5.5,
-        "sources": [
-          "https://arxiv.org/abs/2612.12709"
-        ],
-        "summary": "LEAP 将大标签空间下的上下文学习分为两步。检索器先对输入与标签逐对打分，召回少量候选类别，再用示例和标签说明卡区分语义相近的类别。作者在七个数据集、八个大模型上评估，类别数从 28 到 451，报告准确率较最强基线提高 1.79% 至 3.52%。",
-        "tags": [
-          "上下文学习",
-          "候选标签",
-          "细粒度分类",
-          "少标注学习"
-        ],
-        "title": "LEAP: Label-Efficient Evidence-Augmented Prompting for Annotation-Scarce Large-Label-Space In-Context Learning",
-        "titleZh": "LEAP：标注少、类别多时，先缩小候选范围再区分相近标签",
-        "topic": "foundation",
-        "updatedAt": "2026-12-08T08:17:02Z",
-        "venue": {
-          "evidence": "arxiv-comment",
-          "name": "AAAI",
-          "rank": "CCF A",
-          "rankUrl": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
-          "status": "accepted",
-          "url": "https://arxiv.org/abs/2612.12709",
-          "year": 2027
-        }
-      },
-      {
-        "abstract": "Open World Object Detection (OWOD) requires a detector to recognize known categories, detect unknown objects, and incrementally learn new classes. Recent work such as OW-OVD adapts a pre-trained Vision-Language Object Detector (VLOD) to OWOD through fine-tuning. However, this approach demands costly backpropagation and often degrades the detector's own zero-shot performance on known categories, calling into question whether training is necessary. In this paper, we propose CAVE (Clustering in Attribute-Visual Embedding space), a training-free framework that adapts a VLOD to OWOD without any parameter updates. From a single forward pass, CAVE collects visual and attribute statistics for each class via von Mises-Fisher-based clustering, along with attribute co-occurrence patterns, without any gradient computation. At inference, for known-class detection, CAVE fuses the original VLOD's text-based scores with the MAS (Mixture-Aggregate Score) derived from the collected statistics, while for unknown discovery, it uses the AOS (Attribute Objectness Score), which combines superclass responses with attribute co-occurrence patterns. Experiments on M-OWODB show that CAVE outperforms OW-OVD (+16.2 known-class mAP at Task 4 and +28.0 average unknown recall), while surpassing the zero-shot VLOD across all incremental tasks (+1.3 known-class mAP at Task 4).",
-        "analysisModel": "OpenAI Codex",
-        "analysisStatus": "ai-enriched",
-        "analysisUpdatedAt": "2026-12-08T05:29:37Z",
-        "authors": [
-          "Jun-Woo Heo",
-          "Chang-Sik Woo",
-          "Gyeong-Moon Park"
-        ],
-        "codeUrl": null,
-        "date": "2026-12-08",
-        "dateType": "arXiv 首次提交",
-        "hasMoreAuthors": false,
-        "id": "arxiv-2612.12499",
-        "paperUrl": "https://arxiv.org/abs/2612.12499",
-        "pdfUrl": "https://arxiv.org/pdf/2612.12499",
-        "priority": "explore",
-        "publicationNote": "arXiv 预印本 · 本期由 Codex 根据公开摘要整理，未核对全文",
-        "readBasis": "abstract",
-        "readingHint": "提高未知类召回率时，已知目标被误判为未知的比例如何变化，各增量阶段是否使用相同阈值？",
-        "relevance": "可将未知目标分数用作开放集主动学习的候选筛选信号，观察它能否减少重复标注同类未知样本的开销。",
-        "score": 5.5,
-        "sources": [
-          "https://arxiv.org/abs/2612.12499"
-        ],
-        "summary": "CAVE 在一次前向传播中聚类视觉与属性特征，统计属性共现关系，全程无需更新模型参数。推理时融合文本和聚类分数识别已知类，结合上位类响应和属性共现发现未知目标。在 M-OWODB 上，相较 OW-OVD，第四阶段已知类 mAP 提升 16.2，平均未知类召回率提升 28.0。",
-        "tags": [
-          "开放世界",
-          "未知类发现",
-          "目标检测",
-          "视觉语言模型"
-        ],
-        "title": "Training-Free Open World Object Detection",
-        "titleZh": "CAVE：冻结视觉语言检测器，利用属性共现发现未知目标",
-        "topic": "openworld",
-        "updatedAt": "2026-12-08T05:29:37Z",
-        "venue": {
-          "evidence": "arxiv-comment",
-          "name": "NeurIPS",
-          "rank": "CCF A",
-          "rankUrl": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
-          "status": "accepted",
-          "url": "https://arxiv.org/abs/2612.12499",
-          "year": 2026
-        }
       }
     ],
-    "searchWindow": "arXiv Atom API：2026-12-07 至 2026-12-13；按版本归一化去重并应用研究画像相关性筛选。",
+    "searchWindow": "arXiv 检索范围为 2026-12-07 至 2026-12-13，按论文编号合并版本。",
     "selection": {
-      "candidates": 85,
+      "candidates": 115,
       "limit": 18,
       "windowDays": 7
     },

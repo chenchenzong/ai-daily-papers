@@ -1,14 +1,17 @@
 {
-  "aiAttempted": 0,
-  "aiEnriched": 0,
-  "ccfACount": 62,
+  "aiAttempted": 6,
+  "aiEnriched": 6,
+  "ccfACount": 66,
   "editionDate": "2026-12-13",
   "error": null,
-  "fetched": 85,
-  "generatedAt": "2026-12-13T04:23:09Z",
-  "librarySize": 1146,
+  "fetched": 115,
+  "generatedAt": "2026-12-13T05:30:48Z",
+  "librarySize": 1189,
   "mode": "ai-enriched",
   "schemaVersion": 1,
-  "selected": 12,
-  "status": "ok"
+  "selected": 18,
+  "status": "ok",
+  "uniqueSearchResults": 240,
+  "venueCursor": "arxiv-2609.24954",
+  "venueRechecked": 50
 }
