@@ -148,3 +148,22 @@ class WorkersAITests(unittest.TestCase):
         self.assertIsNone(self.client.enrich(entry, TOPIC, 10))
         self.opener.return_value = completion(dict(CARD, summary="作者报告提高了 4.2 个百分点。"))
         self.assertIsNotNone(self.client.enrich(entry, TOPIC, 10))
+
+    def test_repair_only_explicit_relative_gains_without_another_request(self):
+        entry = make_entry(summary=r"Error falls by 22.0% on average and by 11.5\% on task B.")
+        self.opener.return_value = completion(dict(
+            CARD, summary="误差平均降低22.0百分点。", relevance="任务 B 降低 11.5 个百分点。"
+        ))
+        result = self.client.enrich(entry, TOPIC, 10)
+        self.assertEqual(result["summary"], "误差平均降低22.0%。")
+        self.assertEqual(result["relevance"], "任务 B 降低 11.5%。")
+        self.opener.assert_called_once()
+
+    def test_mixed_units_keep_correct_values_and_reject_swaps(self):
+        entry = make_entry(summary="A gain of 4.2 percentage points with 20% of labels.")
+        for sentence in ["提高 4.2%，标注 20%。", "提高 4.2 个百分点，标注 20 个百分点。"]:
+            self.opener.return_value = completion(dict(CARD, summary=sentence))
+            self.assertIsNone(self.client.enrich(entry, TOPIC, 10))
+        sentence = "提高 4.2 个百分点，标注 20%。"
+        self.opener.return_value = completion(dict(CARD, summary=sentence))
+        self.assertEqual(self.client.enrich(entry, TOPIC, 10)["summary"], sentence)

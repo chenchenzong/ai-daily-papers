@@ -3336,7 +3336,7 @@
     },
     {
       "abstract": "As a key form of human--AI collaboration, human--AI aggregation combines human and AI predictions to improve the reliability of final decisions. Existing aggregation methods incorporate sample features and combine human predictions with AI predictive distributions to produce joint predictive distributions. However, they typically represent human predictions as deterministic hard labels, causing a mismatch between the confidence and accuracy of the joint predictions. This raises two challenges: (1) how to incorporate structured human uncertainty into aggregation, and (2) how to adaptively calibrate human--AI joint predictions across samples. To address these challenges, we propose CalibHAI, a calibrated human--AI aggregation framework that reduces calibration error through a novel aggregation module that leverages category-level human uncertainty. It further improves confidence calibration by rescaling the aggregated logits using an instance-dependent temperature constrained within a fixed range. Experiments on five classification datasets with real human annotations and one multimodal dataset with newly collected annotations show that, compared with advanced human--AI aggregation methods, CalibHAI consistently achieves higher accuracy and reduces expected calibration error by 22.0% on average.",
-      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisModel": "OpenAI GPT-OSS-120B · Cloudflare Workers AI · Codex 校订",
       "analysisStatus": "ai-enriched",
       "analysisUpdatedAt": "2026-12-07T03:42:04Z",
       "authors": [
@@ -3353,24 +3353,22 @@
       "paperUrl": "https://arxiv.org/abs/2612.10274",
       "pdfUrl": "https://arxiv.org/pdf/2612.10274",
       "priority": "explore",
-      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "publicationNote": "解读仅基于公开摘要，未核对全文。",
       "readBasis": "abstract",
-      "readingHint": "文中如何具体获取并量化“类别层次的人类不确定性”，以及温度缩放的固定范围是如何设定的，需要在原文中核实。",
-      "relevance": "可将人类不确定性作为主动学习的选样信号：在预算受限的标注场景下，利用 CalibHAI 产生的高置信度联合预测挑选易于决策的样本，或利用低置信度样本进行重点标注；在联邦标注或跨组织协作时，可将该框架的温度约束视为标签鲁棒训练的正则项，以降低不同标注者间的校准差异。直接迁移时需保证有类别层级的人工不确定性输入；若仅有硬标签，则需额外收集置信度或概率分布信息。",
+      "readingHint": "实验中的类别不确定性来自单人给出的分布，还是多人标注结果的汇总？",
+      "relevance": "可以固定总标注时间，比较多收集一些单标签和少收集一些带置信度的标签，观察两组的校准误差。需要把填写置信度的时间计入预算。",
       "score": 9.0,
       "sources": [
         "https://arxiv.org/abs/2612.10274"
       ],
-      "summary": "本文在已有的人机聚合方法只使用硬标签的基础上，引入了类别层次的人类不确定性，并通过一个新颖的聚合模块将其融入联合预测分布；随后在聚合得到的 logits 上施加实例相关的温度缩放，温度值被约束在固定区间内，从而实现自适应校准。实验在五个含真实人工标注的分类数据集和一个新收集的多模态数据集上进行，对比多种先进的人机聚合方法，CalibHAI 在提升整体准确率的同时，将期望校准误差平均降低了约22.0百分点，证明了结构化人类不确定性和实例依赖温度缩放的有效性。适用条件为：分类任务、可获取类别层面的人工不确定性（如概率分布或置信度），以及需要在固定温度范围内进行校准的场景。",
+      "summary": "只记录一个类别，会丢掉标注者在几个选项之间的犹豫。CalibHAI 先把人对各类别的不确定性纳入联合预测，再为每个样本单独调整温度。作者在五个分类数据集和一个多模态数据集上报告，准确率提高，期望校准误差平均降低 22.0%。",
       "tags": [
-        "人机聚合",
+        "人机协作",
         "置信度校准",
-        "不确定性建模",
-        "主动学习选样",
-        "标签鲁棒性"
+        "标注不确定性"
       ],
       "title": "CalibHAI: Uncertainty-Enhanced Human-AI Aggregation with Adaptive Calibration",
-      "titleZh": "CalibHAI：带结构化人类不确定性的自适应校准聚合框架",
+      "titleZh": "CalibHAI：人给出多个可能类别时，怎样校准人机联合判断？",
       "topic": "uncertainty",
       "updatedAt": "2026-12-07T03:42:04Z"
     },
@@ -3486,7 +3484,7 @@
     },
     {
       "abstract": "Out-of-distribution (OOD) detection aims to recognize in-distribution (ID) samples while rejecting inputs that do not belong to any known category. CLIP provides rich transferable visual-semantic knowledge for few-shot OOD detection, where only a small number of labeled ID samples are available. However, existing CLIP-based methods introduce negative evidence mainly through textual semantics, while both positive and negative concepts are evaluated using a single visual representation optimized for ID recognition. This lack of complementary visual-side evidence makes it difficult to distinguish ID samples from near-OOD samples that resemble known categories in appearance or context. We propose Dual-Negative Multimodal Prompt Learning (DNMPL), which models negative evidence in both the visual and semantic spaces. DNMPL learns a positive visual branch that preserves ID alignment and a gradient-reversed negative branch that provides a controlled complementary visual state. It further constructs confusion-guided negative semantics from ID prediction statistics. The positive and negative visual states are jointly evaluated against ID and negative semantic references to form a unified OOD score. Without auxiliary OOD data or external semantic resources, DNMPL achieves state-of-the-art performance among the compared few-shot methods. Compared with the strongest few-shot baseline for each metric, DNMPL improves FPR95/AUROC by 2.01/0.41 points on the standard benchmark and by 4.81/3.39 points in the more challenging near-OOD setting.",
-      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisModel": "OpenAI GPT-OSS-120B · Cloudflare Workers AI · Codex 校订",
       "analysisStatus": "ai-enriched",
       "analysisUpdatedAt": "2026-12-07T08:54:56Z",
       "authors": [
@@ -3505,24 +3503,23 @@
       "paperUrl": "https://arxiv.org/abs/2612.10632",
       "pdfUrl": "https://arxiv.org/pdf/2612.10632",
       "priority": "focus",
-      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "publicationNote": "解读仅基于公开摘要，未核对全文。",
       "readBasis": "abstract",
-      "readingHint": "需核实梯度反转负向视觉分支的实现细节以及混淆引导负向语义的具体构造方式。",
-      "relevance": "可将DNMPL输出的统一OOD分数作为主动学习的选样信号，用于挑选高不确定性或潜在OOD的未标样本，适用于少标预算（few‑shot）场景；在联邦标注或开放集任务中，可结合标签鲁棒训练，通过阈值过滤提升模型对未知类别的稳健性。迁移时需确保使用的视觉编码器具备CLIP的跨模态对齐能力，且负向视觉分支的梯度反转机制在目标数据上仍可产生互补特征。",
+      "readingHint": "两个负向分支分别对近分布外样本的误报率有多大贡献？",
+      "relevance": "开放集选样时，可以比较先过滤疑似未知类再做不确定性选样，与直接选最不确定样本的差别。除了已知类精度，也要记录错过了多少新类。",
       "score": 8.0,
       "sources": [
         "https://arxiv.org/abs/2612.10632"
       ],
-      "summary": "在仅有少量标注ID样本的情形下，本文在CLIP框架上引入双负向证据：一条正向视觉分支保持ID对齐，一条梯度反转的负向视觉分支提供互补的视觉状态；并依据ID预测统计构造混淆引导的负向语义。正负视觉状态与正负语义参考共同计算统一的OOD分数。实验在标准Few‑Shot OOD基准上相较最强基线提升FPR95 2.01百分点、AUROC 0.41点，近OOD情形提升4.81百分点、3.39点，且无需额外OOD数据或外部语义资源。",
+      "summary": "常见的 CLIP 检测方法用同一份视觉表征匹配正反两类文本。DNMPL 加入梯度反转的视觉分支，再用已知类预测中的混淆信息构造负向语义。无需额外分布外数据。在更难区分的近分布外样本上，相比各指标最强的少样本基线，FPR95 降低 4.81 点，AUROC 提高 3.39 点。",
       "tags": [
-        "Few‑Shot OOD检测",
-        "多模态提示学习",
-        "负向证据",
-        "CLIP",
-        "主动学习选样"
+        "开放集识别",
+        "少样本学习",
+        "分布外检测",
+        "CLIP"
       ],
       "title": "DNMPL: Dual-Negative Multimodal Prompt Learning for Few-Shot Out-of-Distribution Detection",
-      "titleZh": "DNMPL：双负向多模态提示学习",
+      "titleZh": "DNMPL：只有少量已知类标签，怎样识别与已知类相似的未知样本？",
       "topic": "openworld",
       "updatedAt": "2026-12-07T08:54:56Z",
       "venue": {
@@ -3715,7 +3712,7 @@
     },
     {
       "abstract": "LLM judges that label items in place of human annotators are usually weighted equally, or by their accuracy on a few hand-labeled items. We cast judge weighting as a portfolio problem. Each judge is an asset whose return on an item is its correctness (1 or 0) minus the chance level. We propose JudgeFolio, to our knowledge the first method that selects and weights LLM judges by maximizing the Sharpe ratio of this portfolio, whose denominator grows when judges err together. The mean and covariance of judge returns are poorly estimated from a few labeled items, so JudgeFolio takes a training prior for each from historical tasks. The skill prior transfers only the part of a judge's historical accuracy not explained by agreement with the judges' majority vote; the correlation prior is the average correlation of judge returns. Both carry less weight as more items are labeled. JudgeFolio-1 is a simplified version with closed-form weights from first moments. With 30 frontier LLM judges, 197 training tasks, and 35 test tasks from 32 new data sources, the median Sharpe gain of both versions over equal weights, one-coin, the best single judge, and Dawid-Skene is positive at every labeling budget, and significant except against one-coin (JudgeFolio-1 significant at 17 of 19, JudgeFolio at 5). With 100 labeled items, JudgeFolio lowers the weighted-majority error rate by 11.5% relative to equal weights. Its aggregated labels then rank models at a Kendall correlation of 0.639 with the true ranking, against 0.310 for equal weights. JudgeFolio-1 matches one-coin in median Sharpe at 5, 10, and 20 labeled items with 38-43% fewer labels. With up to 50 labeled items the two versions are close; with 200 or more, JudgeFolio is significantly higher.",
-      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisModel": "OpenAI GPT-OSS-120B · Cloudflare Workers AI · Codex 校订",
       "analysisStatus": "ai-enriched",
       "analysisUpdatedAt": "2026-12-07T12:22:23Z",
       "authors": [
@@ -3732,24 +3729,22 @@
       "paperUrl": "https://arxiv.org/abs/2612.10937",
       "pdfUrl": "https://arxiv.org/pdf/2612.10937",
       "priority": "focus",
-      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "publicationNote": "解读仅基于公开摘要，未核对全文。",
       "readBasis": "abstract",
-      "readingHint": "论文中如何具体计算并更新技能先验和相关性先验，尤其在新任务与历史任务相似度低时的鲁棒性如何保证？",
-      "relevance": "可将JudgeFolio的权重作为主动学习的选样信号——在加权后方差大的实例对应评审意见分歧，适合作为不确定性采样；在预算约束（如每轮仅可标注10‑20条）下，使用该权重可在少量标注下获得更可靠的聚合标签；在联邦或众包标注场景中，可通过共享历史任务统计构建先验，实现跨任务的鲁棒训练；若已有Dawid‑Skene或多数投票的基线，可直接在其上叠加JudgeFolio的权重层以提升标签质量。迁移设想：在无历史任务的全新领域，仅使用多数投票的相关性先验，仍可提供方差惩罚，适用边界为先验信息足够代表新任务的相似度。",
+      "readingHint": "历史任务与新任务差异增大时，技能先验和相关性先验各自还能带来多少收益？",
+      "relevance": "可在相同人工复核预算下，比较等权投票、仅按正确率加权和考虑共同犯错的加权。重点看多个模型都容易误标的样本。",
       "score": 8.0,
       "sources": [
         "https://arxiv.org/abs/2612.10937"
       ],
-      "summary": "本文将LLM评审的加权问题重新表述为投资组合优化，目标是最大化夏普比率——即评审正确率（相对随机水平）的均值除以评审错误共现的方差。为缓解少量标注样本导致的均值与协方差估计不稳，作者引入两类训练先验：①基于历史任务的技能先验，仅保留历史准确率中未被多数投票解释的部分；②基于历史任务的相关性先验，取评审返回的平均相关系数。先验随标注样本增多而衰减。提出完整的JudgeFolio和闭式解的简化版JudgeFolio‑1。实验在30个前沿LLM评审、197个训练任务和35个测试任务上，展示在各种标注预算（5–200+）下，两者相对等权、单评审及Dawid‑Skene基线的夏普比提升均为正，且在多数预算下显著；在100标注样本时，整体错误率下降11.5个百分点，模型排序Kendall相关提升至0.639。该方法在标注预算有限且拥有历史任务数据的情形下尤为有效。",
+      "summary": "多个评审即使各自准确，也可能一起犯错。JudgeFolio 用历史任务估计每个评审的独立贡献和评审之间的相关性，再随人工标签增多逐渐减弱历史信息的影响。在有 100 条人工标签时，相较等权投票，加权多数投票的错误率相对降低 11.5%，模型排序与真实排序的 Kendall 相关系数从 0.310 提高到 0.639。",
       "tags": [
+        "大模型评审",
         "标签聚合",
-        "主动学习",
-        "LLM评审",
-        "预算约束",
-        "鲁棒性"
+        "人工复核预算"
       ],
       "title": "JudgeFolio: Weighting LLM Judges Like a Portfolio with Training Priors Across Labeling Budgets",
-      "titleZh": "JudgeFolio：像投资组合一样加权LLM评审的训练先验",
+      "titleZh": "JudgeFolio：怎样用少量人工标签，给多个大模型评审分配权重？",
       "topic": "foundation",
       "updatedAt": "2026-12-07T12:22:23Z"
     },
@@ -4018,7 +4013,7 @@
     },
     {
       "abstract": "Recognizing out-of-distribution (OOD) samples is critical for the real-world deployment of machine learning systems, yet current methods for OOD detection largely rely on hand-crafted heuristics that separate seen from unseen classes. In this paper, we take a different approach. Similar to weight space learning, which studies the common structure of neural networks by analyzing and leveraging their parameters, we hypothesize that neural networks also exhibit common structures in their full activation traces on both normal and OOD samples. To exploit this, we propose a new learning paradigm called activation space learning (ASL), which uses full activation traces of open-source neural networks as a data modality with the goal of modeling and understanding their structure. Building on this, we create ASL-OOD, a transformer model that operates on tokenized activations across layers to distinguish normal from abnormal behavior. In turn, this allows us to perform OOD detection for unseen models without access to their training data, which we evaluate against strong baselines across unseen random seeds, training datasets, architectures, and tasks, showing the strong performance and generalization of ASL-OOD. We will release our code.",
-      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisModel": "OpenAI GPT-OSS-120B · Cloudflare Workers AI · Codex 校订",
       "analysisStatus": "ai-enriched",
       "analysisUpdatedAt": "2026-12-07T15:30:18Z",
       "authors": [
@@ -4032,25 +4027,23 @@
       "id": "arxiv-2612.11303",
       "paperUrl": "https://arxiv.org/abs/2612.11303",
       "pdfUrl": "https://arxiv.org/pdf/2612.11303",
-      "priority": "focus",
-      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "priority": "explore",
+      "publicationNote": "解读仅基于公开摘要，未核对全文。",
       "readBasis": "abstract",
-      "readingHint": "需核实Transformer对不同网络架构的激活序列是否真的具备跨模型的泛化能力，以及激活标记化过程是否会导致信息损失。",
-      "relevance": "可作为主动学习的选样信号：在标注预算受限时，先用ASL‑OOD筛除可能的分布外样本，减少无效标注成本；亦可用于开放集标注或联邦学习场景中，服务器在不访问本地训练数据的前提下评估模型输出的异常程度。适用边界在于需要访问模型的内部激活；对仅提供黑盒输出的模型不适用。若结合标签鲁棒训练，可在检测到OOD后采用噪声标签或自监督方式提升模型稳健性。",
+      "readingHint": "换到新架构后，不同层数和维度的激活如何转换为可比较的序列？",
+      "relevance": "在开放集主动学习里，可以先用它标出疑似未知类，再比较单层置信度与多层激活对已知类选样纯度的影响。只开放预测接口的模型难以直接使用。",
       "score": 8.0,
       "sources": [
         "https://arxiv.org/abs/2612.11303"
       ],
-      "summary": "本文将传统的基于手工启发式的分布外（OOD）检测改为学习激活空间的方式。作者提出激活空间学习（ASL）概念，将开源神经网络在正常样本和OOD样本上的完整激活轨迹视为一种数据模态，进而构建基于Transformer的ASL‑OOD模型，对跨层激活进行标记化并学习其结构差异，以区分正常与异常行为。核心机制是利用全激活序列捕捉网络的共性结构，而不是依赖单一层或统计特征。实验据称在未见的随机种子、训练数据、网络架构和任务上均优于强基线，展示了对未知模型的检测能力。该方法的成立前提是能够获取目标模型的完整激活轨迹并进行合理的标记化处理。",
+      "summary": "ASL-OOD 把神经网络各层的激活组织成序列，训练 Transformer 识别异常模式。应用到未见过的模型时，无需取得该模型的训练数据，但要能读取内部激活。作者从随机种子、训练集、架构和任务四个角度检验了泛化能力。",
       "tags": [
-        "激活空间学习",
         "分布外检测",
-        "Transformer",
-        "开放集",
-        "主动学习"
+        "跨模型泛化",
+        "激活空间"
       ],
       "title": "Activation Space Learning for Out-of-Distribution Detection",
-      "titleZh": "激活空间学习用于分布外检测",
+      "titleZh": "ASL-OOD：从多层激活中识别分布外样本",
       "topic": "openworld",
       "updatedAt": "2026-12-07T15:30:18Z"
     },
@@ -4099,7 +4092,7 @@
     },
     {
       "abstract": "Conformal prediction provides distribution-free risk control for open-ended large language model (LLM) generation, yet constructing a reliable prediction set depends on both how many candidate answers are sampled and how those candidates are pruned. Existing conformal wrappers either fix the sampling budget at a large constant, such as twenty generations per query, and calibrate a single output threshold, or decouple sampling and filtering across separate risk budgets over unclustered raw generations without joint cost optimization or an end-to-end PAC guarantee. Fixed-budget wrappers waste sampling compute and induce tail-cluster inflation that can enlarge prediction sets at high budgets. Bringing the sampling budget inside clustered calibration resolves this bottleneck, yet it breaks classical monotone risk control. We jointly calibrate the sampling budget and a continuous cluster-support threshold, making the compute resource to be minimized an explicit coordinate of the calibration grid. Across eight open-weight LLMs on TriviaQA and CoQA under two automatic admissibility oracles, the grid reveals asymmetric monotonicity: miscoverage risk is weakly monotone in the support threshold at any fixed budget, whereas increasing the budget induces frequent pointwise non-monotonic flips. We introduce TriCal, a dual-track framework that optimizes a configurable compute-and-size cost under a single target risk level alpha. TriCal-CRC adapts non-monotone stability-based risk control for empirical marginal risk, while TriCal-LTT applies a zero-split uniform exact Bretz graphical test for end-to-end finite-sample PAC certification with explicit abstention. Across 200 calibration-test splits, TriCal meets target set miscoverage while sharply reducing generations per query, avoiding unclustered set bloat, and improving PAC deployment and co-deployed efficiency over native baselines.",
-      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisModel": "OpenAI GPT-OSS-120B · Cloudflare Workers AI · Codex 校订",
       "analysisStatus": "ai-enriched",
       "analysisUpdatedAt": "2026-12-07T15:39:14Z",
       "authors": [
@@ -4117,25 +4110,23 @@
       "id": "arxiv-2612.11321",
       "paperUrl": "https://arxiv.org/abs/2612.11321",
       "pdfUrl": "https://arxiv.org/pdf/2612.11321",
-      "priority": "focus",
-      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "priority": "explore",
+      "publicationNote": "解读仅基于公开摘要，未核对全文。",
       "readBasis": "abstract",
-      "readingHint": "TriCal‑LTT 中零分割均匀 Bretz 图检验的具体实现细节以及放弃策略是如何定义的？",
-      "relevance": "可借用本文的采样预算作为主动学习或成本约束的选样信号，将其纳入标签预算优化；聚类支持阈值可作为置信度/可接受性信号用于标签复核或鲁棒训练的样本筛选。论文结果提供在给定误覆盖率 α 下的最小生成次数和预测集大小的联合优化方案，迁移时需保证生成候选能够有效聚类且风险度量可评估，方可直接复用其双轨校准网格和 PAC 证书机制。",
+      "readingHint": "当系统无法给出满足风险要求的答案集时，实验如何计算弃答成本？",
+      "relevance": "用大模型辅助标注时，可以比较固定生成次数和按校准结果分配次数。固定可接受的漏答率，分别记录推理成本与人工复核量。",
       "score": 8.0,
       "sources": [
         "https://arxiv.org/abs/2612.11321"
       ],
-      "summary": "本文在保持分布无关风险控制的前提下，改进大语言模型开放式生成的预测集。将采样预算与聚类支持阈值共同校准，使计算资源成为显式坐标，突破固定预算做法。提出双轨框架 TriCal：TriCal‑CRC 用非单调稳定性控制经验边际风险，TriCal‑LTT 采用零分割均匀 Bretz 检验实现有限样本 PAC 证书并允许放弃。实验在八种开源 LLM 的 TriviaQA 与 CoQA 上，跨 200 次划分，证实在满足目标误覆盖率 α 时显著降低每查询的生成次数，避免集合膨胀，提升 PAC 部署效率。适用于可聚类候选并具备风险度量的场景。",
+      "summary": "同一个问题多生成几次，可能会多出一些低频答案，最终候选集反而变大。TriCal 联合选择生成次数和答案聚类的保留阈值。作者用 8 个开放权重模型在 TriviaQA 和 CoQA 上做了 200 次校准与测试划分，在满足目标漏答风险的同时减少了每个问题的生成次数。",
       "tags": [
-        "风险控制",
-        "大语言模型",
-        "采样预算",
-        "聚类",
-        "PAC 证书"
+        "共形预测",
+        "生成预算",
+        "风险控制"
       ],
       "title": "TriCal: Joint Risk-Controlled Calibration of Sampling and Prediction Sets for Open-Ended Language Generation",
-      "titleZh": "TriCal：联合风险控制的采样与预测集校准",
+      "titleZh": "TriCal：生成几次、保留哪些答案，能否一起校准？",
       "topic": "uncertainty",
       "updatedAt": "2026-12-07T15:39:14Z"
     },
@@ -4566,7 +4557,7 @@
     },
     {
       "abstract": "Conformal prediction provides finite-sample prediction sets with marginal coverage guarantees under exchangeability. In many-class classification with only a few calibration examples per class, class-specific thresholds are unstable, whereas a global threshold ignores heterogeneous class difficulty. We propose SURE-CP, a support-driven framework for grouped conformal prediction under extreme data scarcity. SURE-CP learns a calibration-sharing structure from a separate support set, then pools calibration scores within the resulting groups to estimate group-specific thresholds while preserving the split-conformal procedure. Experiments across six balanced many-class benchmarks and three conformal scores show improved empirical class-level reliability. Across the six benchmarks, SURE-CP reduces the fraction of under-covered classes by 16.5% over Standard CP and 6.6% over Clustered CP, and reduces the mean undercoverage gap by 26.5% and 12.4%, respectively, while maintaining competitive coverage-efficiency trade-offs. These results support support-driven calibration sharing as an effective strategy for conformal prediction with extremely scarce calibration data.",
-      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisModel": "OpenAI GPT-OSS-120B · Cloudflare Workers AI · Codex 校订",
       "analysisStatus": "ai-enriched",
       "analysisUpdatedAt": "2026-12-10T05:17:00Z",
       "authors": [
@@ -4585,24 +4576,22 @@
       "paperUrl": "https://arxiv.org/abs/2612.12149",
       "pdfUrl": "https://arxiv.org/pdf/2612.12149",
       "priority": "explore",
-      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "publicationNote": "解读仅基于公开摘要，未核对全文。",
       "readBasis": "abstract",
-      "readingHint": "需核实 SURE-CP 如何构建支持集以及在组划分过程中是否保持交换性假设，特别是支持集是否需要类标签或仅依赖特征相似性。",
-      "relevance": "可将 SURE-CP 的校准共享思路用于主动学习的选样信号——例如在标签预算极低时，以支持集构建的组信息指导不确定性或多样性采样，从而在少量标注样本上提升覆盖可靠性。适用于预算受限、标签获取成本高的场景；在标签噪声或类别不平衡严重时需谨慎，因为方法假设组内难度相对同质且支持集与目标分布近似。可结合标签复核（label review）或鲁棒训练（如噪声标签鲁棒损失）进一步提升在非平衡或噪声环境下的稳健性。",
+      "readingHint": "分组策略依赖多少额外的支持集标签，少数类样本再减少时分组是否稳定？",
+      "relevance": "可以把支持集也算进标注预算，比较分组校准与全局校准在长尾数据上的表现。论文摘要报告的是均衡基准，长尾场景仍要单独验证。",
       "score": 7.0,
       "sources": [
         "https://arxiv.org/abs/2612.12149"
       ],
-      "summary": "本文在每类校准样本极少的多类分类场景下，提出了 SURE-CP——一种利用独立支持集学习校准共享结构的分组共形预测框架。通过在支持集上发现可共享的校准组，并在同组内汇聚校准分数以估计组特定阈值，保持 split‑conformal 的有限样本覆盖保证。实验在六个平衡的多类基准以及三种共形得分上验证：SURE-CP 将未覆盖类比例相较于标准 CP 降低 16.5 个百分点、相较于聚类 CP 降低 6.6 个百分点；平均未覆盖差距分别降低 26.5 个百分点和 12.4 个百分点，同时保持竞争性的覆盖‑效率权衡。该结果表明，在极度校准数据稀缺时，支持驱动的校准共享是提升类级可靠性的有效手段，前提是存在可用于学习共享结构的额外支持集且类分布相对平衡。",
+      "summary": "各类单独估计阈值容易受少量样本影响，全局共用阈值又会忽略类别难度差异。SURE-CP 先用独立支持集确定分组，再汇集同组的校准分数。在六个类别均衡的多分类基准上，覆盖率未达标的类别占比相对标准共形预测降低 16.5%，相对聚类共形预测降低 6.6%。",
       "tags": [
         "共形预测",
         "校准共享",
-        "极端稀缺",
-        "分组方法",
-        "主动学习"
+        "少样本学习"
       ],
       "title": "SURE-CP: Support-Driven Calibration Sharing for Grouped Conformal Prediction with Extremely Data-Scarce Classes",
-      "titleZh": "SURE-CP：极度数据稀缺类的支持驱动校准共享分组共形预测",
+      "titleZh": "SURE-CP：每类只有几个校准样本，哪些类别可以共用阈值？",
       "topic": "uncertainty",
       "updatedAt": "2026-12-10T05:17:00Z",
       "venue": {
@@ -7006,7 +6995,9 @@
     },
     {
       "abstract": "The Mixture of Experts (MoE) framework is widely used in continual learning to mitigate catastrophic forgetting. MoEs typically combine a small inter-task shared parameter space with largely independent expert parameters. However, as the number of tasks increases, the shared space becomes a bottleneck, reintroducing forgetting, while fully independent experts require explicit task ID predictors (e.g., routers), adding complexity. In this work, we eliminate the inter-task shared parameter space and the need for a task ID predictor by enabling expert communication and allowing knowledge to be shared dynamically, akin to human collaboration. We bridge the inter-expert knowledge sharing by leveraging the open-set learning capabilities of a multimodal foundation model (e.g., CLIP), thereby providing \"expert priors\" that bolster each expert's task-specific representations. Guided by these priors, experts learn calibrated inter-task posteriors. Additionally, multivariate Gaussians over the learned posteriors promote complementary specialization among experts. We propose new evaluation benchmarks that simulate realistic continual learning scenarios, and our prior-conditioned strategy consistently outperforms existing methods across diverse settings without relying on reference datasets or replay memory.",
-      "analysisStatus": "metadata-only",
+      "analysisModel": "OpenAI Codex",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-02T03:45:22Z",
       "authors": [
         "Md Abdullah Al Forhad",
         "Yuansheng Zhu",
@@ -7022,21 +7013,23 @@
       "id": "arxiv-2612.03084",
       "paperUrl": "https://arxiv.org/abs/2612.03084",
       "pdfUrl": "https://arxiv.org/pdf/2612.03084",
-      "priority": "background",
-      "publicationNote": "arXiv 预印本；录用与代码信息未在元数据模式下独立核验",
+      "priority": "explore",
+      "publicationNote": "解读仅基于公开摘要，未核对全文。",
       "readBasis": "abstract",
-      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验；当前判断仅基于 arXiv 摘要。",
-      "relevance": "早期检索收录。按当前研究偏好，暂无足够证据推荐为精读论文。",
+      "readingHint": "新旧任务语义高度相似时，专家间的互补性是否仍能保持？",
+      "relevance": "可用作开放环境里的对照方法，考察不保存旧样本时，专家分工能否缓解新任务到来后的置信度漂移。原文研究的是持续学习，尚需另测选样收益。",
       "score": 0.0,
       "sources": [
         "https://arxiv.org/abs/2612.03084"
       ],
-      "summary": "The Mixture of Experts (MoE) framework is widely used in continual learning to mitigate catastrophic forgetting. MoEs typically combine a small inter-task shared parameter space with largely independent expert parameters. However, as the number of tasks increases, the shared space becomes a bottleneck, reintroducing forgetting, while fully independent experts require explicit task ID predictors (e.g., routers), adding complexity. In this work, we eliminate the inter-task shared parameter space and the need for a task ID predictor by enabling expert communication and allowing knowledge to be shared dynamically, akin to human collaboration. We bridge the inter-expert knowledge sharing by leveraging the open-set learning capabilities of a multimodal foundation model (e.g., CLIP), thereby providing \"expert priors\" that bolster each expert's task-specific representations. Guided by these priors, experts learn calibrated inter-task posteriors. Additionally, multivariate Gaussians over the learned posteriors promote complementary specialization among experts. We propose new evaluation benchmarks that simulate realistic continual learning scenarios, and our prior-conditioned strategy consistently outperforms existing methods across diverse settings without relying on reference datasets or replay memory.",
+      "summary": "随着任务增多，共享参数可能成为遗忘的来源。作者用 CLIP 等多模态模型提供先验，让专家动态共享信息，校准跨任务预测，并鼓励各专家形成互补分工。摘要报告在多种持续学习设置中取得改进，且无需回放历史样本或额外预测任务编号。",
       "tags": [
-        "open-set"
+        "多模态持续学习",
+        "混合专家",
+        "置信度校准"
       ],
       "title": "Mixing Expertise with Confidence: A Mixture of Experts Framework for Robust Multi-Modal Continual Learning",
-      "titleZh": "Mixing Expertise with Confidence: A Mixture of Experts Framework for Robust Multi-Modal Continual Learning",
+      "titleZh": "多模态持续学习：不用任务编号，多个专家怎样协作？",
       "topic": "openworld",
       "updatedAt": "2026-12-02T03:45:22Z",
       "venue": {
@@ -9197,7 +9190,9 @@
     },
     {
       "abstract": "Open-set graph domain adaptation addresses a practical yet challenging setting, where the target graph contains all the known classes in the source graph, and extra new classes unseen in the source. The goal is to classify target nodes belonging to the source label space into corresponding known classes, while recognizing those belonging to target-private label space as ``unknown'' class. Current research on open-set graph domain adaptation is still at an early stage, and three critical challenges remain less explored, i.e., how to 1) suppress message passing between inter-class nodes, 2) mitigate model-bias and reduce open-set risk, and 3) align class-conditional distributions for known classes while pushing target unknown class much farther away from the source. To address these challenges, we propose a novel unknown-aware contrastive graph domain adaptation (UCGA) method. First, we devise a class-aware attention learning mechanism to lower the attention weight of inter-class edges. Second, to avoid model-bias and reduce open-set risk, we select representative target nodes to expand the training set, by a novel unknown-aware dual-ratio selection strategy with theoretical justification on proper optimization in label-noise learning. Last, we propose a novel unknown-aware dual-temperature contrastive graph domain adaptation module with theoretical justification, to not only reduce intra-class domain discrepancy while enlarging inter-class domain discrepancy for known classes, but also push target unknown class much farther away from source known classes, effectively enhancing open-set discrimination and unknown detection. Extensive experiments across various types of cross-graph datasets demonstrate the outperformance of the proposed UCGA over state-of-the-art methods.",
-      "analysisStatus": "metadata-only",
+      "analysisModel": "OpenAI Codex",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-08T12:57:59Z",
       "authors": [
         "Zhihao Chen",
         "Xiao Shen",
@@ -9212,23 +9207,23 @@
       "id": "arxiv-2611.40711",
       "paperUrl": "https://arxiv.org/abs/2611.40711",
       "pdfUrl": "https://arxiv.org/pdf/2611.40711",
-      "priority": "explore",
-      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "priority": "focus",
+      "publicationNote": "解读仅基于公开摘要，未核对全文。",
       "readBasis": "abstract",
-      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
-      "relevance": "研究方向为开放世界。匹配词包括open set、unknown class、unknown detection。",
+      "readingHint": "消融实验能否分离节点选择与双温度对比学习对未知类识别的贡献？",
+      "relevance": "值得借鉴的是扩充训练集时如何控制未知类混入。可以固定复核预算，对比双比例策略与纯置信度筛选的错标率。文中的节点筛选和付费人工查询需要分开计量。",
       "score": 8.0,
       "sources": [
         "https://arxiv.org/abs/2611.40711"
       ],
-      "summary": "Open-set graph domain adaptation addresses a practical yet challenging setting, where the target graph contains all the known classes in the source graph, and extra new classes unseen in the source. The goal is to classify target nodes belonging to the source label space into corresponding known classes, while recognizing those belonging to target-private label space as ``unknown'' class. Current research on open-set graph domain adaptation is still at an early stage, and three critical challenges remain less explored, i.e., how to 1) suppress message passing between inter-class nodes, 2) mitigate model-bias and reduce open-set risk, and 3) align class-conditional distributions for known classes while pushing target unknown class much farther away from the source. To address these challenges, we propose a novel unknown-aware contrastive graph domain adaptation (UCGA) method. First, we devise a class-aware attention learning mechanism to lower the attention weight of inter-class edges. Second, to avoid model-bias and reduce open-set risk, we select representative target nodes to expand the training set, by a novel unknown-aware dual-ratio selection strategy with theoretical justification on proper optimization in label-noise learning. Last, we propose a novel unknown-aware dual-temperature contrastive graph domain adaptation module with theoretical justification, to not only reduce intra-class domain discrepancy while enlarging inter-class domain discrepancy for known classes, but also push target unknown class much farther away from source known classes, effectively enhancing open-set discrimination and unknown detection. Extensive experiments across various types of cross-graph datasets demonstrate the outperformance of the proposed UCGA over state-of-the-art methods.",
+      "summary": "跨图迁移时，新类别可能被强制归入已知类。UCGA 降低类别不同的节点之间的注意力权重，利用双比例策略选择目标节点扩充训练集，再通过双温度对比学习对齐同类节点，并拉开未知类与已知类的距离。作者在多个跨图数据集上报告了改进。",
       "tags": [
-        "open set",
-        "unknown class",
-        "unknown detection"
+        "开放集",
+        "图域适应",
+        "未知类识别"
       ],
       "title": "Unknown-aware Dual-temperature Open-set Contrastive Graph Domain Adaptation",
-      "titleZh": "Unknown-aware Dual-temperature Open-set Contrastive Graph Domain Adaptation",
+      "titleZh": "UCGA：目标图里出现未知类时，哪些节点适合加入训练？",
       "topic": "openworld",
       "updatedAt": "2026-12-08T12:57:59Z",
       "venue": {
@@ -17548,7 +17543,9 @@
     },
     {
       "abstract": "Zero-Shot Multimodal Anomaly Detection (ZSMAD) aims to identify both appearance and geometric defects in novel categories without relying on target-specific training data, making it especially valuable in real-world scenarios constrained by data scarcity, privacy concerns, or high annotation costs. While recent approaches successfully adapt vision-language models like CLIP to achieve this open-vocabulary generalization, they still face significant challenges: (i) severe geometric information loss during 3D-to-2D point cloud rendering; (ii) spatially noisy 2D feature maps produced by raw CLIP patch embeddings, compounded by shallow late-stage modality fusion; and (iii) severe cross-modal semantic misalignment due to decoupled processing streams. To address these limitations, we propose AggCLIP, a novel framework that adapts frozen CLIP representations for ZSMAD by explicitly incorporating local geometric structure and visual spatial context. Specifically, to accurately localize fine-grained defects, we design a Geometry-Aware Spatial Aggregation (GSA) module that refines back-projected 3D point features via density-adaptive neighborhood weighting, alongside a Context-Aware Spatial Aggregation (CSA) module that smooths multi-scale 2D patch embeddings using a lightweight trainable adapter. Furthermore, to prevent semantic drift between modalities, we introduce a Dual-Stream Prompt Contrastive (DSPC) loss, which aligns the abstract concepts of normality and abnormality across the point cloud and RGB streams. Extensive experiments demonstrate that the proposed AggCLIP framework achieves state-of-the-art performance on the MVTec 3D-AD and Eyecandies benchmarks under both one-vs-rest and cross-dataset zero-shot settings, notably surpassing the strongest competitive methods by up to 2.9% in pixel-level AUPRO.",
-      "analysisStatus": "metadata-only",
+      "analysisModel": "OpenAI Codex",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-11-18T15:49:05Z",
       "authors": [
         "Zhi Li",
         "Hanyu Wang",
@@ -17563,22 +17560,23 @@
       "paperUrl": "https://arxiv.org/abs/2611.24643",
       "pdfUrl": "https://arxiv.org/pdf/2611.24643",
       "priority": "explore",
-      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "publicationNote": "解读仅基于公开摘要，未核对全文。",
       "readBasis": "abstract",
-      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
-      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation cost、annotation。",
+      "readingHint": "跨数据集测试时，性能改进主要来自几何特征聚合，还是跨模态对齐？",
+      "relevance": "可以检验图像与点云判断不一致的区域是否更值得人工复核，按相同标注面积比较缺陷检出率。该方法需要配对的多模态数据。",
       "score": 3.0,
       "sources": [
         "https://arxiv.org/abs/2611.24643"
       ],
-      "summary": "Zero-Shot Multimodal Anomaly Detection (ZSMAD) aims to identify both appearance and geometric defects in novel categories without relying on target-specific training data, making it especially valuable in real-world scenarios constrained by data scarcity, privacy concerns, or high annotation costs. While recent approaches successfully adapt vision-language models like CLIP to achieve this open-vocabulary generalization, they still face significant challenges: (i) severe geometric information loss during 3D-to-2D point cloud rendering; (ii) spatially noisy 2D feature maps produced by raw CLIP patch embeddings, compounded by shallow late-stage modality fusion; and (iii) severe cross-modal semantic misalignment due to decoupled processing streams. To address these limitations, we propose AggCLIP, a novel framework that adapts frozen CLIP representations for ZSMAD by explicitly incorporating local geometric structure and visual spatial context. Specifically, to accurately localize fine-grained defects, we design a Geometry-Aware Spatial Aggregation (GSA) module that refines back-projected 3D point features via density-adaptive neighborhood weighting, alongside a Context-Aware Spatial Aggregation (CSA) module that smooths multi-scale 2D patch embeddings using a lightweight trainable adapter. Furthermore, to prevent semantic drift between modalities, we introduce a Dual-Stream Prompt Contrastive (DSPC) loss, which aligns the abstract concepts of normality and abnormality across the point cloud and RGB streams. Extensive experiments demonstrate that the proposed AggCLIP framework achieves state-of-the-art performance on the MVTec 3D-AD and Eyecandies benchmarks under both one-vs-rest and cross-dataset zero-shot settings, notably surpassing the strongest competitive methods by up to 2.9% in pixel-level AUPRO.",
+      "summary": "点云投影到二维时会丢失局部几何细节，图像特征也可能混入空间噪声。AggCLIP 在冻结 CLIP 的基础上分别聚合三维邻域与二维上下文，并用对比损失对齐两种模态对异常的理解。作者在两个基准上报告，像素级 AUPRO 最多提高 2.9%。",
       "tags": [
-        "annotation cost",
-        "annotation"
+        "零样本学习",
+        "异常检测",
+        "多模态对齐"
       ],
       "title": "AggCLIP: Aggregating CLIP for Zero-Shot Multimodal Anomaly Detection",
-      "titleZh": "AggCLIP: Aggregating CLIP for Zero-Shot Multimodal Anomaly Detection",
-      "topic": "foundation",
+      "titleZh": "AggCLIP：结合点云和图像，定位新类别里的细小缺陷",
+      "topic": "openworld",
       "updatedAt": "2026-11-18T15:49:05Z",
       "venue": {
         "evidence": "publisher",
@@ -32943,7 +32941,9 @@
     },
     {
       "abstract": "Partial multi-label learning (PML) aims to train a classifier on datasets whose instances are over-annotated with not only relevant labels but also irrelevant labels, which is common when datasets are collected from crowd-sourcing platform. Existing works primarily approach it from a curriculum learning perspective, leveraging the memorization effect to disambiguate noisy labels and produce robust predictions. However, these methods are based on non-adaptive weighting functions and lack theoretical guidance for optimal weighting. To overcome these issues, a calibrated disambiguation model named PML-CD is proposed. We first formulate the optimal weighting function for curriculum-based disambiguation, which is equivalent to the calibration of the model's predicted confidences, thus providing guidance for curriculum designing. To obtain the optimal weighting function from PML dataset during the training, a transferable calibrator is designed, which takes the histogram of positive samples' confidences as input, and outputs the optimal curriculum weighting for training. Prototype alignment regularization is also proposed to promote the model's performance. Experiments conducted on Pascal VOC, MS-COCO, NUS-WIDE and CUB have verified that our method outperforms existing state-of-the-art PML methods.",
-      "analysisStatus": "metadata-only",
+      "analysisModel": "OpenAI Codex",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-10-13T03:04:04Z",
       "authors": [
         "Zhuoming Li",
         "Yuheng Jia",
@@ -32957,21 +32957,23 @@
       "id": "arxiv-2610.17635",
       "paperUrl": "https://arxiv.org/abs/2610.17635",
       "pdfUrl": "https://arxiv.org/pdf/2610.17635",
-      "priority": "explore",
-      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "priority": "focus",
+      "publicationNote": "解读仅基于公开摘要，未核对全文。",
       "readBasis": "abstract",
-      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
-      "relevance": "研究方向为噪声与弱监督。匹配词包括noisy label。",
+      "readingHint": "校准器跨数据集迁移时，类别频率变化会怎样影响误删真实标签的比例？",
+      "relevance": "可以用校准前后权重差异最大的样本安排人工复核，在相同标签检查次数下，与直接复核低置信度标签比较。",
       "score": 2.0,
       "sources": [
         "https://arxiv.org/abs/2610.17635"
       ],
-      "summary": "Partial multi-label learning (PML) aims to train a classifier on datasets whose instances are over-annotated with not only relevant labels but also irrelevant labels, which is common when datasets are collected from crowd-sourcing platform. Existing works primarily approach it from a curriculum learning perspective, leveraging the memorization effect to disambiguate noisy labels and produce robust predictions. However, these methods are based on non-adaptive weighting functions and lack theoretical guidance for optimal weighting. To overcome these issues, a calibrated disambiguation model named PML-CD is proposed. We first formulate the optimal weighting function for curriculum-based disambiguation, which is equivalent to the calibration of the model's predicted confidences, thus providing guidance for curriculum designing. To obtain the optimal weighting function from PML dataset during the training, a transferable calibrator is designed, which takes the histogram of positive samples' confidences as input, and outputs the optimal curriculum weighting for training. Prototype alignment regularization is also proposed to promote the model's performance. Experiments conducted on Pascal VOC, MS-COCO, NUS-WIDE and CUB have verified that our method outperforms existing state-of-the-art PML methods.",
+      "summary": "部分多标签学习中，候选集合可能包含无关标签。PML-CD 把逐步筛选标签时如何分配权重转化为置信度校准问题。校准器读取正样本置信度直方图，给出训练权重，再配合原型对齐。作者在 Pascal VOC、MS-COCO、NUS-WIDE 和 CUB 上做了比较。",
       "tags": [
-        "noisy label"
+        "部分多标签学习",
+        "噪声标签",
+        "置信度校准"
       ],
       "title": "Calibrated Disambiguation for Partial Multi-label Learning",
-      "titleZh": "Calibrated Disambiguation for Partial Multi-label Learning",
+      "titleZh": "PML-CD：一条样本带了太多候选标签，怎样识别多余的标签？",
       "topic": "noise",
       "updatedAt": "2026-10-13T03:04:04Z",
       "venue": {

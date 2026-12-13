@@ -17,6 +17,12 @@ const emptyLibrary:Library={schemaVersion:1,generatedAt:seed.generatedAt,papers:
 const emptyStatus:UpdateStatus={schemaVersion:1,generatedAt:seed.generatedAt,status:"ok",mode:"metadata-only",editionDate:seed.date,fetched:0,selected:seed.papers.length,librarySize:0,error:null};
 const dataUrl=(path:string)=>`${import.meta.env.BASE_URL}data/${path}`;
 const preferredKey="research-daily-preferred-topics-v1";
+function initialVenueFilter():VenueFilter {
+  const params=new URLSearchParams(window.location.search);
+  if(params.get("view")!=="ccf")return "any";
+  const status=params.get("status");
+  return status==="verified"||status==="accepted"||status==="published"?status:"a";
+}
 const topicLabel=(paper:Paper)=>topics.find(t=>t.id===paper.topic)?.label;
 const isGuide=(paper:Paper)=>paper.analysisStatus!=="metadata-only";
 function searchIndex(p:Paper) {
@@ -78,12 +84,12 @@ export default function ResearchDashboard() {
   const [feed,setFeed]=useState<Feed>(defaultFeed);
   const [library,setLibrary]=useState<Library>(emptyLibrary);
   const [status,setStatus]=useState<UpdateStatus>(emptyStatus);
-  const [view,setView]=useState<View>("all");
+  const [venueFilter,setVenueFilter]=useState<VenueFilter>(initialVenueFilter);
+  const [view,setView]=useState<View>(venueFilter==="any"?"all":"library");
   const [topic,setTopic]=useState("all");
   const [query,setQuery]=useState("");
   const [onlyUnread,setOnlyUnread]=useState(false);
   const [onlyFocus,setOnlyFocus]=useState(false);
-  const [venueFilter,setVenueFilter]=useState<VenueFilter>("any");
   const [onlyGuides,setOnlyGuides]=useState(false);
   const [preferred,setPreferred]=useState<Topic[]>([]);
   const [libraryLoading,setLibraryLoading]=useState(false);
@@ -135,7 +141,7 @@ export default function ResearchDashboard() {
   const needsLibrary=view==="library" || (view==="saved"&&Object.keys(saved).length>0);
   const loadedVersion=useRef(-1);
   useEffect(()=>{
-    if(!needsLibrary || loadedVersion.current===libraryVersion)return;
+    if(loading || !needsLibrary || loadedVersion.current===libraryVersion)return;
     const request=new AbortController();
     setLibraryLoading(true);setLibraryError(false);
     fetch(dataUrl("library.json"),{cache:"no-cache",signal:request.signal})
@@ -149,7 +155,7 @@ export default function ResearchDashboard() {
       .catch(()=>{if(!request.signal.aborted)setLibraryError(true);})
       .finally(()=>{if(!request.signal.aborted)setLibraryLoading(false);});
     return ()=>request.abort();
-  },[needsLibrary,libraryVersion]);
+  },[needsLibrary,libraryVersion,loading]);
   useEffect(()=>{
     void load();
     try {
@@ -228,6 +234,19 @@ export default function ResearchDashboard() {
   },[view,saved,library,feed]);
   const isFocus=view==="focus"||onlyFocus;
   const inCcf=view==="library"&&venueFilter!=="any";
+  useEffect(()=>{
+    // Keep the publication tab bookmarkable without putting searches or personal preferences in URLs.
+    const url=new URL(window.location.href);
+    if(inCcf){
+      url.searchParams.set("view","ccf");
+      if(venueFilter==="a")url.searchParams.delete("status");
+      else url.searchParams.set("status",venueFilter);
+    }else if(url.searchParams.get("view")==="ccf"){
+      url.searchParams.delete("view");
+      url.searchParams.delete("status");
+    }
+    if(url.href!==window.location.href)window.history.replaceState(window.history.state,"",url);
+  },[inCcf,venueFilter]);
   const readSet=useMemo(()=>new Set(read),[read]);
   const textIndex=useMemo(()=>new Map(sourcePapers.map(p=>[p.id,searchIndex(p)])),[sourcePapers]);
   const baseMatches=useMemo(()=>{
@@ -253,7 +272,7 @@ export default function ResearchDashboard() {
   },[topicPapers,readSet,topic,sort,preferred,inCcf]);
   const visiblePapers=view==="library"?papers.slice(0,shown):papers;
   const focusCount=feed.edition.papers.filter(p=>p.priority==="focus").length;
-  const inLibrary=needsLibrary&&libraryLoading;
+  const inLibrary=needsLibrary&&(loading||libraryLoading||(loadedVersion.current!==libraryVersion&&!libraryError));
   const scope=feed.edition.selection;
   const nextUnread=papers.findIndex(p=>!readSet.has(p.id));
   const sourceUnread=papers.filter(p=>!readSet.has(p.id)).length;

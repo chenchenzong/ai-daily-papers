@@ -20,6 +20,8 @@
 
 ## CCF A 标记
 
+可直接打开[全部 CCF A 标记](https://chenchenzong.github.io/ai-daily-papers/?view=ccf)或[已核实发表](https://chenchenzong.github.io/ai-daily-papers/?view=ccf&status=verified)。切换发表状态后可收藏当前网址。个人阅读偏好和搜索词保留在当前浏览器。
+
 按 [CCF 第七版目录](https://www.ccf.org.cn/Academic_Evaluation/By_category/)匹配与研究方向相关的 20 个会议和 16 个期刊，范围见 `scripts/venues.py`。不根据摘要或模型猜测发表状态。排除在审、投稿、Workshop、Findings、短文等不符合分级要求或证据不足的记录。自动规则无法保证覆盖所有别名与稿件类型，未标注不代表未发表。
 
 - “作者注明录用”来自 arXiv 的录用说明或尚缺完整出版信息的作者书目。
