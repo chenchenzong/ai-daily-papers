@@ -1,13 +1,27 @@
+# Frontend build output and dependencies
 node_modules/
 dist/
-__pycache__/
-*.py[cod]
-.venv/
+
+# Local environment and secrets
 .env
 .env.*
 !.env.example
-*.log
-.DS_Store
-.tmp-*
-site-history-export.json
 
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Tooling and operating-system files
+.DS_Store
+*.log
+npm-debug.log*
+pnpm-debug.log*
+.idea/
+.vscode/
+
+# Generated research data under public/data/ is intentionally committed.

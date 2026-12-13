@@ -1,0 +1,139 @@
+name: Update papers and deploy Pages
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    # GitHub cron uses UTC. 00:00 UTC is 08:00 in Asia/Shanghai.
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+    inputs:
+      backfill_days:
+        description: "Optional look-back window in days (for example, 90)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-daily-papers-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 10
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: pnpm
+
+      - name: Install frontend dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Update the paper data
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          CONFIGURED_AI_BASE_URL: ${{ vars.AI_BASE_URL }}
+          CONFIGURED_AI_MODEL: ${{ vars.AI_MODEL }}
+          BACKFILL_DAYS: ${{ inputs.backfill_days }}
+        run: |
+          set -euo pipefail
+          export AI_BASE_URL="${CONFIGURED_AI_BASE_URL:-https://api.openai.com/v1}"
+          export AI_MODEL="${CONFIGURED_AI_MODEL:-gpt-4o-mini}"
+
+          args=()
+          if [[ -n "${BACKFILL_DAYS:-}" ]]; then
+            if [[ ! "$BACKFILL_DAYS" =~ ^[1-9][0-9]*$ ]]; then
+              echo "backfill_days must be a positive integer" >&2
+              exit 2
+            fi
+            args+=(--backfill-days "$BACKFILL_DAYS")
+          fi
+
+          python3 scripts/update_library.py "${args[@]}"
+
+      - name: Validate generated content
+        run: python3 scripts/validate_content.py
+
+      - name: Run tests
+        run: pnpm test
+
+      - name: Build the GitHub Pages site
+        env:
+          BASE_PATH: /ai-daily-papers/
+        run: pnpm build
+
+      - name: Commit updated JSON data
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          set -euo pipefail
+          git add -A -- public/data
+
+          unexpected="$(git diff --cached --name-only -- public/data | grep -Ev '^public/data/.+\.json$' || true)"
+          if [[ -n "$unexpected" ]]; then
+            echo "Refusing to commit unexpected generated files:" >&2
+            echo "$unexpected" >&2
+            exit 1
+          fi
+
+          if git diff --cached --quiet -- public/data; then
+            echo "Paper data is already up to date."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          update_date="$(TZ=Asia/Shanghai date +%F)"
+          git commit -m "chore(data): update papers for ${update_date}"
+
+          # Deliberately avoid force-pushing. A concurrent human update makes this
+          # step fail safely; rerunning the workflow regenerates from the new HEAD.
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v6
+
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./dist
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

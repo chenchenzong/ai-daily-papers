@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "editionMaxPapers": 12,
+  "editionLookbackDays": 8,
+  "aiMaxPapersPerRun": 8,
+  "minScore": 2.0,
+  "editionMinScoreByTopic": {
+    "active": 5.0,
+    "openworld": 5.0,
+    "noise": 5.0,
+    "federated": 5.0,
+    "foundation": 5.0,
+    "uncertainty": 4.5
+  },
+  "excludeKeywords": [
+    "credit risk",
+    "financial risk",
+    "enterprise risk",
+    "stock market",
+    "portfolio optimization",
+    "fraud detection",
+    "business intelligence",
+    "conversion rate",
+    "cvr prediction"
+  ],
+  "topics": [
+    {
+      "id": "active",
+      "label": "主动学习",
+      "query": "all:\"active learning\"",
+      "keywords": [
+        "active learning",
+        "query strategy",
+        "acquisition function",
+        "label budget",
+        "sample selection",
+        "core-set",
+        "coreset",
+        "data selection"
+      ]
+    },
+    {
+      "id": "openworld",
+      "label": "开放世界",
+      "query": "all:\"open world\" OR all:\"open set\" OR all:\"open-world learning\" OR all:\"novel class discovery\" OR all:\"unknown class\"",
+      "keywords": [
+        "open world",
+        "open-world",
+        "open set",
+        "open-set",
+        "novel class",
+        "unknown class",
+        "new class discovery",
+        "class discovery"
+      ]
+    },
+    {
+      "id": "noise",
+      "label": "噪声与弱监督",
+      "query": "all:\"label noise\" OR all:\"noisy labels\" OR all:\"weak supervision\" OR all:\"imperfect supervision\"",
+      "keywords": [
+        "label noise",
+        "noisy label",
+        "weak supervision",
+        "weak label",
+        "label correction",
+        "robust learning",
+        "annotation noise",
+        "imperfect supervision"
+      ]
+    },
+    {
+      "id": "federated",
+      "label": "联邦主动学习",
+      "query": "all:\"federated active learning\" OR (all:\"federated learning\" AND all:\"active learning\")",
+      "keywords": [
+        "federated active learning",
+        "federated learning",
+        "client selection",
+        "non-iid",
+        "class imbalance",
+        "label budget",
+        "local-global",
+        "decentralized active learning"
+      ]
+    },
+    {
+      "id": "foundation",
+      "label": "大模型辅助标注",
+      "query": "(all:\"vision-language model\" OR all:\"large language model\" OR all:\"foundation model\") AND (all:annotation OR all:labeling OR all:\"data selection\" OR all:\"data curation\")",
+      "keywords": [
+        "active learning",
+        "label budget",
+        "label acquisition",
+        "label query",
+        "labeling budget",
+        "queried labels",
+        "sample selection",
+        "data selection",
+        "annotation",
+        "labeling",
+        "weak annotator",
+        "machine annotation",
+        "pseudo-label",
+        "human feedback",
+        "preference learning",
+        "data curation"
+      ]
+    },
+    {
+      "id": "uncertainty",
+      "label": "不确定性与校准",
+      "query": "all:\"epistemic uncertainty\" OR all:\"aleatoric uncertainty\" OR all:\"uncertainty estimation\" OR all:\"predictive calibration\" OR all:\"selective prediction\"",
+      "keywords": [
+        "epistemic uncertainty",
+        "aleatoric uncertainty",
+        "uncertainty estimation",
+        "calibration",
+        "predictive uncertainty",
+        "selective prediction",
+        "confidence interval",
+        "out-of-distribution"
+      ]
+    }
+  ]
+}

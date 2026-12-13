@@ -1,0 +1,324 @@
+{
+  "date": "2026-12-12",
+  "generatedAt": "2026-12-12T14:58:00Z",
+  "headline": "从标注预算，到预测可靠性",
+  "summary": "本期先关注联邦主动学习中的先验不匹配与局部—全局差异，再看真实标注成本和多样性覆盖的作用。首期收录 8 篇近期研究与 2 篇背景补读，所有论文均保留原始日期。",
+  "searchWindow": "首期精选：2026-11-03 至 2026-12-08 的近期论文；另含 2026 年 5 月与 7 月的背景阅读。来源：arXiv 官方页面与作者项目。",
+  "papers": [
+    {
+      "id": "arxiv-2612.12503",
+      "title": "FalOTS: Orthogonal Target-Aware SAM for Federated Active Learning Under Global Class Imbalance",
+      "titleZh": "全局类别不平衡，也需要训练阶段的校正",
+      "authors": [
+        "Dinh Phu Tran",
+        "Seon Kwon Kim",
+        "Thao Do"
+      ],
+      "hasMoreAuthors": true,
+      "date": "2026-12-08",
+      "dateType": "arXiv 首次提交",
+      "paperUrl": "https://arxiv.org/abs/2612.12503",
+      "pdfUrl": "https://arxiv.org/pdf/2612.12503",
+      "codeUrl": null,
+      "topic": "federated",
+      "tags": [
+        "联邦主动学习",
+        "类别不平衡",
+        "SAM"
+      ],
+      "priority": "focus",
+      "readBasis": "abstract",
+      "summary": "FalOTS 关注全局已标注类别比例与评估目标先验不一致的问题。它按二者的比值构造类别权重，再把目标感知梯度的正交残差加入 SAM 扰动方向，以改善联邦主动学习中的本地训练。",
+      "relevance": "与 FAIRFAL 及你当前的全局类别不平衡研究直接相关。可以比较预算分配、样本查询和训练阶段先验校正各自解决的问题。",
+      "readingHint": "重点核查目标先验的可获得性、类统计的通信要求，以及相同查询策略下优化器的独立增益。以上为基于摘要的阅读建议。",
+      "publicationNote": "预印本；作者注明 Under review",
+      "sources": [
+        "https://arxiv.org/abs/2612.12503"
+      ],
+      "analysisStatus": "human-reviewed"
+    },
+    {
+      "id": "arxiv-2612.09536",
+      "title": "Dual-Space Discrepancy Sampling for Explainable Federated Active Learning",
+      "titleZh": "同时比较局部与全局模型的表征和预测",
+      "authors": [
+        "Ying-Peng Tang",
+        "Chao Ren",
+        "Xiaoli Tang"
+      ],
+      "hasMoreAuthors": true,
+      "date": "2026-12-06",
+      "dateType": "arXiv 首次提交",
+      "paperUrl": "https://arxiv.org/abs/2612.09536",
+      "pdfUrl": "https://arxiv.org/pdf/2612.09536",
+      "codeUrl": null,
+      "topic": "federated",
+      "tags": [
+        "联邦主动学习",
+        "模型不一致性"
+      ],
+      "priority": "focus",
+      "readBasis": "abstract",
+      "summary": "FedMADS 面向基于规则的可解释联邦学习，同时比较局部与全局模型的潜在表征和预测分布。查询分数结合潜在空间 KL 散度与预测交叉熵，寻找单一空间可能遗漏的差异。",
+      "relevance": "与 IFAL 的局部—全局不一致性，以及你对查询模型选择和不同查询器价值评估的讨论接近。其可解释模型设定也提供了一个不同的比较维度。",
+      "readingHint": "优先检查两个空间信号的独立贡献、信息瓶颈解释的条件，以及能否推广到常见深度分类模型。",
+      "publicationNote": "作者在 arXiv 注明 Accepted by AAAI-27；未独立核验会议名单",
+      "sources": [
+        "https://arxiv.org/abs/2612.09536"
+      ],
+      "analysisStatus": "human-reviewed"
+    },
+    {
+      "id": "arxiv-2612.13138",
+      "title": "ReHedge: Replay-Enhanced Hedge for Active Learning Under Audited Annotation Budgets on Imbalanced Drifting Streams",
+      "titleZh": "主动学习比较，要核对实际使用了多少标签",
+      "authors": [
+        "Haopeng Duan",
+        "Hang Zhang",
+        "Jibing Wu"
+      ],
+      "hasMoreAuthors": true,
+      "date": "2026-12-08",
+      "dateType": "arXiv 首次提交",
+      "paperUrl": "https://arxiv.org/abs/2612.13138",
+      "pdfUrl": "https://arxiv.org/pdf/2612.13138",
+      "codeUrl": "https://github.com/Duhope/ReHedge",
+      "topic": "active",
+      "tags": [
+        "主动学习",
+        "分布漂移",
+        "标注成本"
+      ],
+      "priority": "focus",
+      "readBasis": "abstract",
+      "summary": "面向类别不平衡且分布漂移的数据流，ReHedge 将预测器集成、类别平衡回放和样本查询结合，并核算实际标注次数。论文区分训练机制和查询策略的贡献，讨论相同名义预算下真实标签使用量可能不同的问题。",
+      "relevance": "与你关注的预算分配、类别不平衡及鲁棒主动学习相关。其标注成本核算方式，以及将查询收益和训练收益分开验证的设计值得参考。",
+      "readingHint": "核查训练、回放和查询各自消耗的标签是否被统一计费；不要只比较名义查询比例。",
+      "publicationNote": "按 arXiv 版本收录",
+      "sources": [
+        "https://arxiv.org/abs/2612.13138",
+        "https://github.com/Duhope/ReHedge"
+      ],
+      "analysisStatus": "human-reviewed"
+    },
+    {
+      "id": "arxiv-2611.30450",
+      "title": "Does coverage explain core-set active learning? Mean, max, and the choice of distance",
+      "titleZh": "覆盖得更好，是否一定学得更好？",
+      "authors": [
+        "Ferdinand Equilbey"
+      ],
+      "hasMoreAuthors": false,
+      "date": "2026-11-23",
+      "dateType": "arXiv 首次提交",
+      "paperUrl": "https://arxiv.org/abs/2611.30450",
+      "pdfUrl": "https://arxiv.org/pdf/2611.30450",
+      "codeUrl": null,
+      "topic": "active",
+      "tags": [
+        "主动学习",
+        "k-center",
+        "多样性覆盖"
+      ],
+      "priority": "focus",
+      "readBasis": "fulltext",
+      "summary": "论文重新检查 core-set 主动学习的泛化分析，区分最大覆盖半径、平均距离及邻域标签纯度的作用。小规模实验显示，最大覆盖半径更小并不稳定对应更小的泛化差距。",
+      "relevance": "与你使用的子模覆盖、k-center 和多样性选择高度相关。可以据此检查选择目标与最终精度、类别公平性之间的关系。",
+      "readingHint": "已核对理论、实验及局限部分。本文没有提出新查询策略，也没有否定 k-center 的实际价值；其小规模实验不应直接外推。",
+      "publicationNote": "预印本；方法分析与小规模实验",
+      "sources": [
+        "https://arxiv.org/abs/2611.30450"
+      ],
+      "analysisStatus": "human-reviewed"
+    },
+    {
+      "id": "arxiv-2611.09520",
+      "title": "Active Learning of Robust Models",
+      "titleZh": "面向部署时子群偏移的鲁棒主动学习",
+      "authors": [
+        "Mizu Nishikawa-Toomey",
+        "Andreas Kirsch",
+        "Laurent Charlin"
+      ],
+      "hasMoreAuthors": true,
+      "date": "2026-11-06",
+      "dateType": "arXiv 首次提交",
+      "paperUrl": "https://arxiv.org/abs/2611.09520",
+      "pdfUrl": "https://arxiv.org/pdf/2611.09520",
+      "codeUrl": null,
+      "topic": "active",
+      "tags": [
+        "鲁棒主动学习",
+        "子群偏移"
+      ],
+      "priority": "focus",
+      "readBasis": "abstract",
+      "summary": "研究标注阶段和部署阶段的子群分布不一致时，标准主动学习策略可能出现的失效。方法利用数据采集元数据提供的含噪子群代理标签，引导查询并改善不同子群的表现。",
+      "relevance": "连接了分布变化、监督获取和群体表现，与你的鲁棒主动学习主线接近。也可作为类别公平查询之外的子群鲁棒性参照。",
+      "readingHint": "这里的噪声主要指子群代理标签，不能直接等同于传统类别标签噪声；注意元数据可获得性。",
+      "publicationNote": "按 arXiv 版本收录；近期补充阅读",
+      "sources": [
+        "https://arxiv.org/abs/2611.09520"
+      ],
+      "analysisStatus": "human-reviewed"
+    },
+    {
+      "id": "arxiv-2612.12124",
+      "title": "Statistical Certification for Active Binary Classification",
+      "titleZh": "主动采样之后，置信区间还有效吗？",
+      "authors": [
+        "Younghun Lee",
+        "Yuxin Chen"
+      ],
+      "hasMoreAuthors": false,
+      "date": "2026-12-07",
+      "dateType": "arXiv 首次提交",
+      "paperUrl": "https://arxiv.org/abs/2612.12124",
+      "pdfUrl": "https://arxiv.org/pdf/2612.12124",
+      "codeUrl": null,
+      "topic": "uncertainty",
+      "tags": [
+        "主动学习",
+        "统计推断",
+        "置信区间"
+      ],
+      "priority": "explore",
+      "readBasis": "abstract",
+      "summary": "主动采样使数据获取与参数估计相互耦合，这篇论文研究二分类概率的有效置信区间和假设检验。在逻辑分类设置下，作者分析探索条件并设计两阶段采样程序，同时考察在线的信息驱动获取。",
+      "relevance": "可帮助区分预测置信度与主动选择数据后的统计有效性。两阶段设计和探索条件可能为预测可靠性提供理论切入点。",
+      "readingHint": "优先核查逻辑分类假设、渐近结论及探索要求，迁移到深度模型前需要另行论证。",
+      "publicationNote": "预印本；理论拓展",
+      "sources": [
+        "https://arxiv.org/abs/2612.12124"
+      ],
+      "analysisStatus": "human-reviewed"
+    },
+    {
+      "id": "arxiv-2611.39660",
+      "title": "Towards Robust Adaptation of Graph Foundation Models under Label Noise",
+      "titleZh": "噪声适配时，先保护预训练表征",
+      "authors": [
+        "Rui Zhao",
+        "Bin Shi",
+        "Bo Dong"
+      ],
+      "hasMoreAuthors": false,
+      "date": "2026-11-29",
+      "dateType": "arXiv 首次提交",
+      "paperUrl": "https://arxiv.org/abs/2611.39660",
+      "pdfUrl": null,
+      "codeUrl": null,
+      "topic": "noise",
+      "tags": [
+        "噪声标签",
+        "基础模型适配",
+        "知识蒸馏"
+      ],
+      "priority": "explore",
+      "readBasis": "abstract",
+      "summary": "PACT 用参数高效的 LoRA 教师为高容量学生提供监督，减轻标签噪声对图基础模型预训练表征的破坏。冻结表征构造的图感知类别原型，进一步辅助样本选择与标签校正。",
+      "relevance": "可参考其对预训练先验、可靠样本选择和表征保护的结合方式。研究对象是图基础模型，迁移到视觉语言模型或主动学习仍需验证。",
+      "readingHint": "检查原型是否依赖含噪标签、教师自身的噪声鲁棒性，以及表征保护和校正模块的独立贡献。",
+      "publicationNote": "按 arXiv 版本收录",
+      "sources": [
+        "https://arxiv.org/abs/2611.39660"
+      ],
+      "analysisStatus": "human-reviewed"
+    },
+    {
+      "id": "arxiv-2611.05506",
+      "title": "Objective-Conditioned Active Preference Learning for Multi-Objective Alignment",
+      "titleZh": "按评价目标选择大模型偏好标注",
+      "authors": [
+        "Duc Anh Vu",
+        "Thong Nguyen",
+        "Hoang Pham"
+      ],
+      "hasMoreAuthors": true,
+      "date": "2026-11-03",
+      "dateType": "arXiv 首次提交",
+      "paperUrl": "https://arxiv.org/abs/2611.05506v1",
+      "pdfUrl": "https://arxiv.org/pdf/2611.05506v1",
+      "codeUrl": null,
+      "topic": "foundation",
+      "tags": [
+        "主动偏好学习",
+        "大模型标注效率"
+      ],
+      "priority": "explore",
+      "readBasis": "abstract",
+      "summary": "OGC-DPO 将回答对与评价目标的组合作为查询单位，利用策略模型的隐式梯度衡量信息价值。它通过扩展各目标的梯度覆盖选择偏好查询，并讨论目标间偏好冲突何时提供有效训练信号。",
+      "relevance": "可作为从图像主动学习拓展到大模型监督获取的参考。查询单位、目标相关价值评价和总标注成本与预算分配研究存在联系。",
+      "readingHint": "核对评价目标如何定义、目标间标注成本是否一致，以及梯度覆盖与常规多样性策略的差别。",
+      "publicationNote": "按 arXiv 版本收录；近期补充阅读",
+      "sources": [
+        "https://arxiv.org/abs/2611.05506v1"
+      ],
+      "analysisStatus": "human-reviewed"
+    },
+    {
+      "id": "arxiv-2605.00480",
+      "title": "Leveraging Vision-Language Models as Weak Annotators in Active Learning",
+      "titleZh": "让 VLM 提供粗粒度弱标签，人工补充细粒度监督",
+      "authors": [
+        "Phuong Ngoc Nguyen",
+        "Kaito Shiku",
+        "Ryoma Bise"
+      ],
+      "hasMoreAuthors": true,
+      "date": "2026-05-01",
+      "dateType": "arXiv 首次提交",
+      "paperUrl": "https://arxiv.org/abs/2605.00480",
+      "pdfUrl": null,
+      "codeUrl": "https://github.com/PhuongNgocNguyen/vlm-active-learning",
+      "topic": "foundation",
+      "tags": [
+        "VLM 弱标注",
+        "主动学习",
+        "标签噪声"
+      ],
+      "priority": "background",
+      "readBasis": "abstract",
+      "summary": "利用 VLM 在粗粒度类别上的较可靠预测，将人工细粒度标注与模型生成的粗粒度弱标签按样本结合。少量可信完整标签被用于建模 VLM 标注中的系统噪声。",
+      "relevance": "直接连接主动学习、弱监督、噪声标签和 VLM 标注，适合你正在考虑的大模型辅助标注方向。作为背景补读收录。",
+      "readingHint": "重点检查粗细类别层次是否预先给定、VLM 错误的估计方式，以及人工与模型标注如何计入预算。",
+      "publicationNote": "背景补读；2026 年 5 月首次提交",
+      "sources": [
+        "https://arxiv.org/abs/2605.00480",
+        "https://github.com/PhuongNgocNguyen/vlm-active-learning"
+      ],
+      "analysisStatus": "human-reviewed"
+    },
+    {
+      "id": "arxiv-2607.14817",
+      "title": "Evaluating Epistemic Uncertainty: Beyond OOD Detection and Active Learning",
+      "titleZh": "重新审视认知不确定性的评价目标",
+      "authors": [
+        "Jakub Paplhám",
+        "Willem Waegeman",
+        "Eyke Hüllermeier"
+      ],
+      "hasMoreAuthors": true,
+      "date": "2026-07-16",
+      "dateType": "arXiv 首次提交",
+      "paperUrl": "https://arxiv.org/abs/2607.14817",
+      "pdfUrl": null,
+      "codeUrl": null,
+      "topic": "uncertainty",
+      "tags": [
+        "认知不确定性",
+        "评价方法"
+      ],
+      "priority": "background",
+      "readBasis": "abstract",
+      "summary": "论文指出，OOD 检测和主动学习中的最优决策标准不必与常用认知不确定性分数一致。作者从可约减误差出发讨论评价，分析代理任务排名与实际决策效用可能不一致的问题。",
+      "relevance": "与你对认知与数据不确定性的区分，以及 EAOA 的样本价值评估主线相关。可用来重新审视一个不确定性指标究竟服务于哪种决策。",
+      "readingHint": "区分不确定性估计本身的质量与下游查询效用；留意理论评价需要哪些可观测量。",
+      "publicationNote": "背景补读；2026 年 7 月首次提交",
+      "sources": [
+        "https://arxiv.org/abs/2607.14817"
+      ],
+      "analysisStatus": "human-reviewed"
+    }
+  ]
+}
