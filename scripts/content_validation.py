@@ -12,8 +12,10 @@ from zoneinfo import ZoneInfo
 
 try:
     from scripts.update_library import TOPIC_IDS, canonical_paper_key
+    from scripts.venues import validate_venue
 except ModuleNotFoundError:
     from update_library import TOPIC_IDS, canonical_paper_key
+    from venues import validate_venue
 
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -135,6 +137,11 @@ def validate_paper(value: Any, path: str, *, edition_date: date | None = None) -
     if paper.get("readBasis") not in READ_BASES:
         _fail(f"{path}.readBasis", "invalid readBasis")
     _url(paper.get("paperUrl"), f"{path}.paperUrl")
+    if "venue" in paper:
+        try:
+            validate_venue(_object(paper["venue"], f"{path}.venue"), paper_url=paper["paperUrl"])
+        except (ValueError, TypeError) as error:
+            _fail(f"{path}.venue", str(error))
     _url(paper.get("pdfUrl"), f"{path}.pdfUrl", nullable=True)
     _url(paper.get("codeUrl"), f"{path}.codeUrl", nullable=True)
     sources = _array(paper.get("sources"), f"{path}.sources")
@@ -171,6 +178,12 @@ def validate_edition(value: Any, path: str = "edition") -> Mapping[str, Any]:
     _string(edition.get("headline"), f"{path}.headline", maximum=180)
     _string(edition.get("summary"), f"{path}.summary", maximum=2000)
     _string(edition.get("searchWindow"), f"{path}.searchWindow", maximum=500)
+    if "selection" in edition:
+        selection = _object(edition["selection"], f"{path}.selection")
+        for field, minimum in (("windowDays", 1), ("candidates", 0), ("limit", 1)):
+            count = selection.get(field)
+            if type(count) is not int or count < minimum:
+                _fail(f"{path}.selection.{field}", "invalid count")
     values = _array(edition.get("papers"), f"{path}.papers")
     if len(values) > 30:
         _fail(f"{path}.papers", "at most 30 papers are allowed")
