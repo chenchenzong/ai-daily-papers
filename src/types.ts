@@ -6,6 +6,8 @@ export type Paper = {
   readBasis: "abstract" | "fulltext"; summary: string; relevance: string; readingHint: string;
   publicationNote: string; sources: string[];
   analysisStatus?: "ai-enriched" | "metadata-only" | "human-reviewed";
+  analysisModel?: string;
+  analysisUpdatedAt?: string | null;
   score?: number;
   updatedAt?: string;
   abstract?: string;

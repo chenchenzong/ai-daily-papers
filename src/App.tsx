@@ -23,6 +23,18 @@ function sourceName(url:string) {
   try {const host=new URL(url).hostname;return host.includes("arxiv.org")?"arXiv":host.includes("openreview.net")?"OpenReview":host.replace(/^www\./,"");}
   catch {return "论文";}
 }
+function hasEarlierAnalysis(paper:Paper) {
+  return paper.analysisStatus==="ai-enriched" && !!paper.analysisUpdatedAt && !!paper.updatedAt
+    && paper.analysisUpdatedAt!==paper.updatedAt;
+}
+function analysisLabel(paper:Paper) {
+  if(paper.analysisStatus==="metadata-only")return "原文摘要";
+  if(paper.analysisStatus==="ai-enriched")return hasEarlierAnalysis(paper)?"旧版 AI 解读":"AI 解读";
+  return "编辑导读";
+}
+function modelLabel(model:string) {
+  return model==="@cf/openai/gpt-oss-120b"?"OpenAI GPT-OSS-120B · Cloudflare Workers AI":model;
+}
 function useNativeDialog(open:boolean) {
   const ref=useRef<HTMLDialogElement>(null);
   useEffect(()=>{const el=ref.current;if(!el)return;if(open&&!el.open)el.showModal();if(!open&&el.open)el.close();},[open]);
@@ -35,14 +47,14 @@ function PaperCard({paper,saved,read,onSave,onRead,onOpen,onTag}:{paper:Paper;sa
       <span className={"priority priority-"+paper.priority}>{priorityLabels[paper.priority]}</span>
       <span className="paper-source">{sourceName(paper.paperUrl)}</span>
       <time className="paper-date" dateTime={paper.date}>{paper.date.replaceAll("-",".")}</time>
+      <span className={"analysis-note"+(paper.analysisStatus==="ai-enriched"?" ai":"")}>{analysisLabel(paper)}</span>
       <button className={"icon-button save-button"+(saved?" saved":"")} onClick={onSave} aria-label={(saved?"取消收藏：":"收藏：")+paper.titleZh} aria-pressed={saved} title={saved?"取消收藏":"收藏论文"}><Bookmark size={18} fill={saved?"currentColor":"none"}/></button>
     </div>
     <h3><button className="paper-title-button" onClick={onOpen}>{paper.titleZh}</button></h3>
-    <p className="original-title" lang="en">{paper.title}</p>
+    {paper.titleZh!==paper.title&&<p className="original-title" lang="en">{paper.title}</p>}
     <p className="authors" title={paper.authors.join(" · ")}>{paper.authors.join(" · ")}{paper.hasMoreAuthors?" 等":""}</p>
-    <p className="paper-summary">{paper.summary}</p>
-    {paper.analysisStatus==="metadata-only"&&<span className="analysis-note"><Clock3 size={13}/>候选库元数据，等待 AI 结构化解读</span>}
-    <div className="relevance"><span className="relevance-label"><Target size={14}/>与你的研究</span><p>{paper.relevance}</p></div>
+    <p className={"paper-summary"+(paper.analysisStatus==="ai-enriched"?" ai":"")}>{paper.summary}</p>
+    <div className="relevance"><span className="relevance-label"><Target size={14}/>{paper.analysisStatus==="metadata-only"?"研究方向匹配":"与你的研究"}</span><p>{paper.relevance}</p></div>
     <div className="paper-tags">{paper.tags.slice(0,3).map(tag=><button className="tag-button" onClick={()=>onTag(tag)} key={tag} title={"筛选关键词："+tag}>{tag}</button>)}{paper.tags.length>3&&<button className="tag-button" onClick={onOpen}>+{paper.tags.length-3}</button>}</div>
     <div className="card-bottom">
       <button className="card-read-cta" onClick={onOpen}><BookOpen size={16}/>阅读详情</button>
@@ -156,22 +168,29 @@ export default function ResearchDashboard() {
     readerContent.current?.scrollTo({top:0});
   }
 
-  const sourcePapers=view==="saved"?Object.values(saved):view==="library"?library.papers:feed.edition.papers;
+  const sourcePapers=useMemo(()=>{
+    if(view!=="saved")return view==="library"?library.papers:feed.edition.papers;
+    const byId=new Map(library.papers.map(p=>[p.id,p]));
+    return Object.values(saved).map(p=>{
+      const latest=byId.get(p.id);
+      return latest && latest.analysisStatus!=="metadata-only" ? latest : p;
+    });
+  },[view,saved,library,feed]);
   const isFocus=view==="focus"||onlyFocus;
   const papers=useMemo(()=>{
-    let result=[...(view==="saved"?Object.values(saved):view==="library"?library.papers:feed.edition.papers)];
+    let result=[...sourcePapers];
     if(view==="focus"||onlyFocus)result=result.filter(p=>p.priority==="focus");
     if(onlyUnread)result=result.filter(p=>!read.includes(p.id));
     if(topic!=="all")result=result.filter(p=>p.topic===topic);
     const text=query.trim().toLocaleLowerCase();
-    if(text)result=result.filter(p=>[p.title,p.titleZh,p.summary,p.relevance,...p.tags,...p.authors].join(" ").toLocaleLowerCase().includes(text));
+    if(text)result=result.filter(p=>[p.title,p.titleZh,p.summary,p.abstract,p.relevance,...p.tags,...p.authors].join(" ").toLocaleLowerCase().includes(text));
     result.sort((a,b)=>{
       if(sort==="newest")return b.date.localeCompare(a.date)||priorityOrder[a.priority]-priorityOrder[b.priority];
       if(sort==="unread")return Number(read.includes(a.id))-Number(read.includes(b.id))||priorityOrder[a.priority]-priorityOrder[b.priority];
       return priorityOrder[a.priority]-priorityOrder[b.priority]||(b.score??0)-(a.score??0)||b.date.localeCompare(a.date);
     });
     return result;
-  },[feed,library,view,saved,read,topic,query,onlyUnread,onlyFocus,sort]);
+  },[sourcePapers,view,read,topic,query,onlyUnread,onlyFocus,sort]);
   const visiblePapers=view==="library"?papers.slice(0,shown):papers;
   const focusCount=feed.edition.papers.filter(p=>p.priority==="focus").length;
   const sourceUnread=sourcePapers.filter(p=>!read.includes(p.id)).length;
@@ -209,7 +228,7 @@ export default function ResearchDashboard() {
       </header>
       <div className="main-content">
         <section className="hero">
-          <div className="hero-text"><div className="eyebrow">YOUR RESEARCH, IN FOCUS</div><h1>{view==="saved"?"值得留住的研究":view==="library"?"跨日期检索全部论文":view==="history"?"回看每一天的研究":view==="focus"?"从重点论文开始":"值得关注的新研究"}</h1><p className="hero-subtitle">{view==="saved"?"为自己的选题、方法和写作积累参考。":view==="library"?"候选库与每日精选分开，先完整收录，再逐步完成 AI 解读。":view==="history"?"按日期整理的研究进展，随时回来继续阅读。":"主动学习 · 开放世界 · 监督信息的高效获取与鲁棒利用"}</p></div>
+          <div className="hero-text"><div className="eyebrow">YOUR RESEARCH, IN FOCUS</div><h1>{view==="saved"?"值得留住的研究":view==="library"?"跨日期检索全部论文":view==="history"?"回看每一天的研究":view==="focus"?"从重点论文开始":"值得关注的新研究"}</h1><p className="hero-subtitle">{view==="saved"?"为自己的选题、方法和写作积累参考。":view==="library"?"可搜索原文摘要和中文解读，按研究方向筛选论文。":view==="history"?"按日期整理的研究进展，随时回来继续阅读。":"主动学习 · 开放世界 · 监督信息的高效获取与鲁棒利用"}</p></div>
           {(view==="all"||view==="focus")&&<div className="edition-date"><span>当前日报 · {weekday}</span><div className="date-select"><CalendarDays size={17}/><select value={feed.edition.date} onChange={e=>selectDate(e.target.value)} aria-label="选择日报日期" disabled={loading}>{feed.archive.map(a=><option key={a.date} value={a.date}>{a.date.replaceAll("-",".")}</option>)}</select><ChevronDown size={15}/></div></div>}
         </section>
 
@@ -236,7 +255,7 @@ export default function ResearchDashboard() {
         {view==="library"&&<section className="library-summary" aria-label="论文库状态">
           <div className="library-stat"><strong>{status.librarySize||library.papers.length}</strong><span>累计候选论文</span></div>
           <div className="library-stat"><strong>{analyzedCount}</strong><span>已完成结构化解读</span></div>
-          <div className="library-stat"><strong>{Math.max(0,library.papers.length-analyzedCount)}</strong><span>等待 AI 解读</span></div>
+          <div className="library-stat"><strong>{Math.max(0,library.papers.length-analyzedCount)}</strong><span>仅有原文摘要</span></div>
         </section>}
 
         <section className="feed-section" id="papers" aria-label={displayedTitle} aria-busy={loading}>
@@ -259,12 +278,31 @@ export default function ResearchDashboard() {
         <header className="reader-header"><div className="reader-heading"><BookOpen size={18}/><span>论文阅读</span><span className="reader-index">{reader.index+1} / {reader.papers.length}</span></div><button className="icon-button" autoFocus onClick={()=>setReader(null)} aria-label="关闭论文阅读"><X size={22}/></button></header>
         <div className="reader-content" ref={readerContent}>
           <div className="reader-meta"><span className={"priority priority-"+activePaper.priority}>{priorityLabels[activePaper.priority]}</span><span>{topics.find(t=>t.id===activePaper.topic)?.label}</span><time dateTime={activePaper.date}>{activePaper.date.replaceAll("-",".")}</time></div>
-          <h2 className="reader-title" id="reader-title">{activePaper.titleZh}</h2><p className="reader-original" lang="en">{activePaper.title}</p><p className="reader-authors">{activePaper.authors.join(" · ")}{activePaper.hasMoreAuthors?" 等":""}</p>
+          <h2 className="reader-title" id="reader-title">{activePaper.titleZh}</h2>
+          {activePaper.titleZh!==activePaper.title&&<p className="reader-original" lang="en">{activePaper.title}</p>}
+          <p className="reader-authors">{activePaper.authors.join(" · ")}{activePaper.hasMoreAuthors?" 等":""}</p>
           <div className="reader-actions"><a className="reader-external" href={activePaper.paperUrl} target="_blank" rel="noopener noreferrer"><FileText size={16}/>论文原文</a>{activePaper.pdfUrl&&<a className="reader-external" href={activePaper.pdfUrl} target="_blank" rel="noopener noreferrer">PDF</a>}{activePaper.codeUrl&&<a className="reader-external" href={activePaper.codeUrl} target="_blank" rel="noopener noreferrer"><Code2 size={16}/>代码</a>}<button className={"reader-save"+(saved[activePaper.id]?" saved":"")} onClick={()=>savePaper(activePaper)} aria-pressed={!!saved[activePaper.id]}><Bookmark size={16} fill={saved[activePaper.id]?"currentColor":"none"}/>{saved[activePaper.id]?"已收藏":"收藏论文"}</button></div>
-          <section className="reader-section"><h3 className="reader-label">研究内容</h3><p className="reader-summary">{activePaper.summary}</p></section>
-          <section className="reader-section reader-insight"><h3 className="reader-label"><Target size={17}/>与你研究的联系</h3><p>{activePaper.relevance}</p></section>
+          <section className="reader-section">
+            <h3 className="reader-label">{analysisLabel(activePaper)}</h3>
+            {hasEarlierAnalysis(activePaper)&&<p className="revision-note">论文已更新。以下解读基于早期版本，请对照最新摘要核实。</p>}
+            <p className="reader-summary">{activePaper.analysisStatus==="metadata-only" ? activePaper.abstract||activePaper.summary : activePaper.summary}</p>
+          </section>
+          <section className="reader-section reader-insight"><h3 className="reader-label"><Target size={17}/>{activePaper.analysisStatus==="metadata-only"?"研究方向匹配":"与你研究的联系"}</h3><p>{activePaper.relevance}</p></section>
           <section className="reader-section"><h3 className="reader-label">精读时关注</h3><p>{activePaper.readingHint}</p></section>
-          <section className="reader-section"><h3 className="reader-label">来源与解读依据</h3><dl className="reader-dl"><div><dt>解读依据</dt><dd>{activePaper.readBasis==="fulltext"?"已阅读全文关键部分":"基于论文摘要"}</dd></div><div><dt>日期含义</dt><dd>{activePaper.dateType}</dd></div><div><dt>收录说明</dt><dd>{activePaper.publicationNote}</dd></div></dl><div className="source-links">{activePaper.sources.map((url,i)=><a href={url} target="_blank" rel="noopener noreferrer" key={url}>来源 {i+1} · {sourceName(url)}</a>)}</div></section>
+          {activePaper.analysisStatus!=="metadata-only"&&activePaper.abstract&&<details className="reader-section original-abstract" key={activePaper.id}>
+            <summary>对照原文摘要</summary>
+            <p lang="en">{activePaper.abstract}</p>
+          </details>}
+          <section className="reader-section">
+            <h3 className="reader-label">来源与依据</h3>
+            <dl className="reader-dl">
+              <div><dt>内容依据</dt><dd>{activePaper.analysisStatus==="metadata-only"?"原文摘要与关键词匹配":activePaper.readBasis==="fulltext"?"论文全文关键部分":"论文摘要"}</dd></div>
+              {activePaper.analysisStatus==="ai-enriched"&&activePaper.analysisModel&&<div><dt>解读来源</dt><dd>{modelLabel(activePaper.analysisModel)}</dd></div>}
+              <div><dt>日期含义</dt><dd>{activePaper.dateType}</dd></div>
+              <div><dt>收录说明</dt><dd>{activePaper.publicationNote}</dd></div>
+            </dl>
+            <div className="source-links">{activePaper.sources.map((url,i)=><a href={url} target="_blank" rel="noopener noreferrer" key={url}>来源 {i+1} · {sourceName(url)}</a>)}</div>
+          </section>
           <div className="paper-tags">{activePaper.tags.map(tag=><span className="tag-button" key={tag}>{tag}</span>)}</div>
         </div>
         {toast&&<div className="reader-feedback" role="status" aria-live="polite"><CheckCheck size={16}/><span>{toast.text}</span></div>}

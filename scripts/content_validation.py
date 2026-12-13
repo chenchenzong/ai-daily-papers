@@ -144,6 +144,15 @@ def validate_paper(value: Any, path: str, *, edition_date: date | None = None) -
         _url(source, f"{path}.sources[{index}]")
     if "analysisStatus" in paper and paper["analysisStatus"] not in ANALYSIS_STATUSES:
         _fail(f"{path}.analysisStatus", "invalid analysis status")
+    if "analysisModel" in paper or "analysisUpdatedAt" in paper:
+        if paper.get("analysisStatus") != "ai-enriched":
+            _fail(path, "only AI cards can carry AI attribution")
+        if "analysisModel" in paper:
+            _string(paper["analysisModel"], f"{path}.analysisModel", maximum=100)
+        if "analysisUpdatedAt" in paper:
+            analyzed = _timestamp(paper["analysisUpdatedAt"], f"{path}.analysisUpdatedAt")
+            if analyzed > _timestamp(paper.get("updatedAt"), f"{path}.updatedAt"):
+                _fail(f"{path}.analysisUpdatedAt", "analysis refers to a later paper revision")
     if "score" in paper and (
         isinstance(paper["score"], bool) or not isinstance(paper["score"], (int, float))
     ):

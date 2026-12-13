@@ -150,18 +150,24 @@ class UpdateLibraryTests(unittest.TestCase):
             "priority": "focus",
             "publicationNote": "人工核验",
             "analysisStatus": "human-reviewed",
+            "topic": "active",
+            "readBasis": "fulltext",
         }
         refreshed = {
             **reviewed,
             "titleZh": "English title",
             "summary": "Raw abstract",
             "analysisStatus": "metadata-only",
+            "topic": "foundation",
+            "readBasis": "abstract",
             "updatedAt": "2026-12-13T00:00:00Z",
         }
         merged = merge_papers(reviewed, refreshed)
         self.assertEqual(merged["summary"], "人工整理摘要")
         self.assertEqual(merged["titleZh"], "人工中文标题")
         self.assertEqual(merged["analysisStatus"], "human-reviewed")
+        self.assertEqual(merged["topic"], "active")
+        self.assertEqual(merged["readBasis"], "fulltext")
         self.assertEqual(merged["updatedAt"], "2026-12-13T00:00:00Z")
 
     def test_atom_pagination_and_rate_limit(self):
@@ -245,8 +251,7 @@ class UpdateLibraryTests(unittest.TestCase):
         warnings: list[str] = []
         ai = AIEnricher(
             api_key="secret",
-            base_url="https://example.test/v1",
-            model="test-model",
+            account_id="a" * 32,
             opener=lambda *args, **kwargs: Response(b'{"choices":[{"message":{"content":"not json"}}]}'),
             warn=warnings.append,
         )

@@ -9,6 +9,10 @@ on:
     - cron: "0 0 * * *"
   workflow_dispatch:
     inputs:
+      check_workers_ai:
+        description: "仅验证 Cloudflare 连接（请确认使用 Workers Free，将尝试一篇公开摘要，不更新网站）"
+        type: boolean
+        default: false
       backfill_days:
         description: "Optional look-back window in days (for example, 90)"
         required: false
@@ -22,8 +26,25 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check-workers-ai:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.check_workers_ai
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Check one public abstract without writing data
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: python3 scripts/update_library.py --check-ai
+
   build:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && !inputs.check_workers_ai
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -55,15 +76,11 @@ jobs:
       - name: Update the paper data
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         env:
-          AI_API_KEY: ${{ secrets.AI_API_KEY }}
-          CONFIGURED_AI_BASE_URL: ${{ vars.AI_BASE_URL }}
-          CONFIGURED_AI_MODEL: ${{ vars.AI_MODEL }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           BACKFILL_DAYS: ${{ inputs.backfill_days }}
         run: |
           set -euo pipefail
-          export AI_BASE_URL="${CONFIGURED_AI_BASE_URL:-https://api.openai.com/v1}"
-          export AI_MODEL="${CONFIGURED_AI_MODEL:-gpt-4o-mini}"
-
           args=()
           if [[ -n "${BACKFILL_DAYS:-}" ]]; then
             if [[ ! "$BACKFILL_DAYS" =~ ^[1-9][0-9]*$ ]]; then
@@ -74,6 +91,17 @@ jobs:
           fi
 
           python3 scripts/update_library.py "${args[@]}"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          status = json.loads(Path("public/data/status.json").read_text())
+          message = (f"AI mode: {status['mode']} · {status['aiEnriched']} new cards "
+                     f"from {status['aiAttempted']} attempts.")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print(message, file=summary)
+          if status["mode"] == "degraded":
+              print("::warning::Some AI cards were unavailable. Retained abstracts or earlier cards.")
+          PY
 
       - name: Validate generated content
         run: python3 scripts/validate_content.py

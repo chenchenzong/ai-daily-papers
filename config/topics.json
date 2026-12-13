@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "editionMaxPapers": 12,
   "editionLookbackDays": 8,
-  "aiMaxPapersPerRun": 8,
+  "aiMaxPapersPerRun": 12,
   "minScore": 2.0,
   "editionMinScoreByTopic": {
     "active": 5.0,

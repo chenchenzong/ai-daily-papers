@@ -10,7 +10,7 @@
 - 分开展示当期日报、历史日报与累计论文库，支持跨日期搜索和筛选。
 - 收藏、已读状态和阅读偏好保存在当前浏览器，不上传到服务器。
 - GitHub Actions 每天自动更新数据；GitHub Pages 提供固定公开网址。
-- AI 解读是可选增强。没有 API 密钥时，更新程序使用确定性的元数据模式，不会把密钥或私有信息写入网页。
+- 每天只为入选论文尝试生成中文解读。未配置 Cloudflare 时，继续收录原文摘要并保留已有中文导读。
 
 ## 技术结构
 
@@ -61,26 +61,25 @@ python3 scripts/update_library.py --backfill-days 90
 
 更新程序默认使用 `config/topics.json`，并写入 `public/data/`。更多调试选项可通过 `python3 scripts/update_library.py --help` 查看。
 
-## 可选的 AI 解读
+## 开启免费中文解读
 
-若提供 OpenAI 兼容 API，更新程序会尝试生成结构化中文解读。环境变量如下：
+自动更新使用 Cloudflare Workers AI 托管的 [GPT-OSS-120B](https://developers.cloudflare.com/workers-ai/models/gpt-oss-120b/)。只提交公开的论文标题和摘要，浏览网站、搜索或收藏都不会调用模型。无需 OpenAI API 密钥。
 
-| 名称 | 类型 | 默认值 |
-| --- | --- | --- |
-| `AI_API_KEY` | 密钥，可选 | 空；使用元数据模式 |
-| `AI_BASE_URL` | API 地址 | `https://api.openai.com/v1` |
-| `AI_MODEL` | 模型名称 | `gpt-4o-mini` |
+**请仅使用 Workers Free 账号。** [Cloudflare 计费说明](https://developers.cloudflare.com/workers-ai/platform/pricing/)列明账号每天共享 10,000 Neurons，北京时间每天 08:00 重置。免费计划额度用完后请求失败。Workers Paid 可产生超额费用，脚本无法用专用令牌核实套餐。若准备升级，请先移除仓库中的令牌。
 
-本地示例：
+1. 确认账号保持 Workers Free，在 [Workers AI 控制台](https://dash.cloudflare.com/?to=%2F%3Aaccount%2Fai%2Fworkers-ai) 选择 **Use REST API**，复制 Account ID。选择 **Create a Workers AI API Token**，把令牌限制在当前账号的 Workers AI 权限内。详见[官方说明](https://developers.cloudflare.com/workers-ai/get-started/rest-api/)。
+2. 进入[仓库的 Actions Secrets](https://github.com/chenchenzong/ai-daily-papers/settings/secrets/actions)，点两次 **New repository secret** 分别添加下表中的值。不要将令牌发到聊天、代码或截图中。
+3. 在[工作流](https://github.com/chenchenzong/ai-daily-papers/actions/workflows/update-and-deploy.yml)选择 **Run workflow**，分支保持 `main`。勾选“仅验证 Cloudflare 连接”可以用一篇公开摘要测试凭据和中文解读格式，不提交数据，也不部署网站。
+4. 日报会按原计划每天更新。若需立即更新，可在不勾选测试选项时手动运行。运行摘要会列出尝试次数和成功数。同一版本已有中文解读时会跳过生成，因此两项都可能为零。
 
-```bash
-export AI_API_KEY="your-key"
-export AI_BASE_URL="https://api.openai.com/v1"
-export AI_MODEL="gpt-4o-mini"
-python3 scripts/update_library.py
-```
+| Repository secret | 内容 |
+| --- | --- |
+| `CLOUDFLARE_ACCOUNT_ID` | 32 位十六进制 Account ID |
+| `CLOUDFLARE_API_TOKEN` | 专用 Workers AI 令牌，只填令牌本身 |
 
-不要把 `.env`、API 密钥或带密钥的命令输出提交到仓库。ChatGPT 订阅与 API 计费是相互独立的。
+每次最多尝试 12 篇，每篇一次，每次最多输出 4,096 tokens。这个上限只限制单次运行，免费额度由 Cloudflare 的账号套餐控制。遇到额度、限流、认证或权限错误时停止本轮调用。回答截断、格式错误或网络异常时保留原文或上一版解读。更新程序不会自动切换到付费接口。
+
+论文详情会显示解读来源，支持对照英文原摘要。`status.json` 的 `aiAttempted` 和 `aiEnriched` 分别记录本轮尝试与新生成数量。已有解读不计入新生成数量。没有新增解读时可直接在论文详情查看历史来源。
 
 ## GitHub 设置
 
@@ -88,16 +87,13 @@ python3 scripts/update_library.py
 
 1. 在仓库 **Settings → Pages** 中，将发布来源设为 **GitHub Actions**。
 2. 在 **Settings → Actions → General → Workflow permissions** 中允许工作流读写仓库内容。若 `main` 有分支保护，还需允许本工作流提交 `public/data/*.json`；工作流不会强制推送。
-3. 可在 **Settings → Secrets and variables → Actions** 中添加：
-   - Secret：`AI_API_KEY`（可选）。
-   - Variable：`AI_BASE_URL`（可选）。
-   - Variable：`AI_MODEL`（可选）。
+3. 如需自动中文解读，请按上文配置两个仓库 Secret。
 4. 进入 **Actions → Update papers and deploy Pages → Run workflow** 进行首次手动运行。需要回溯时，可在 `backfill_days` 中填写正整数，例如 `90`。
 
 工作流行为：
 
 - 推送到 `main`：校验、测试、构建并部署，不重新抓取论文。
-- 定时或手动运行：先更新数据，再校验、测试和构建；全部通过后，仅提交 `public/data/` 下的 JSON，并在同一次运行中部署。
+- 定时或手动更新会先抓取数据，再校验、测试和构建。全部通过后，仅提交 `public/data/` 下的 JSON 并部署。仅验证连接时跳过整套更新和部署步骤。
 - 定时表达式为 `0 0 * * *`，即 UTC 00:00、北京时间每天 08:00。GitHub 高负载时实际启动可能稍有延迟。
 - 数据没有变化时不会产生空提交；如果远端分支在运行期间发生竞争更新，普通推送会安全失败，不会覆盖他人的提交。
 - GitHub 可能停用长期无仓库活动的公开仓库定时任务；若 Actions 页面显示计划任务已停用，手动重新启用并运行一次即可。
@@ -110,7 +106,7 @@ python3 scripts/update_library.py
 - `config/topics.json` 中的检索主题与公开研究偏好。
 - Git 历史中曾经提交过的旧版本；以后从当前文件删除，不代表它从历史中消失。
 
-因此，不应写入未公开研究材料、私人笔记、个人身份凭据、付费全文、访问令牌或其他敏感数据。`AI_API_KEY` 只应配置为 GitHub Actions Secret，并只在后端更新步骤中使用；前端构建不得引用它。
+请勿写入未公开研究材料、私人笔记、个人身份凭据、付费全文、访问令牌或其他敏感数据。Cloudflare 凭据只在 Actions 后端更新步骤中使用，前端构建不得引用它们。
 
 论文事实、日期和链接以原始来源为准。AI 生成内容属于辅助阅读材料，不应替代论文原文或独立核验。
 
