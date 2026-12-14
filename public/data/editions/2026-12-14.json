@@ -1,0 +1,617 @@
+{
+  "date": "2026-12-14",
+  "generatedAt": "2026-12-14T03:05:46Z",
+  "headline": "今日关注：大模型辅助标注、不确定性与校准、开放世界",
+  "papers": [
+    {
+      "abstract": "Manually labelling anatomical keypoints in video remains a major bottleneck in animal pose estimation. Recent work suggests that vision-language models (VLMs) can draft these labels from plain-text descriptions, yet it remains unclear which models are reliable, whether self-reported annotation confidence can flag errors for review and how well their labels train downstream pose models. Here we benchmarked 13 general-purpose VLMs on three datasets spanning interacting mice, mouse locomotion and wild mammals. Leading models, led by Gemini 4 Neon, performed as reliably as individual human annotators. On interacting mice, several models agreed more closely with the multi-annotator consensus than individual humans did. Top models also generalized across camera views and species. On complex scenes with occlusion, self-reported annotation confidence helped flag uncertain placements for selective human review. Furthermore, DeepLabCut models trained on unedited VLM labels performed on par with human-trained models on locomotion recordings, closely reproducing paw trajectories while diverging mainly on landmarks without sharp visual boundaries, such as points along the tail. At roughly 0.03 to 7 USD per 100 images, keypoint annotation by VLMs paired with selective human review offers a practical alternative to manual labelling from scratch. To support this workflow, we developed Keypoint Draft, an open-source tool that lets researchers describe keypoints in plain language, review proposed labels and export them for training in DeepLabCut or SLEAP.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-10T16:53:12Z",
+      "authors": [
+        "Genji Kawakita"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-08",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.13460",
+      "paperUrl": "https://arxiv.org/abs/2612.13460",
+      "pdfUrl": "https://arxiv.org/pdf/2612.13460",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实VLM自报告置信度的阈值设定及对应的人工审查比例如何影响最终标注质量。",
+      "relevance": "在标签复核阶段，可利用VLM自报告置信度进行选择性人工审查，以降低标注成本并保持姿态模型性能。",
+      "score": 9.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.13460"
+      ],
+      "summary": "手工标注动物视频关键点成本高，本文评估13种通用视觉语言模型在交互小鼠、鼠步态和野生哺乳动物三类数据集上的零样本标注能力。Gemini 4 Neon等领先模型的标注可靠性可与单个人类标注者持平，且在交互小鼠数据上更接近多标注者共识，并能跨视角、跨物种泛化。模型自报告的置信度可用于挑选不确定标注进行人工复审。使用未编辑的VLM标注训练DeepLabCut，得到的姿态模型在步态记录上与人工标注模型表现相当，主要在缺乏清晰视觉边界的部位（如尾巴）出现偏差。标注费用约0.03至7 USD/100 图像，结合选择性人工审查提供实用替代方案。我们还发布了Keypoint Draft开源工具。",
+      "tags": [
+        "视觉语言模型",
+        "动物姿态估计",
+        "零样本标注",
+        "标签审查",
+        "DeepLabCut"
+      ],
+      "title": "Vision-language models as zero-shot annotators for animal pose estimation",
+      "titleZh": "视觉语言模型作为零样本动物姿态关键点标注器",
+      "topic": "foundation",
+      "updatedAt": "2026-12-10T16:53:12Z"
+    },
+    {
+      "abstract": "Planning reliably for contact-rich tasks benefits from calibrated state uncertainty estimates across both free space and lower-dimensional contact surfaces. However, state uncertainty changes abruptly at contact in both shape and dimension, making it challenging to model. While learning-based approaches can perform some contact tasks without explicit dynamics models, they lack formal coverage guarantees. Conformal prediction (CP) enables provable finite-sample calibration without imposing distributional assumptions. Yet existing CP methods do not maintain coverage across both free space and contact, include unsupported contact modes in their prediction regions, or become overconservative, preventing their use for planning under tight tolerances. We present CLAMPS (Conformal Local Anisotropic Manifold-aware Prediction Sets), a method that transforms uncalibrated particle-based uncertainty estimates into tight, calibrated trans-dimensional prediction regions. CLAMPS prevents calibration from adding unsupported contact modes via a manifold-aware nonconformity score, adapts its prediction regions to the local uncertainty shape via per-particle ellipsoids, and prevents constructing extremely overconservative regions through a novel symmetric Mondrian group merging strategy. Across simulated tilting marble maze and zero-chamfer peg-insertion tasks, CLAMPS achieves the user-specified coverage in both free space and contact, shrinks prediction regions up to 6.25x over calibrated baselines, and reaches 97% and 98% closed-loop planning success (vs. 68% and 80% for the best baselines).",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-11T00:36:42Z",
+      "authors": [
+        "Luís Marques",
+        "Dmitry Berenson"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-11",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.17805",
+      "paperUrl": "https://arxiv.org/abs/2612.17805",
+      "pdfUrl": "https://arxiv.org/pdf/2612.17805",
+      "priority": "explore",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "CLAMPS 所提出的对称 Mondrian 组合并策略的具体实现细节是什么，如何确保不引入不支持的接触模式？",
+      "relevance": "在需要对接触状态进行鲁棒训练的场景，可将 CLAMPS 的跨维度校准用于比较不同不确定性估计对规划成功率的影响，尤其在高精度接触任务中。（论文展示了显著的成功率提升，迁移时可探索其对标签噪声鲁棒性的潜在收益）",
+      "score": 8.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.17805"
+      ],
+      "summary": "规划接触密集任务需在自由空间和低维接触面上提供可靠的不确定性估计，但接触时形状和维度突变，现有共形预测要么覆盖不足、要么引入不支持的接触模式、要么过于保守，难以满足紧凑容差。CLAMPS 采用流形感知非符合度、每粒子椭圆局部适配及对称 Mondrian 组合并，将未校准粒子不确定性转为紧凑跨维度的校准预测集。实验在倾斜弹珠迷宫和零倒角塞入任务中实现用户指定覆盖率，预测区域比基线收缩最高 6.25 倍，闭环规划成功率达 97% 与 98%，显著高于最佳基线的 68% 与 80%。",
+      "tags": [
+        "不确定性校准",
+        "接触任务",
+        "共形预测",
+        "机器人规划",
+        "跨维度预测"
+      ],
+      "title": "CLAMPS: Trans-Dimensional Uncertainty Calibration for Contact-Rich Tasks",
+      "titleZh": "CLAMPS：面向接触密集任务的跨维度不确定性校准",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-11T00:36:42Z"
+    },
+    {
+      "abstract": "We investigate whether affective annotations of 18th-century opera aria texts can be predicted from symbolic musical features beyond chance-level. Leveraging the Metastasian repertoire, in which single libretti were set by dozens of composers, we analyse 1,668 distinct musical settings across 85 aria texts. Evaluating 19 conditions, we contrast human expert annotations against zero-shot LLM labelling (Gemma 3, Phi-4) over three label space types: human-defined, historically motivated (Descartes' taxonomy of passions), and LLM-proposed. Classification skill is assessed using symbolic music features under aria-grouped cross-validation, normalised against a stratified dummy baseline. While human schemes yield statistically significant but modest predictive signal (skill=0.024-0.045), Gemma 3 re-annotation more than doubles this performance. Notably, the best-performing conditions across historically motivated and LLM-proposed taxonomies achieve skill comparable to human schemes, suggesting that composers' choices reflect textual affect under multiple taxonomy designs with capable annotation. Negative silhouette coefficients across all conditions indicate that affective categories do not form geometrically coherent clusters, suggesting that Baroque composers realised the same affect through musically heterogeneous strategies. However, the significant recovery of text-derived labels indicates that affective distinctions encoded in Metastasio's aria texts remain detectable across diverse musical settings despite compositional variance.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-10T23:58:15Z",
+      "authors": [
+        "Carlos Vaquero Patricio",
+        "Álvaro Torrente"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-10",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.17787",
+      "paperUrl": "https://arxiv.org/abs/2612.17787",
+      "pdfUrl": "https://arxiv.org/pdf/2612.17787",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实“skill”指标的具体定义、计算方式以及相对于分层虚拟基准的归一化方法。",
+      "relevance": "在标注预算受限的情境下，可尝试将零样本LLM（如Gemma 3）标注与少量专家标注进行对照实验，以评估在相似的古典音乐情感任务中是否能够以更低成本获得可比的预测性能。",
+      "score": 8.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.17787"
+      ],
+      "summary": "本文探讨能否仅凭符号音乐特征预测18世纪歌剧咏叹调文本的情感标注，并在Metastasio曲目中对1,668个不同乐谱（85首咏叹调）进行实验。相比于零基准，使用人类专家标注的预测技能为0.024–0.045，使用零样本LLM Gemma 3的重新标注将该技能提升逾一倍，并在历史驱动与LLM自提的情感分类体系下达到与人类方案相当的水平。负的轮廓系数表明情感类别在特征空间中缺乏几何聚类，但文本来源的情感区别仍可跨越多样的作曲实现被检出。",
+      "tags": [
+        "情感分析",
+        "古典音乐",
+        "大语言模型",
+        "符号音乐特征",
+        "标签鲁棒性"
+      ],
+      "title": "Recovering Affective Signals in Baroque Opera: A Comparative Evaluation of Human and LLM Annotation",
+      "titleZh": "恢复巴洛克歌剧情感信号：人类与LLM标注的比较评估",
+      "topic": "foundation",
+      "updatedAt": "2026-12-10T23:58:15Z"
+    },
+    {
+      "abstract": "Purpose: To demonstrate how out-of-distribution (OOD) detection can be used in clinical practice to identify patients who differ from those represented in the development of the ADFICE_IT fall prediction model and for whom the model may provide unreliable predictions, supporting safer clinical decision-making. Methods: The ADFICE_IT model was originally developed using data from community-dwelling older adults and implemented in a clinical decision support system being evaluated in an ongoing clinical trial. We applied an autoencoder-based OOD detection approach to a prospectively collected external dataset of geriatric outpatients to identify patients whose characteristics differed from those of the model's development population. We then compared model discrimination, calibration, and prediction error between patients identified as underrepresented and the remaining patients. We also examined the patient characteristics associated with underrepresentation. Results: The model's ability to distinguish between patients who did and did not experience a fall was lower among underrepresented patients (AUC 0.55, 95% CI 0.51-0.58) than among the remaining patients (AUC 0.64, 95% CI 0.62-0.66), with poorer calibration. Prediction error increased as patients differed more from the model's development population, with the Brier score increasing from 0.18 (95% CI 0.15-0.22) to 0.26 (95% CI 0.23-0.30). Underrepresentation was associated with several patient characteristics, including incontinence medication and antiepileptic drug use, highlighting the diversity of these patients. Conclusion: This clinical application demonstrates how OOD detection can help identify patients who differ substantially from the development population and for whom predictions may be less reliable. By identifying these patients, OOD detection could provide an additional safeguard in clinical practice.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-10T21:06:08Z",
+      "authors": [
+        "Mohammad Azizmalayeri",
+        "Bob van de Loo",
+        "Dietrich Rothenbacher",
+        "Dhayana Dallmeier",
+        "Marielle Emmelot-Vonk",
+        "Natasja M. van Schoor",
+        "Nathalie van der Velde",
+        "Ameen Abu-Hanna"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-10",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": true,
+      "id": "arxiv-2612.17669",
+      "paperUrl": "https://arxiv.org/abs/2612.17669",
+      "pdfUrl": "https://arxiv.org/pdf/2612.17669",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "文中是否详细描述了自编码器的网络结构、隐藏维度及训练数据规模？",
+      "relevance": "在样本选取阶段加入OOD检测，剔除与开发人群差异大的患者，可提升模型校准与判别性能。",
+      "score": 8.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.17669"
+      ],
+      "summary": "本文在临床实践中引入基于自编码器的OOD检测，识别出与ADFICE_IT跌倒风险模型开发人群差异显著的老年门诊患者，以提示预测可靠性下降。结果表明，未被充分代表的患者AUC仅0.55（95% CI 0.51‑0.58），低于其余患者的0.64（0.62‑0.66），且校准更差；Brier分数随差异增大从0.18升至0.26。欠代表性与使用失禁药物、抗癫痫药等特征相关。",
+      "tags": [
+        "OOD检测",
+        "跌倒风险预测",
+        "临床决策支持",
+        "模型校准",
+        "老年患者"
+      ],
+      "title": "Putting Out-of-Distribution Detection into Clinical Practice: Safeguarding ADFICE_IT Fall Risk Predictions for Underrepresented Patients",
+      "titleZh": "将OOD检测用于临床：保障ADFICE_IT跌倒风险预测的不足患者",
+      "topic": "openworld",
+      "updatedAt": "2026-12-10T21:06:08Z"
+    },
+    {
+      "abstract": "Time-series forecasting requires reliable uncertainty estimates for risk-aware decision making. Although conformal prediction provides model-agnostic prediction intervals with finite-sample, distribution-free coverage guarantees under exchangeability, applying it to time-series data is challenging because temporal dependence and nonstationarity generally violate exchangeability. Existing conformal approaches for time series primarily adapt calibration to temporal distribution changes, while the resulting intervals may not adequately reflect the difficulty of individual forecast instances. We propose a conformal framework that combines two complementary forms of adaptation: instance-dependent adaptation, obtained by normalizing residuals using model-predicted uncertainty, and temporal adaptation, obtained through a continuously updated conformal calibration window. We instantiate the framework using probabilistic forecasting models whose predictive variance provides an input-dependent uncertainty estimate. Experiments on standard multivariate time-series benchmarks show that the proposed approach maintains empirical coverage close to the target level while reducing average prediction-interval width by approximately 30% relative to the CQR baseline. Our code is available at https://github.com/yolish/moe_unc_tsf",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-09T21:26:11Z",
+      "authors": [
+        "Gilad Aviv",
+        "Yoli Shavit",
+        "Jacob Goldberger"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-09",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.15806",
+      "paperUrl": "https://arxiv.org/abs/2612.15806",
+      "pdfUrl": "https://arxiv.org/pdf/2612.15806",
+      "priority": "explore",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "作者如何设定并更新时间适应的校准窗口大小？是否采用固定长度或自适应机制？",
+      "relevance": "在标注预算受限的主动学习选样实验中，可尝试使用该框架的实例依赖残差归一化作为不确定性度量，以更精准挑选高价值样本。",
+      "score": 8.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.15806"
+      ],
+      "summary": "时间序列预测需要可靠的不确定性估计，但传统保序预测在时间依赖和非平稳条件下难以满足交换性假设。本文提出将模型预测方差用于残差归一化的实例依赖适应，结合持续更新的校准窗口实现时间适应。实验在多变量时间序列基准上显示，覆盖率接近目标水平，且相较于 CQR 基线，平均预测区间宽度降低约 30%。",
+      "tags": [
+        "时间序列预测",
+        "不确定性估计",
+        "保序预测",
+        "主动学习",
+        "模型自适应"
+      ],
+      "title": "Instance-Dependent Conformal Prediction with Temporal Adaptation for Time-Series Forecasting",
+      "titleZh": "实例依赖时间适应保序预测（Instance-Dependent Conformal Prediction with Temporal Adaptation）",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-09T21:26:11Z"
+    },
+    {
+      "abstract": "We present VaniSetu, a human-AI collaborative framework for constructing high-quality speech corpora in low-resource languages. As a case study, we apply VaniSetu to create KrishiVani, a Hindi dataset of agricultural speech. VaniSetu integrates automatic speech recognition (ASR), lightweight and large language model-based post-correction, and structured multi-stage human validation implemented through an enhanced annotation tool, Vagyojaka. Our key technical contribution is a role-separated, incentive-linked validation architecture (Annotator to Validator to Verifier) with threshold-gated quality control, which, to our knowledge, has not been previously deployed for low-resource Indic conversational speech corpus creation. In a controlled annotation study, we show that mT5-based post-correction yields a 61.1% reduction in annotation effort, while preserving transcript fidelity. We further show that smaller fine-tuned LMs outperform larger LLMs for in-domain correction.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-08T19:00:58Z",
+      "authors": [
+        "Rishabh Kumar",
+        "Dhruv Kudale",
+        "Chriss Philip Saji",
+        "Abhinav Painuli",
+        "John Nirmal",
+        "Ganesh Ramakrishnan"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-08",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.13852",
+      "paperUrl": "https://arxiv.org/abs/2612.13852",
+      "pdfUrl": "https://arxiv.org/pdf/2612.13852",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "文中 61.1% 的标注工作量降低是如何量化的？是基于每条语音的编辑次数、标注时间还是其他度量？",
+      "relevance": "可在标注预算实验中直接对比 VaniSetu 启用前后的标注时长或人工成本，以评估其在其他低资源语言（如泰米尔语、孟加拉语）中的可迁移性。",
+      "score": 8.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.13852"
+      ],
+      "summary": "针对低资源语言对话语音语料构建成本高、质量难保的问题，VaniSetu 通过结合 ASR、轻量化与大规模语言模型的后校正以及分层角色（标注员‑验证员‑复核员）与激励挂钩的阈值质控，实现了注释工作量的大幅下降。受控实验显示，基于 mT5 的后校正可使标注工作量降低 61.1%，且转录保真度未受显著影响；此外，针对领域的细调小模型在纠错效果上优于更大的通用 LLM。该框架在 Hindi 农业对话数据集 KrishiVani 上验证，适用于拥有基础 ASR 与可调用语言模型的低资源语言场景。",
+      "tags": [
+        "低资源语言",
+        "语音语料构建",
+        "人机协同",
+        "后校正",
+        "标注成本"
+      ],
+      "title": "VaniSetu: A Human-AI Collaborative Framework for Scalable Conversational Speech Corpus Creation in Low-Resource Settings",
+      "titleZh": "VaniSetu：低资源语言对话语音语料构建的人机协同框架",
+      "topic": "foundation",
+      "updatedAt": "2026-12-08T19:00:58Z"
+    },
+    {
+      "abstract": "Large language models (LLMs) often exhibit high confidence in incorrect answers, highlighting the need for reliable confidence estimation, particularly across diverse tasks and underrepresented languages. We introduce \\textsc{ReCAT} (Recalibrating LLM Confidence on African-Language Tasks), a Bayesian framework that jointly models token-level confidence signals, self-evaluation, task identity, and answer length to estimate answer correctness and quantify epistemic uncertainty. Through an extensive evaluation across eight LLM checkpoints, 13 NLP tasks, and 65 language codes on AfroBench, \\textsc{ReCAT} consistently outperforms individual confidence signals in correctness ranking, reduces Brier scores by 60.3\\% to 92.2\\% relative to self-evaluation, and preferentially attenuates confidence in incorrect answers. Leave-one-language-out experiments demonstrate strong cross-lingual calibration transfer, achieving a 78.4\\% reduction in macro-average expected calibration error relative to self-evaluation without target-language calibration labels. This robustness extends to the joint exclusion of seven overlapping linguistic groups, with additional mean absolute changes of only 0.0021 to 0.0092 across four evaluation metrics. Furthermore, posterior epistemic uncertainty increases in 97.7\\% of checkpoint-language pairs following language exclusion, demonstrating its sensitivity to missing calibration evidence. By jointly addressing confidence recalibration, cross-lingual transfer, and epistemic uncertainty, \\textsc{ReCAT} provides a principled framework for improving and characterizing the reliability of LLM predictions across African-language tasks.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-08T04:19:13Z",
+      "authors": [
+        "Bonaventure F. P. Dossou",
+        "Fréjus Laleye",
+        "Mame Diarra Toure"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-08",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.12449",
+      "paperUrl": "https://arxiv.org/abs/2612.12449",
+      "pdfUrl": "https://arxiv.org/pdf/2612.12449",
+      "priority": "explore",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "论文中具体是如何将答案长度纳入贝叶斯模型的？是否使用了长度归一化或特定的先验分布？",
+      "relevance": "在标注预算受限的实验中，可利用 ReCAT 输出的认知不确定性作为样本权重进行鲁棒训练，从而抑制高置信度错误答案对模型的负面影响。",
+      "score": 8.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.12449"
+      ],
+      "summary": "LLM在错误答案上置信度偏高，缺乏可靠估计，尤其在多任务与低资源语言。ReCAT 采用贝叶斯框架联合 token 置信信号、自评、任务身份和答案长度，实现答案正确性预测并量化认知不确定性。实验在 AfroBench 的 8 种 LLM、13 项任务、65 种语言上，正确性排序优于单一信号，Brier 分数比自评降低 60.3%‑92.2%；留一语言实验显示跨语言校准转移显著，宏观期望校准误差降低 78.4%；排除语言时 97.7% 配对的认知不确定性上升，说明对缺失校准证据敏感。适用于非洲语言多任务场景，无需目标语言标注。",
+      "tags": [
+        "置信度校准",
+        "跨语言迁移",
+        "贝叶斯模型",
+        "认知不确定性",
+        "非洲语言"
+      ],
+      "title": "ReCAT: Recalibrating LLM Confidence on African-Language Tasks",
+      "titleZh": "ReCAT：面向非洲语言任务的LLM置信度再校准",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-08T04:19:13Z"
+    },
+    {
+      "abstract": "Passive synthetic image source attribution (SIA) seeks to identify the generating source from observable forensic evidence. However, source identity is hierarchical: an unseen generator instance may still belong to a known family and generation paradigm. Existing benchmarks primarily adopt fixed-granularity labels, limiting the evaluation of what remains attributable under source novelty. To address this gap, we introduce HieraSIA-Bench, comprising 1.828 million synthetic images from 183 generator instances across 54 families and 3 generation paradigms. Our hierarchical evaluation protocol distinguishes known instances (Known), unseen instances within known families (U-L3), and unseen families within known paradigms (U-L2). We systematically evaluate classifier-based and reference-based approaches under sample-only source access, assessing valid-ancestor identification, unknown-source rejection, full-path correctness, and cross-level prediction consistency. Experiments reveal that strong known-source identification does not guarantee reliable ancestor recovery: a classifier achieving 97.14\\% family-level accuracy on Known queries attains only 39.98\\% on U-L3. At a 95\\% known-validation acceptance target, its full-path correctness reaches only 7.81\\% on U-L3 and 11.22\\% on U-L2. Moreover, independently inferred reference-based predictions can be hierarchically inconsistent even when derived from shared evidence. These findings demonstrate that hierarchical attribution reliability cannot be adequately characterized by isolated identification and rejection metrics. The HieraSIA-Bench dataset is available \\href{https://huggingface.co/datasets/Meilinger00/HieraSIA-Bench}{here}.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-10T04:44:30Z",
+      "authors": [
+        "Meiling Li",
+        "Pietro Bongini",
+        "Kai Zeng",
+        "Zhenxing Qian",
+        "Xinpeng Zhang",
+        "Benedetta Tondi",
+        "Mauro Barni"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-10",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.16110",
+      "paperUrl": "https://arxiv.org/abs/2612.16110",
+      "pdfUrl": "https://arxiv.org/pdf/2612.16110",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "请核实论文中‘全路径正确率’的具体计算方式以及对应的评价阈值。",
+      "relevance": "可在标注预算有限的场景下，尝试使用层次标签平滑的鲁棒训练，以提升未知实例的祖先恢复率。",
+      "score": 7.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.16110"
+      ],
+      "summary": "本文针对合成图像来源归属的层次结构，提出HieraSIA-Bench基准，包含1.828M图像、183个实例、54个家族和3种生成范式，并设计已知实例、已知家族内未知实例、已知范式内未知家族的三层评估。实验比较分类器和参考方法在仅样本访问下的祖先识别、未知源拒绝、全路径正确率和层次一致性，发现97.14%家族准确率在U‑L3上跌至39.98%，在95%接受阈值下全路径正确率仅7.81%（U‑L3）和11.22%（U‑L2），说明单一识别指标不足以评估层次归属可靠性。",
+      "tags": [
+        "合成图像鉴别",
+        "层次分类",
+        "开集学习",
+        "基准数据集",
+        "源追踪"
+      ],
+      "title": "Unknown Sources, Known Ancestors: Benchmarking Hierarchical Open-Set Synthetic Image Source Attribution",
+      "titleZh": "层次式开集合成图像来源归属基准 HieraSIA-Bench",
+      "topic": "openworld",
+      "updatedAt": "2026-12-10T04:44:30Z"
+    },
+    {
+      "abstract": "Being curious and actively exploring for information is often a foundation of effective learning and adaptive decision-making. Animals and humans can seek information to resolve epistemic uncertainty arising from a lack of knowledge. However, large language models (LLMs) often exhibit unsatisfactory exploratory behavior for unclear reasons. To investigate the factors influencing and mechanisms underlying the lack of exploration, we instruct LLMs to perform a multi-armed bandit (MAB) task while manipulating the environment's stationarity, task difficulty, task framing, and LLM persona. LLMs closely monitor epistemic uncertainty but strongly avoid it, consistently across stationarity and difficulty. Decoupling the task from a reward-maximization frame and instructing an uncertainty-approaching persona mitigates the uncertainty avoidance. A steering experiment with decoding analysis provides causal evidence that mitigating uncertainty avoidance is driven by a decrease in the representation of the chosen arm's action value and an increase in the representation of epistemic uncertainty. Together, this research reveals that LLMs closely monitor value- and uncertainty-related information, and that the strength of the representation from two monitoring systems likely regulates the downstream output of exploration.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-11T11:27:28Z",
+      "authors": [
+        "Jianning Chen",
+        "Hiro Taiyo Hamada"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-11",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.18362",
+      "paperUrl": "https://arxiv.org/abs/2612.18362",
+      "pdfUrl": "https://arxiv.org/pdf/2612.18362",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实作者如何具体实现“接近不确定性”人格的指令以及对应的提示模板。",
+      "relevance": "在主动学习选样时，可尝试使用“接近不确定性”的人格指令或去除奖励最大化框架，以促使模型更积极探索高不确定性样本。",
+      "score": 6.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.18362"
+      ],
+      "summary": "本研究在多臂赌博机任务中发现，大语言模型虽能监测认知不确定性，却普遍回避高不确定性臂。调节环境平稳性、任务难度、奖励框架和模型人格后，仅在去除奖励最大化或采用“接近不确定性”人格时，回避显著减弱。解码分析显示，行为改变伴随所选臂价值表征下降、认知不确定性表征上升，表明两套监测系统的表征强度调控探索输出。",
+      "tags": [
+        "多臂赌博机",
+        "认知不确定性",
+        "语言模型",
+        "探索行为",
+        "指令调控"
+      ],
+      "title": "Language Models Monitor but Avoid Epistemic Uncertainty Mediated by Instruction",
+      "titleZh": "语言模型在多臂赌博机任务中监测却回避认知不确定性",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-11T11:27:28Z"
+    },
+    {
+      "abstract": "We propose Hierarchical Rank Aggregation (HRA), a rank-based framework for multivariate conformal prediction. Classical score-based methods compress multidimensional structure into scalar summaries. This distorts geometry, reduces dimensional adaptivity, and risks covering zero-density regions. HRA instead builds valid prediction sets through layer-wise rank consensus. It applies localized discrepancy operators across sequential coordinate tiers, combining the distribution-free robustness of ordinal ranking with the geometric clarity of metric evaluations. Theoretically, HRA achieves envelope fidelity and local ordinal stability. This circumvents the rank volatility implied by Arrow's Impossibility Theorem under sample augmentation. The resulting prediction regions are decoupled, geometrically transparent hyper-rectangles. Moreover, the hierarchical design prevents over-expansion into empty domains, regardless of the discrepancy metric used. Experiments on synthetic vector distributions, functional trajectories, and satellite remote sensing benchmarks show that HRA produces compact, adaptive prediction sets with exact finite-sample coverage.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-09T03:20:24Z",
+      "authors": [
+        "Lan Wei",
+        "Yi Ding",
+        "Wenlin Dai",
+        "Xuehu Zhu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-09",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.14238",
+      "paperUrl": "https://arxiv.org/abs/2612.14238",
+      "pdfUrl": "https://arxiv.org/pdf/2612.14238",
+      "priority": "explore",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实层次秩聚合中局部差异算子的具体实现方式，以及是否在所有实验使用的差异度量下均防止预测集扩展到空域。",
+      "relevance": "在标注预算受限的实验中，可将HRA与传统分数共形方法在相同预算下比较预测集体积与覆盖率，以评估其在预算紧张场景的优势。",
+      "score": 6.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.14238"
+      ],
+      "summary": "传统的分数基多变量共形预测把高维结构压缩为标量，易产生几何失真并覆盖零密度区域。本文提出层次秩聚合（HRA），在坐标层级上逐层进行秩共识并使用局部差异算子，生成分布自由、几何透明的超矩形预测集。理论上保证包络保真和局部序稳定。实验在合成向量、函数轨迹及卫星遥感基准上，较常用分数方法得到更紧凑且保持精确有限样本覆盖率的预测集合。",
+      "tags": [
+        "共形预测",
+        "多变量",
+        "秩聚合",
+        "预测区间",
+        "几何透明"
+      ],
+      "title": "Hierarchical Rank Aggregation: A Unified Framework for Conformal Prediction",
+      "titleZh": "层次秩聚合（Hierarchical Rank Aggregation）",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-09T03:20:24Z"
+    },
+    {
+      "abstract": "The emergence of In-Context Learning (ICL) has enabled Large Language Models (LLMs) to fully exploit their few-shot reasoning capabilities. However, ICL remains highly sensitive to contextual variations, resulting in biased and unstable predictions. To mitigate these issues, existing calibration methods stabilize the marginal label distribution of LLMs to enhance prediction reliability and confidence. Yet, these approaches commonly rely on fixed templates or static prior probabilities, limiting their adaptability to complex or diverse prompts and often leading to performance degradation in diverse scenarios. To overcome these limitations, this work proposes an Adaptive Contextual Calibration (ACC) framework that leverages a lightweight neural network to approximate the calibration process, effectively transforming calibration into a black-box forward computation. ACC employs multi-granularity sliding-window partitioning to extract multi-scale probability distributions, which are integrated with the original prediction patterns to fit gold labels and learn an optimal calibration strategy. We develop a theoretical analysis to demonstrate that ACC has a tighter theoretical error bound compared to other calibration methods, and extensive experiments demonstrate that ACC establishes state-of-the-art performance across a range of LLMs and calibration benchmarks.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-10T08:56:35Z",
+      "authors": [
+        "Ruixuan Sun",
+        "Fausto Giunchiglia",
+        "Rui Song"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-08",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.12704",
+      "paperUrl": "https://arxiv.org/abs/2612.12704",
+      "pdfUrl": "https://arxiv.org/pdf/2612.12704",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "ACC所使用的轻量神经网络结构以及多粒度滑动窗口分区的具体实现细节是什么？",
+      "relevance": "在标签鲁棒训练阶段，可尝试将ACC作为后处理校准模块，以提升模型在多样化提示下的预测稳定性和置信度，需进一步验证其在实际标注流水线中的增益。",
+      "score": 6.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.12704"
+      ],
+      "summary": "在上下文学习（ICL）中，模型对提示变化极度敏感，导致预测偏差和不稳定。本文提出自适应上下文校准（ACC），通过轻量神经网络将校准过程转化为黑盒前向计算，并利用多粒度滑动窗口提取多尺度概率分布，与原始预测共同拟合金标签，学习最优校准策略。理论分析表明ACC的误差上界更紧；实验在多种大语言模型和校准基准上实现了最先进的性能，显示出对复杂多样提示的更好适应性。",
+      "tags": [
+        "在上下文学习",
+        "校准",
+        "大语言模型",
+        "自适应方法",
+        "鲁棒性"
+      ],
+      "title": "Adaptive Contextual Calibration for Demonstration Shortcuts in In-Context Learning",
+      "titleZh": "自适应上下文校准（ACC）用于在上下文学习的示例快捷方式",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-10T08:56:35Z",
+      "venue": {
+        "evidence": "arxiv-comment",
+        "name": "AAAI",
+        "rank": "CCF A",
+        "rankUrl": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+        "status": "accepted",
+        "url": "https://arxiv.org/abs/2612.12704",
+        "year": 2027
+      }
+    },
+    {
+      "abstract": "Production data extraction and workflow routing pipelines rely on autoregressive LLMs constrained to emit JSON token by token, causing four structural failure modes: per-token latency and output-token billing on multi-field documents, forged values under indirect prompt injection, uncalibrated hallucinations instead of abstention on missing fields, and option-order bias across candidate labels. We present Nullspan, an open-weights dual-engine encoder framework for grounded structured extraction and probabilistic typed decisions in a single forward pass with zero generated output tokens across Python, JavaScript, and Browser WebAssembly ONNX. First, NullspanForExtraction (345.3M params; 331.1 MiB Int8 ONNX) augments ELECTRA-Large with a zero-initialized two-layer SchemaAdapter and five multi-task heads (character-offset pointer, dual-path span-attended abstention with temperature scaling, multi-span BIO tagger, 10-way operation router, and monotone quantile head) plus deterministic algebraic invariant checks and a sub-millisecond zero-dependency hybrid fast path. Second, NullspanSystemOneEngine (395M ModernBERT-Large, 8,192-token context) packs workflow state, questions, and options into one pass via Tree-Isolated Parallel-Option Masking, enforcing zero cross-option rotary bleed and exact option-order permutation invariance (under 1e-7 logit drift). On the Sealed Pool of NullspanBench v3.3 (164 unseen SQuAD v2.0, multi-numeric contracts, and prompt-injection traps across 15 systems), nullspan-Hybrid reaches 94.5% Intelligence (0.248 ms p50, USD 0.0003/1k), and nullspan-345M-Int8 reaches 94.5% with abstention AUROC 0.9761 and ECE 0.0414. Externally, Nullspan achieves 87.09% EM / 90.00% F1 on full Stanford SQuAD v2.0 (11,873 items), 79.00% accuracy (0.0420 Brier) on LocalLLaMA/typed-decisions (2,000 cases), and 100.0% on JevBench Easy (48/48).",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-08T06:15:14Z",
+      "authors": [
+        "Hemanth HM"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-08",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.12539",
+      "paperUrl": "https://arxiv.org/abs/2612.12539",
+      "pdfUrl": "https://arxiv.org/pdf/2612.12539",
+      "priority": "explore",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "Tree‑Isolated Parallel‑Option Masking 如何实现零旋转泄漏，具体的掩码构造和顺序不变性保证机制是什么？",
+      "relevance": "在标签复核阶段可尝试使用 Nullspan 的校准拒绝与代数不变检查，降低误标风险，尤其适用于结构化抽取需高可靠性的任务。",
+      "score": 6.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.12539"
+      ],
+      "summary": "针对自回归 LLM 在 JSON 抽取中出现的高延迟、计费、注入伪造值、缺失字段未能拒绝以及选项顺序偏差四大问题，Nullspan 提出双引擎编码器框架，实现单次前向零输出令牌的抽取与概率化决策。核心模型 NullspanForExtraction（345.3M 参数，Int8 ONNX）在多任务头和代数检查下，NullspanSystemOneEngine（395M ModernBERT‑Large）通过树隔离并行选项掩码保证选项顺序不变。实验在 NullspanBench v3.3 上达 94.5% Intelligence（p50 延迟 0.248 ms，费用 0.0003 USD/1k），抽取版 AUROC 0.9761、ECE 0.0414；在 Stanford SQuAD v2.0 获 87.09% EM / 90.00% F1；LocalLLaMA typed‑decisions 准确率 79.00%（Brier 0.0420），JevBench Easy 100%。适用于 Python、JS 与浏览器 WASM ONNX 环境，支持 8 192 token 上下文。",
+      "tags": [
+        "结构化抽取",
+        "校准拒绝",
+        "零输出模型",
+        "高效推理",
+        "多语言支持"
+      ],
+      "title": "Nullspan: Single-Pass Grounded Extraction, Calibrated Abstention, and Tree-Isolated 8K Typed Decisions with Zero Output Tokens",
+      "titleZh": "Nullspan：单次前向无输出令牌的结构化抽取与校准决策",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-08T06:15:14Z"
+    },
+    {
+      "abstract": "Machine-learned surrogates are reliable only for designs similar to their training data. The role of data curation for computer-aided engineering (CAE) surrogates is examined with an end-to-end pipeline of training, out-of-distribution (OOD) detection, uncertainty quantification and transfer learning, whose components are evaluated separately on two public datasets of the GE jet engine bracket. SimJEB has 381 uncurated designs of widely different shape, and DeepJEB 2,138 well-curated generated designs of one family. With the same GeoTransolver architecture and a signed-distance stencil as local geometry encoding, the surrogate trained on SimJEB misses the stress peaks (test stress-field error 29.5%), whereas the one trained on DeepJEB is accurate within its family (6.6%). Two measures computed from the data alone order the datasets as the accuracy does, also at an equal number of designs. The datasets also differ in their meshes and interface positions, counted here as part of the curation, and in their splits and training settings, which are not. The difference in accuracy is therefore an observation on these two datasets that cannot be attributed to the curation alone or to any single factor. On SimJEB as a known OOD set, a latent distance of the DeepJEB surrogate ranks the prediction error, whereas global shape descriptors separate the datasets but hardly rank it. Monte Carlo dropout uncertainty is too narrow on SimJEB, also for the four validation and test designs that the latent distance accepts. Low-rank adaptation of the DeepJEB surrogate is more accurate than training on SimJEB alone. For this problem and architecture family, the results support pre-training on many (here 1,740) well-curated designs, latent-space screening of new designs with a check of the accuracy that the application requires, and adaptation with analysed designs of the new family.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-08T01:13:34Z",
+      "authors": [
+        "Seunghwan Keum",
+        "Kaustubh Tangsali",
+        "Abouzar Ghasemi",
+        "Mohammad Amin Nabian"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-08",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.12282",
+      "paperUrl": "https://arxiv.org/abs/2612.12282",
+      "pdfUrl": "https://arxiv.org/pdf/2612.12282",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "确认文中潜在距离的具体计算方式及其与预测误差的相关系数。",
+      "relevance": "在样本选取实验中，可对比使用大量策划设计进行预训练与仅使用随机未策划设计的效果，以验证数据策划对代理精度的提升。",
+      "score": 6.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.12282"
+      ],
+      "summary": "机器学习代理在设计分布与训练数据不匹配时可靠性下降，本文提出端到端管线，结合预训练、潜在空间筛选和低秩适配以提升 CAE 代理的鲁棒性。相同 GeoTransolver 架构下，使用未经策划的 SimJEB（381 例）训练的模型测试应力场误差为 29.5%，而使用策划的 DeepJEB（2,138 例）训练的模型误差仅 6.6%。潜在距离能够对误差进行排序，Monte Carlo dropout 不确定性区间过窄；低秩适配在仅有 SimJEB 数据时仍优于直接训练。",
+      "tags": [
+        "CAE 代理",
+        "OOD 检测",
+        "不确定性量化",
+        "迁移学习",
+        "数据策划"
+      ],
+      "title": "An End-to-End Pipeline for CAE Surrogates: Out-of-Distribution Detection, Uncertainty Quantification and Transfer Learning on SimJEB and DeepJEB",
+      "titleZh": "端到端 CAE 代理管线：OOD 检测、潜在空间筛选与低秩迁移学习",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-08T01:13:34Z"
+    },
+    {
+      "abstract": "Point-wise 3D LiDAR out-of-distribution (OOD) detection identifies unknown hazards for safe autonomous driving, yet improving pretrained detectors without degrading semantic segmentation or duplicating feature extraction remains challenging. Freezing the backbone and semantic head preserves semantics, but leaves adaptation facing sensing-induced geometric incompleteness and covariate shortcuts from biased synthetic Outlier Exposure (OE). We propose Residual Feature Adaptation (RFA), a scorer-constrained framework that also freezes the OOD scorer, refining anomaly detection solely via zero-initialized feature residuals at the scorer's input. RFA couples a Context Adapter---aggregating multi-scale 3D context via parallel dilated sparse convolutions---with Debiased OE, which uses range-aware placement, distance scaling, and reflectance resampling to suppress spatial and attribute shortcuts. Across NDP and LIDO, RFA adds only 0.27--0.35\\,M parameters with strictly zero semantic degradation ($Δ\\mathrm{mIoU}=0.00$), reducing STU test FPR@95 by 43.9\\% (to 1.85\\%) and 33.3\\% (to 22.87\\%) to achieve state-of-the-art FPR@95 on STU alongside consistent gains on SemanticKITTI-OOD.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-10T03:51:23Z",
+      "authors": [
+        "Yuxing Liu",
+        "Yong Liu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-09",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.15134",
+      "paperUrl": "https://arxiv.org/abs/2612.15134",
+      "pdfUrl": "https://arxiv.org/pdf/2612.15134",
+      "priority": "explore",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "Context Adapter 中并行膨胀稀疏卷积的具体尺度和层数是否在论文中给出？",
+      "relevance": "在现有LiDAR异常检测管线中加入去偏置的Outlier Exposure进行鲁棒训练，观察对FPR@95的降低是否显著。",
+      "score": 5.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.15134"
+      ],
+      "summary": "本文在不降低语义分割（mIoU Δ=0.00%）的前提下提升LiDAR OOD检测。提出评分器约束的残差特征适应（RFA），冻结主干、语义头和OOD评分器，仅用零初始化特征残差并配合多尺度稀疏卷积的Context Adapter及距离、反射率去偏置的Outlier Exposure。实验在NDP、LIDO上仅增0.27‑0.35M参数，将STU FPR@95降至1.85%（‑43.9%）和22.87%（‑33.3%），在SemanticKITTI‑OOD保持一致提升，刷新STU最佳。",
+      "tags": [
+        "LiDAR",
+        "OOD检测",
+        "残差特征适应",
+        "稀疏卷积",
+        "去偏置OE"
+      ],
+      "title": "Scorer-Constrained Residual Feature Adaptation for LiDAR Out-of-Distribution Detection",
+      "titleZh": "基于评分器约束的残差特征适应 (RFA) 用于LiDAR OOD检测",
+      "topic": "openworld",
+      "updatedAt": "2026-12-10T03:51:23Z"
+    },
+    {
+      "abstract": "In digital pathology, AI models may encounter slides from diseases not represented in their training data. Identifying such cases, known as out-of-distribution (OOD) detection, is challenging because differences in slide preparation and scanning across hospitals can shift slide embeddings and affect OOD scores, even for known diagnoses. Global alignment may help, but differences in disease proportions and the presence of unknown diseases can bias the correction. We introduce CHORD, a training-free alignment method requiring no target labels. CHORD selects target slides resembling known classes, matches them to source neighbors of the same predicted class, and pools estimates from sufficiently supported classes into a shared correction without retraining the classifier or detectors. Using slide representations, we evaluate ten established post-hoc OOD detectors fitted on one cohort and tested on 10,867 slides from three external cohorts containing known and rare cancer types. Compared with no correction, CHORD improves mean near-OOD AUROC by approximately 2.5% on average across the three external cohorts, while also improving far-OOD AUROC and reducing far-OOD FPR95 in each cohort. In contrast, global alignment baselines often degrade detection. These findings support selective alignment as a step toward distinguishing unfamiliar diagnoses from hospital-related variation. Our code is available at https://github.com/samiyavuuz/CHORD.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-09T15:01:53Z",
+      "authors": [
+        "Muhammet Sami Yavuz",
+        "Sabri Mustafa Kahya",
+        "Richard R. Chen",
+        "Anke Meyer-Baese",
+        "Jana Lipkova",
+        "Benedikt Wiestler"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-09",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.15104",
+      "paperUrl": "https://arxiv.org/abs/2612.15104",
+      "pdfUrl": "https://arxiv.org/pdf/2612.15104",
+      "priority": "explore",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实 CHORD 如何在没有目标标签的情况下选取与已知类相似的目标切片以及其类支持阈值的具体设定。",
+      "relevance": "在鲁棒训练实验中，可将 CHORD 与全局对齐基线对比，观察在相同标注预算下对 OOD 检测的影响，评估其在跨医院数据上的迁移效益。",
+      "score": 5.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.15104"
+      ],
+      "summary": "在数字病理中，模型面对未在训练中出现的疾病时难以检测OOD，医院间的制备和扫描差异会导致嵌入漂移。CHORD 通过在无目标标签的情况下挑选与已知类别相似的目标切片，并匹配同类预测的源邻居进行类感知校正，从而提升检测性能。实验在三组外部队列共 10,867 张切片上，对十种后置 OOD 检测器进行评估，平均提升近 OOD AUROC约 2.5%，且在每个队列均提升远 OOD AUROC 并降低远 OOD FPR95。相比全局对齐基线，CHORD 更稳健，避免了检测性能的下降。",
+      "tags": [
+        "数字病理",
+        "OOD检测",
+        "无标签对齐",
+        "模型校准",
+        "跨医院迁移"
+      ],
+      "title": "CHORD: Class-Aware Cohort Alignment for Out-of-Distribution Detection in Digital Pathology",
+      "titleZh": "CHORD：面向数字病理的类感知队列对齐用于OOD检测",
+      "topic": "openworld",
+      "updatedAt": "2026-12-09T15:01:53Z"
+    }
+  ],
+  "searchWindow": "arXiv 检索范围为 2026-12-08 至 2026-12-14，按论文编号合并版本。",
+  "selection": {
+    "candidates": 94,
+    "limit": 18,
+    "windowDays": 7
+  },
+  "summary": "本期收录 15 篇，建议先读《视觉语言模型作为零样本动物姿态关键点标注器》。手工标注动物视频关键点成本高，本文评估13种通用视觉语言模型在交互小鼠、鼠步态和野生哺乳动物三类数据集上的零样本标注能力。Gemini 4 Neon等领先模型的标注可靠性可与单个人类标注者持平，且在交互小鼠数据上更接近多标注者共识，并能跨视角、跨物种泛化。模型自报告的置信度可用于挑选不确定标注进行人工复审。使用未编辑的VLM标注训练DeepLabCut，得到的姿态模型在步态记录上与人工标注模型表现相当，主要在缺乏清晰视觉边界的部位（如尾巴）出现偏差。标注费用约0.03至7 USD/100 图像，结合选择性人工审查提供实用替代方案。我们还发布了Keypoint Draft开源工具。 需核实VLM自报告置信度的阈值设定及对应的人工审查比例如何影响最终标注质量。"
+}
