@@ -1,11 +1,12 @@
 {
+  "curatedIntro": true,
   "date": "2026-12-14",
   "generatedAt": "2026-12-14T03:05:46Z",
-  "headline": "今日关注：大模型辅助标注、不确定性与校准、开放世界",
+  "headline": "模型先标、人工复核，怎样算清节省了多少工作量？",
   "papers": [
     {
       "abstract": "Manually labelling anatomical keypoints in video remains a major bottleneck in animal pose estimation. Recent work suggests that vision-language models (VLMs) can draft these labels from plain-text descriptions, yet it remains unclear which models are reliable, whether self-reported annotation confidence can flag errors for review and how well their labels train downstream pose models. Here we benchmarked 13 general-purpose VLMs on three datasets spanning interacting mice, mouse locomotion and wild mammals. Leading models, led by Gemini 4 Neon, performed as reliably as individual human annotators. On interacting mice, several models agreed more closely with the multi-annotator consensus than individual humans did. Top models also generalized across camera views and species. On complex scenes with occlusion, self-reported annotation confidence helped flag uncertain placements for selective human review. Furthermore, DeepLabCut models trained on unedited VLM labels performed on par with human-trained models on locomotion recordings, closely reproducing paw trajectories while diverging mainly on landmarks without sharp visual boundaries, such as points along the tail. At roughly 0.03 to 7 USD per 100 images, keypoint annotation by VLMs paired with selective human review offers a practical alternative to manual labelling from scratch. To support this workflow, we developed Keypoint Draft, an open-source tool that lets researchers describe keypoints in plain language, review proposed labels and export them for training in DeepLabCut or SLEAP.",
-      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisModel": "OpenAI GPT-OSS-120B · Cloudflare Workers AI · Codex 校订",
       "analysisStatus": "ai-enriched",
       "analysisUpdatedAt": "2026-12-10T16:53:12Z",
       "authors": [
@@ -22,12 +23,12 @@
       "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
       "readBasis": "abstract",
       "readingHint": "需核实VLM自报告置信度的阈值设定及对应的人工审查比例如何影响最终标注质量。",
-      "relevance": "在标签复核阶段，可利用VLM自报告置信度进行选择性人工审查，以降低标注成本并保持姿态模型性能。",
+      "relevance": "可以固定人工复核时间，比较随机抽查、按模型自报置信度抽查和按模型间分歧抽查，观察哪种方式更能减少下游预测误差。",
       "score": 9.0,
       "sources": [
         "https://arxiv.org/abs/2612.13460"
       ],
-      "summary": "手工标注动物视频关键点成本高，本文评估13种通用视觉语言模型在交互小鼠、鼠步态和野生哺乳动物三类数据集上的零样本标注能力。Gemini 4 Neon等领先模型的标注可靠性可与单个人类标注者持平，且在交互小鼠数据上更接近多标注者共识，并能跨视角、跨物种泛化。模型自报告的置信度可用于挑选不确定标注进行人工复审。使用未编辑的VLM标注训练DeepLabCut，得到的姿态模型在步态记录上与人工标注模型表现相当，主要在缺乏清晰视觉边界的部位（如尾巴）出现偏差。标注费用约0.03至7 USD/100 图像，结合选择性人工审查提供实用替代方案。我们还发布了Keypoint Draft开源工具。",
+      "summary": "作者比较了 13 个视觉语言模型在三组数据上的零样本标注表现。在小鼠步态视频上，直接用模型标注训练的 DeepLabCut 与用人工标注训练的模型表现接近，但在尾部等边界模糊的位置仍有偏差。遇到遮挡时，模型自报的置信度有助于挑出需要人工复核的关键点。",
       "tags": [
         "视觉语言模型",
         "动物姿态估计",
@@ -36,13 +37,13 @@
         "DeepLabCut"
       ],
       "title": "Vision-language models as zero-shot annotators for animal pose estimation",
-      "titleZh": "视觉语言模型作为零样本动物姿态关键点标注器",
+      "titleZh": "视觉语言模型标注动物姿态时，哪些关键点值得人工复核？",
       "topic": "foundation",
       "updatedAt": "2026-12-10T16:53:12Z"
     },
     {
       "abstract": "Planning reliably for contact-rich tasks benefits from calibrated state uncertainty estimates across both free space and lower-dimensional contact surfaces. However, state uncertainty changes abruptly at contact in both shape and dimension, making it challenging to model. While learning-based approaches can perform some contact tasks without explicit dynamics models, they lack formal coverage guarantees. Conformal prediction (CP) enables provable finite-sample calibration without imposing distributional assumptions. Yet existing CP methods do not maintain coverage across both free space and contact, include unsupported contact modes in their prediction regions, or become overconservative, preventing their use for planning under tight tolerances. We present CLAMPS (Conformal Local Anisotropic Manifold-aware Prediction Sets), a method that transforms uncalibrated particle-based uncertainty estimates into tight, calibrated trans-dimensional prediction regions. CLAMPS prevents calibration from adding unsupported contact modes via a manifold-aware nonconformity score, adapts its prediction regions to the local uncertainty shape via per-particle ellipsoids, and prevents constructing extremely overconservative regions through a novel symmetric Mondrian group merging strategy. Across simulated tilting marble maze and zero-chamfer peg-insertion tasks, CLAMPS achieves the user-specified coverage in both free space and contact, shrinks prediction regions up to 6.25x over calibrated baselines, and reaches 97% and 98% closed-loop planning success (vs. 68% and 80% for the best baselines).",
-      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisModel": "OpenAI GPT-OSS-120B · Cloudflare Workers AI · Codex 校订",
       "analysisStatus": "ai-enriched",
       "analysisUpdatedAt": "2026-12-11T00:36:42Z",
       "authors": [
@@ -60,12 +61,12 @@
       "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
       "readBasis": "abstract",
       "readingHint": "CLAMPS 所提出的对称 Mondrian 组合并策略的具体实现细节是什么，如何确保不引入不支持的接触模式？",
-      "relevance": "在需要对接触状态进行鲁棒训练的场景，可将 CLAMPS 的跨维度校准用于比较不同不确定性估计对规划成功率的影响，尤其在高精度接触任务中。（论文展示了显著的成功率提升，迁移时可探索其对标签噪声鲁棒性的潜在收益）",
+      "relevance": "可借鉴分组评估思路，在相同总体覆盖率下，分别比较常见状态和稀有状态的覆盖率及预测区域大小。",
       "score": 8.0,
       "sources": [
         "https://arxiv.org/abs/2612.17805"
       ],
-      "summary": "规划接触密集任务需在自由空间和低维接触面上提供可靠的不确定性估计，但接触时形状和维度突变，现有共形预测要么覆盖不足、要么引入不支持的接触模式、要么过于保守，难以满足紧凑容差。CLAMPS 采用流形感知非符合度、每粒子椭圆局部适配及对称 Mondrian 组合并，将未校准粒子不确定性转为紧凑跨维度的校准预测集。实验在倾斜弹珠迷宫和零倒角塞入任务中实现用户指定覆盖率，预测区域比基线收缩最高 6.25 倍，闭环规划成功率达 97% 与 98%，显著高于最佳基线的 68% 与 80%。",
+      "summary": "物体发生接触时，可行运动的维度和形状会改变。CLAMPS 利用局部几何信息和分组校准构造预测区域。在模拟弹珠迷宫和插销任务中，作者报告两种运动状态均达到目标覆盖率，闭环规划成功率分别为 97% 和 98%，对应的最佳基线为 68% 和 80%。",
       "tags": [
         "不确定性校准",
         "接触任务",
@@ -74,13 +75,13 @@
         "跨维度预测"
       ],
       "title": "CLAMPS: Trans-Dimensional Uncertainty Calibration for Contact-Rich Tasks",
-      "titleZh": "CLAMPS：面向接触密集任务的跨维度不确定性校准",
+      "titleZh": "CLAMPS：接触物体前后，如何校准预测区域？",
       "topic": "uncertainty",
       "updatedAt": "2026-12-11T00:36:42Z"
     },
     {
       "abstract": "We investigate whether affective annotations of 18th-century opera aria texts can be predicted from symbolic musical features beyond chance-level. Leveraging the Metastasian repertoire, in which single libretti were set by dozens of composers, we analyse 1,668 distinct musical settings across 85 aria texts. Evaluating 19 conditions, we contrast human expert annotations against zero-shot LLM labelling (Gemma 3, Phi-4) over three label space types: human-defined, historically motivated (Descartes' taxonomy of passions), and LLM-proposed. Classification skill is assessed using symbolic music features under aria-grouped cross-validation, normalised against a stratified dummy baseline. While human schemes yield statistically significant but modest predictive signal (skill=0.024-0.045), Gemma 3 re-annotation more than doubles this performance. Notably, the best-performing conditions across historically motivated and LLM-proposed taxonomies achieve skill comparable to human schemes, suggesting that composers' choices reflect textual affect under multiple taxonomy designs with capable annotation. Negative silhouette coefficients across all conditions indicate that affective categories do not form geometrically coherent clusters, suggesting that Baroque composers realised the same affect through musically heterogeneous strategies. However, the significant recovery of text-derived labels indicates that affective distinctions encoded in Metastasio's aria texts remain detectable across diverse musical settings despite compositional variance.",
-      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisModel": "OpenAI GPT-OSS-120B · Cloudflare Workers AI · Codex 校订",
       "analysisStatus": "ai-enriched",
       "analysisUpdatedAt": "2026-12-10T23:58:15Z",
       "authors": [
@@ -94,7 +95,7 @@
       "id": "arxiv-2612.17787",
       "paperUrl": "https://arxiv.org/abs/2612.17787",
       "pdfUrl": "https://arxiv.org/pdf/2612.17787",
-      "priority": "focus",
+      "priority": "explore",
       "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
       "readBasis": "abstract",
       "readingHint": "需核实“skill”指标的具体定义、计算方式以及相对于分层虚拟基准的归一化方法。",
@@ -103,7 +104,7 @@
       "sources": [
         "https://arxiv.org/abs/2612.17787"
       ],
-      "summary": "本文探讨能否仅凭符号音乐特征预测18世纪歌剧咏叹调文本的情感标注，并在Metastasio曲目中对1,668个不同乐谱（85首咏叹调）进行实验。相比于零基准，使用人类专家标注的预测技能为0.024–0.045，使用零样本LLM Gemma 3的重新标注将该技能提升逾一倍，并在历史驱动与LLM自提的情感分类体系下达到与人类方案相当的水平。负的轮廓系数表明情感类别在特征空间中缺乏几何聚类，但文本来源的情感区别仍可跨越多样的作曲实现被检出。",
+      "summary": "作者用乐谱特征预测由唱词标注得到的情感类别，并把同一咏叹调的不同谱曲版本放在同一组做交叉验证。用专家标签得到的相对基线得分为 0.024 至 0.045。使用 Gemma 3 重新标注后，这项得分提高到原来的两倍以上。该指标衡量标签与乐谱特征的对应程度，不能直接推断谁标得更准确。",
       "tags": [
         "情感分析",
         "古典音乐",
@@ -112,13 +113,13 @@
         "标签鲁棒性"
       ],
       "title": "Recovering Affective Signals in Baroque Opera: A Comparative Evaluation of Human and LLM Annotation",
-      "titleZh": "恢复巴洛克歌剧情感信号：人类与LLM标注的比较评估",
+      "titleZh": "巴洛克歌剧的情感标签，专家和大模型标注有什么差别？",
       "topic": "foundation",
       "updatedAt": "2026-12-10T23:58:15Z"
     },
     {
       "abstract": "Purpose: To demonstrate how out-of-distribution (OOD) detection can be used in clinical practice to identify patients who differ from those represented in the development of the ADFICE_IT fall prediction model and for whom the model may provide unreliable predictions, supporting safer clinical decision-making. Methods: The ADFICE_IT model was originally developed using data from community-dwelling older adults and implemented in a clinical decision support system being evaluated in an ongoing clinical trial. We applied an autoencoder-based OOD detection approach to a prospectively collected external dataset of geriatric outpatients to identify patients whose characteristics differed from those of the model's development population. We then compared model discrimination, calibration, and prediction error between patients identified as underrepresented and the remaining patients. We also examined the patient characteristics associated with underrepresentation. Results: The model's ability to distinguish between patients who did and did not experience a fall was lower among underrepresented patients (AUC 0.55, 95% CI 0.51-0.58) than among the remaining patients (AUC 0.64, 95% CI 0.62-0.66), with poorer calibration. Prediction error increased as patients differed more from the model's development population, with the Brier score increasing from 0.18 (95% CI 0.15-0.22) to 0.26 (95% CI 0.23-0.30). Underrepresentation was associated with several patient characteristics, including incontinence medication and antiepileptic drug use, highlighting the diversity of these patients. Conclusion: This clinical application demonstrates how OOD detection can help identify patients who differ substantially from the development population and for whom predictions may be less reliable. By identifying these patients, OOD detection could provide an additional safeguard in clinical practice.",
-      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisModel": "OpenAI GPT-OSS-120B · Cloudflare Workers AI · Codex 校订",
       "analysisStatus": "ai-enriched",
       "analysisUpdatedAt": "2026-12-10T21:06:08Z",
       "authors": [
@@ -138,16 +139,16 @@
       "id": "arxiv-2612.17669",
       "paperUrl": "https://arxiv.org/abs/2612.17669",
       "pdfUrl": "https://arxiv.org/pdf/2612.17669",
-      "priority": "focus",
+      "priority": "explore",
       "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
       "readBasis": "abstract",
-      "readingHint": "文中是否详细描述了自编码器的网络结构、隐藏维度及训练数据规模？",
-      "relevance": "在样本选取阶段加入OOD检测，剔除与开发人群差异大的患者，可提升模型校准与判别性能。",
+      "readingHint": "分布外得分的阈值如何确定？改变阈值后，各组的样本量和校准误差是否稳定？",
+      "relevance": "可在外部验证集上保留所有样本，按分布外得分分组报告校准误差，检查总体指标是否掩盖了特定子群的性能下降。",
       "score": 8.0,
       "sources": [
         "https://arxiv.org/abs/2612.17669"
       ],
-      "summary": "本文在临床实践中引入基于自编码器的OOD检测，识别出与ADFICE_IT跌倒风险模型开发人群差异显著的老年门诊患者，以提示预测可靠性下降。结果表明，未被充分代表的患者AUC仅0.55（95% CI 0.51‑0.58），低于其余患者的0.64（0.62‑0.66），且校准更差；Brier分数随差异增大从0.18升至0.26。欠代表性与使用失禁药物、抗癫痫药等特征相关。",
+      "summary": "作者用自编码器比较老年门诊样本与 ADFICE_IT 模型开发人群的差异。模型在代表性不足组的 AUC 为 0.55，其余组为 0.64。两组的校准表现也有差异。研究比较了已有模型在不同人群中的表现，未检验删除样本或重新训练的效果。",
       "tags": [
         "OOD检测",
         "跌倒风险预测",
@@ -156,13 +157,13 @@
         "老年患者"
       ],
       "title": "Putting Out-of-Distribution Detection into Clinical Practice: Safeguarding ADFICE_IT Fall Risk Predictions for Underrepresented Patients",
-      "titleZh": "将OOD检测用于临床：保障ADFICE_IT跌倒风险预测的不足患者",
+      "titleZh": "分布外检测能否发现跌倒风险模型覆盖不足的人群？",
       "topic": "openworld",
       "updatedAt": "2026-12-10T21:06:08Z"
     },
     {
       "abstract": "Time-series forecasting requires reliable uncertainty estimates for risk-aware decision making. Although conformal prediction provides model-agnostic prediction intervals with finite-sample, distribution-free coverage guarantees under exchangeability, applying it to time-series data is challenging because temporal dependence and nonstationarity generally violate exchangeability. Existing conformal approaches for time series primarily adapt calibration to temporal distribution changes, while the resulting intervals may not adequately reflect the difficulty of individual forecast instances. We propose a conformal framework that combines two complementary forms of adaptation: instance-dependent adaptation, obtained by normalizing residuals using model-predicted uncertainty, and temporal adaptation, obtained through a continuously updated conformal calibration window. We instantiate the framework using probabilistic forecasting models whose predictive variance provides an input-dependent uncertainty estimate. Experiments on standard multivariate time-series benchmarks show that the proposed approach maintains empirical coverage close to the target level while reducing average prediction-interval width by approximately 30% relative to the CQR baseline. Our code is available at https://github.com/yolish/moe_unc_tsf",
-      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisModel": "OpenAI GPT-OSS-120B · Cloudflare Workers AI · Codex 校订",
       "analysisStatus": "ai-enriched",
       "analysisUpdatedAt": "2026-12-09T21:26:11Z",
       "authors": [
@@ -186,16 +187,15 @@
       "sources": [
         "https://arxiv.org/abs/2612.15806"
       ],
-      "summary": "时间序列预测需要可靠的不确定性估计，但传统保序预测在时间依赖和非平稳条件下难以满足交换性假设。本文提出将模型预测方差用于残差归一化的实例依赖适应，结合持续更新的校准窗口实现时间适应。实验在多变量时间序列基准上显示，覆盖率接近目标水平，且相较于 CQR 基线，平均预测区间宽度降低约 30%。",
+      "summary": "时间依赖与分布变化会影响预测区间的可靠性。作者用预测方差对残差做归一化，并持续更新校准窗口。在多个多变量时间序列基准上，经验覆盖率接近目标水平，平均区间宽度相对 CQR 基线缩小约 30%。",
       "tags": [
         "时间序列预测",
         "不确定性估计",
-        "保序预测",
-        "主动学习",
-        "模型自适应"
+        "共形预测",
+        "自适应校准"
       ],
       "title": "Instance-Dependent Conformal Prediction with Temporal Adaptation for Time-Series Forecasting",
-      "titleZh": "实例依赖时间适应保序预测（Instance-Dependent Conformal Prediction with Temporal Adaptation）",
+      "titleZh": "时间序列的共形预测：如何按样本难度和时间变化调整区间？",
       "topic": "uncertainty",
       "updatedAt": "2026-12-09T21:26:11Z"
     },
@@ -282,7 +282,7 @@
     },
     {
       "abstract": "Passive synthetic image source attribution (SIA) seeks to identify the generating source from observable forensic evidence. However, source identity is hierarchical: an unseen generator instance may still belong to a known family and generation paradigm. Existing benchmarks primarily adopt fixed-granularity labels, limiting the evaluation of what remains attributable under source novelty. To address this gap, we introduce HieraSIA-Bench, comprising 1.828 million synthetic images from 183 generator instances across 54 families and 3 generation paradigms. Our hierarchical evaluation protocol distinguishes known instances (Known), unseen instances within known families (U-L3), and unseen families within known paradigms (U-L2). We systematically evaluate classifier-based and reference-based approaches under sample-only source access, assessing valid-ancestor identification, unknown-source rejection, full-path correctness, and cross-level prediction consistency. Experiments reveal that strong known-source identification does not guarantee reliable ancestor recovery: a classifier achieving 97.14\\% family-level accuracy on Known queries attains only 39.98\\% on U-L3. At a 95\\% known-validation acceptance target, its full-path correctness reaches only 7.81\\% on U-L3 and 11.22\\% on U-L2. Moreover, independently inferred reference-based predictions can be hierarchically inconsistent even when derived from shared evidence. These findings demonstrate that hierarchical attribution reliability cannot be adequately characterized by isolated identification and rejection metrics. The HieraSIA-Bench dataset is available \\href{https://huggingface.co/datasets/Meilinger00/HieraSIA-Bench}{here}.",
-      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisModel": "OpenAI GPT-OSS-120B · Cloudflare Workers AI · Codex 校订",
       "analysisStatus": "ai-enriched",
       "analysisUpdatedAt": "2026-12-10T04:44:30Z",
       "authors": [
@@ -305,12 +305,12 @@
       "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
       "readBasis": "abstract",
       "readingHint": "请核实论文中‘全路径正确率’的具体计算方式以及对应的评价阈值。",
-      "relevance": "可在标注预算有限的场景下，尝试使用层次标签平滑的鲁棒训练，以提升未知实例的祖先恢复率。",
+      "relevance": "在开放集主动学习中，可以把同一上位类下的未知细类和全新上位类分开评估。比较相同查询预算下两者的发现率，检查总体指标是否掩盖了差异。",
       "score": 7.0,
       "sources": [
         "https://arxiv.org/abs/2612.16110"
       ],
-      "summary": "本文针对合成图像来源归属的层次结构，提出HieraSIA-Bench基准，包含1.828M图像、183个实例、54个家族和3种生成范式，并设计已知实例、已知家族内未知实例、已知范式内未知家族的三层评估。实验比较分类器和参考方法在仅样本访问下的祖先识别、未知源拒绝、全路径正确率和层次一致性，发现97.14%家族准确率在U‑L3上跌至39.98%，在95%接受阈值下全路径正确率仅7.81%（U‑L3）和11.22%（U‑L2），说明单一识别指标不足以评估层次归属可靠性。",
+      "summary": "作者区分了已知生成器、已知家族中的新生成器、已知生成范式中的新家族。一个分类器对已知来源的家族识别准确率达到 97.14%，换成已知家族中的新生成器时降至 39.98%。在已知来源验证集的目标接受率为 95% 时，后两种情形的完整路径正确率分别只有 7.81% 和 11.22%。",
       "tags": [
         "合成图像鉴别",
         "层次分类",
@@ -319,7 +319,7 @@
         "源追踪"
       ],
       "title": "Unknown Sources, Known Ancestors: Benchmarking Hierarchical Open-Set Synthetic Image Source Attribution",
-      "titleZh": "层次式开集合成图像来源归属基准 HieraSIA-Bench",
+      "titleZh": "HieraSIA-Bench：遇到陌生的图像生成器，还能认出它所属的模型家族吗？",
       "topic": "openworld",
       "updatedAt": "2026-12-10T04:44:30Z"
     },
@@ -403,7 +403,7 @@
     },
     {
       "abstract": "The emergence of In-Context Learning (ICL) has enabled Large Language Models (LLMs) to fully exploit their few-shot reasoning capabilities. However, ICL remains highly sensitive to contextual variations, resulting in biased and unstable predictions. To mitigate these issues, existing calibration methods stabilize the marginal label distribution of LLMs to enhance prediction reliability and confidence. Yet, these approaches commonly rely on fixed templates or static prior probabilities, limiting their adaptability to complex or diverse prompts and often leading to performance degradation in diverse scenarios. To overcome these limitations, this work proposes an Adaptive Contextual Calibration (ACC) framework that leverages a lightweight neural network to approximate the calibration process, effectively transforming calibration into a black-box forward computation. ACC employs multi-granularity sliding-window partitioning to extract multi-scale probability distributions, which are integrated with the original prediction patterns to fit gold labels and learn an optimal calibration strategy. We develop a theoretical analysis to demonstrate that ACC has a tighter theoretical error bound compared to other calibration methods, and extensive experiments demonstrate that ACC establishes state-of-the-art performance across a range of LLMs and calibration benchmarks.",
-      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisModel": "OpenAI GPT-OSS-120B · Cloudflare Workers AI · Codex 校订",
       "analysisStatus": "ai-enriched",
       "analysisUpdatedAt": "2026-12-10T08:56:35Z",
       "authors": [
@@ -429,14 +429,13 @@
       ],
       "summary": "在上下文学习（ICL）中，模型对提示变化极度敏感，导致预测偏差和不稳定。本文提出自适应上下文校准（ACC），通过轻量神经网络将校准过程转化为黑盒前向计算，并利用多粒度滑动窗口提取多尺度概率分布，与原始预测共同拟合金标签，学习最优校准策略。理论分析表明ACC的误差上界更紧；实验在多种大语言模型和校准基准上实现了最先进的性能，显示出对复杂多样提示的更好适应性。",
       "tags": [
-        "在上下文学习",
-        "校准",
-        "大语言模型",
-        "自适应方法",
-        "鲁棒性"
+        "上下文学习",
+        "置信度校准",
+        "示例偏差",
+        "大语言模型"
       ],
       "title": "Adaptive Contextual Calibration for Demonstration Shortcuts in In-Context Learning",
-      "titleZh": "自适应上下文校准（ACC）用于在上下文学习的示例快捷方式",
+      "titleZh": "ACC：如何减少上下文学习中示例带来的预测偏差？",
       "topic": "uncertainty",
       "updatedAt": "2026-12-10T08:56:35Z",
       "venue": {
@@ -488,7 +487,7 @@
     },
     {
       "abstract": "Machine-learned surrogates are reliable only for designs similar to their training data. The role of data curation for computer-aided engineering (CAE) surrogates is examined with an end-to-end pipeline of training, out-of-distribution (OOD) detection, uncertainty quantification and transfer learning, whose components are evaluated separately on two public datasets of the GE jet engine bracket. SimJEB has 381 uncurated designs of widely different shape, and DeepJEB 2,138 well-curated generated designs of one family. With the same GeoTransolver architecture and a signed-distance stencil as local geometry encoding, the surrogate trained on SimJEB misses the stress peaks (test stress-field error 29.5%), whereas the one trained on DeepJEB is accurate within its family (6.6%). Two measures computed from the data alone order the datasets as the accuracy does, also at an equal number of designs. The datasets also differ in their meshes and interface positions, counted here as part of the curation, and in their splits and training settings, which are not. The difference in accuracy is therefore an observation on these two datasets that cannot be attributed to the curation alone or to any single factor. On SimJEB as a known OOD set, a latent distance of the DeepJEB surrogate ranks the prediction error, whereas global shape descriptors separate the datasets but hardly rank it. Monte Carlo dropout uncertainty is too narrow on SimJEB, also for the four validation and test designs that the latent distance accepts. Low-rank adaptation of the DeepJEB surrogate is more accurate than training on SimJEB alone. For this problem and architecture family, the results support pre-training on many (here 1,740) well-curated designs, latent-space screening of new designs with a check of the accuracy that the application requires, and adaptation with analysed designs of the new family.",
-      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisModel": "OpenAI GPT-OSS-120B · Cloudflare Workers AI · Codex 校订",
       "analysisStatus": "ai-enriched",
       "analysisUpdatedAt": "2026-12-08T01:13:34Z",
       "authors": [
@@ -504,16 +503,16 @@
       "id": "arxiv-2612.12282",
       "paperUrl": "https://arxiv.org/abs/2612.12282",
       "pdfUrl": "https://arxiv.org/pdf/2612.12282",
-      "priority": "focus",
+      "priority": "explore",
       "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
       "readBasis": "abstract",
       "readingHint": "确认文中潜在距离的具体计算方式及其与预测误差的相关系数。",
-      "relevance": "在样本选取实验中，可对比使用大量策划设计进行预训练与仅使用随机未策划设计的效果，以验证数据策划对代理精度的提升。",
+      "relevance": "可以固定训练样本数、划分和优化设置，再比较随机选样与基于潜在距离的选样，单独考察选择策略的贡献。",
       "score": 6.0,
       "sources": [
         "https://arxiv.org/abs/2612.12282"
       ],
-      "summary": "机器学习代理在设计分布与训练数据不匹配时可靠性下降，本文提出端到端管线，结合预训练、潜在空间筛选和低秩适配以提升 CAE 代理的鲁棒性。相同 GeoTransolver 架构下，使用未经策划的 SimJEB（381 例）训练的模型测试应力场误差为 29.5%，而使用策划的 DeepJEB（2,138 例）训练的模型误差仅 6.6%。潜在距离能够对误差进行排序，Monte Carlo dropout 不确定性区间过窄；低秩适配在仅有 SimJEB 数据时仍优于直接训练。",
+      "summary": "在同一模型架构下，作者用 SimJEB 和 DeepJEB 训练得到的应力场测试误差分别为 29.5% 和 6.6%。两个数据集的划分和训练设置也不同，无法把差异单独归因于数据清洗。跨数据集测试中，潜在空间距离有助于对误差排序，低秩适配优于仅用目标数据训练。",
       "tags": [
         "CAE 代理",
         "OOD 检测",
@@ -522,7 +521,7 @@
         "数据策划"
       ],
       "title": "An End-to-End Pipeline for CAE Surrogates: Out-of-Distribution Detection, Uncertainty Quantification and Transfer Learning on SimJEB and DeepJEB",
-      "titleZh": "端到端 CAE 代理管线：OOD 检测、潜在空间筛选与低秩迁移学习",
+      "titleZh": "工程仿真代理模型：潜在空间距离能筛出高误差设计吗？",
       "topic": "uncertainty",
       "updatedAt": "2026-12-08T01:13:34Z"
     },
@@ -613,5 +612,5 @@
     "limit": 18,
     "windowDays": 7
   },
-  "summary": "本期收录 15 篇，建议先读《视觉语言模型作为零样本动物姿态关键点标注器》。手工标注动物视频关键点成本高，本文评估13种通用视觉语言模型在交互小鼠、鼠步态和野生哺乳动物三类数据集上的零样本标注能力。Gemini 4 Neon等领先模型的标注可靠性可与单个人类标注者持平，且在交互小鼠数据上更接近多标注者共识，并能跨视角、跨物种泛化。模型自报告的置信度可用于挑选不确定标注进行人工复审。使用未编辑的VLM标注训练DeepLabCut，得到的姿态模型在步态记录上与人工标注模型表现相当，主要在缺乏清晰视觉边界的部位（如尾巴）出现偏差。标注费用约0.03至7 USD/100 图像，结合选择性人工审查提供实用替代方案。我们还发布了Keypoint Draft开源工具。 需核实VLM自报告置信度的阈值设定及对应的人工审查比例如何影响最终标注质量。"
+  "summary": "今天建议对照读两篇。VaniSetu 报告语音转录后校正使标注工作量减少 61.1%。动物姿态标注研究则用模型自报的置信度，挑出遮挡场景下值得人工复核的关键点。若要做主动学习实验，可以固定人工总用时，比较随机抽查和低置信度优先复核，记录纠正了多少错误，以及下游模型是否因此改善。"
 }
