@@ -5,8 +5,10 @@ on:
     branches:
       - main
   schedule:
-    # GitHub cron uses UTC. 00:00 UTC is 08:00 in Asia/Shanghai.
-    - cron: "0 0 * * *"
+    # Beijing 08:07, 08:37, 09:43, 12:17. Avoid the crowded start of the hour.
+    - cron: "7,37 0 * * *"
+    - cron: "43 1 * * *"
+    - cron: "17 4 * * *"
   workflow_dispatch:
     inputs:
       check_workers_ai:
@@ -43,8 +45,27 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: python3 scripts/update_library.py --check-ai
 
-  build:
+  plan:
     if: github.ref == 'refs/heads/main' && !inputs.check_workers_ai
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      action: ${{ steps.daily.outputs.action }}
+      revision: ${{ steps.checkout.outputs.commit }}
+    steps:
+      # Delayed triggers may point to the revision before the previous run committed.
+      - id: checkout
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - id: daily
+        name: Check the latest edition and the published site
+        run: python3 scripts/plan_daily.py
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.action == 'update' || needs.plan.outputs.action == 'deploy'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -54,6 +75,7 @@ jobs:
       - name: Check out the repository
         uses: actions/checkout@v7
         with:
+          ref: ${{ needs.plan.outputs.revision }}
           fetch-depth: 0
 
       - name: Set up Python
@@ -74,7 +96,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Update the paper data
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: needs.plan.outputs.action == 'update'
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -115,7 +137,7 @@ jobs:
         run: pnpm build
 
       - name: Commit updated JSON data
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: needs.plan.outputs.action == 'update'
         run: |
           set -euo pipefail
           git add -A -- public/data

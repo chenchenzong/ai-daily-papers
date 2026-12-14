@@ -16,6 +16,9 @@ const defaultFeed:Feed={edition:seed,archive:[{date:seed.date,headline:seed.head
 const emptyLibrary:Library={schemaVersion:1,generatedAt:seed.generatedAt,papers:[]};
 const emptyStatus:UpdateStatus={schemaVersion:1,generatedAt:seed.generatedAt,status:"ok",mode:"metadata-only",editionDate:seed.date,fetched:0,selected:seed.papers.length,librarySize:0,error:null};
 const dataUrl=(path:string)=>`${import.meta.env.BASE_URL}data/${path}`;
+const beijingDay=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit"});
+const clockTime=new Intl.DateTimeFormat("zh-CN",{timeZone:"Asia/Shanghai",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+const currentData=(path:string,now:number,signal?:AbortSignal)=>fetch(dataUrl(path)+"?v="+now,{cache:"no-store",signal});
 const preferredKey="research-daily-preferred-topics-v1";
 function initialVenueFilter():VenueFilter {
   const params=new URLSearchParams(window.location.search);
@@ -100,6 +103,9 @@ export default function ResearchDashboard() {
   const [saved,setSaved]=useState<Record<string,Paper>>({});
   const [read,setRead]=useState<string[]>([]);
   const [loading,setLoading]=useState(true);
+  const [now,setNow]=useState(Date.now);
+  const [lastChecked,setLastChecked]=useState(0);
+  const lastRequest=useRef(0);
   const [error,setError]=useState("");
   const [toast,setToast]=useState<{text:string;id:number}|null>(null);
   const [showProfile,setShowProfile]=useState(false);
@@ -114,6 +120,12 @@ export default function ResearchDashboard() {
   const readerDialog=useNativeDialog(!!reader);
   const mobileDialog=useNativeDialog(mobileNav);
   const activePaper=reader?.papers[reader.index];
+  const reading=!!reader;
+  const latestDate=feed.archive[0]?.date??feed.edition.date;
+  const historical=feed.edition.date<latestDate;
+  const today=beijingDay.format(now);
+  const expectedTime=String(feed.schedule.hour).padStart(2,"0")+":00";
+  const awaitingToday=feed.persisted&&latestDate<today&&now>=Date.parse(today+"T"+expectedTime+":00+08:00");
 
   async function load(date?:string) {
     const id=++loadId.current;
@@ -125,18 +137,56 @@ export default function ResearchDashboard() {
         const edition:Edition=await response.json();
         if(id===loadId.current)setFeed(current=>({...current,edition}));
       } else {
+        const requested=Date.now();
+        lastRequest.current=requested;
         const [feedResponse,statusResponse]=await Promise.all([
-          fetch(dataUrl("feed.json"),{cache:"no-store"}),
-          fetch(dataUrl("status.json"),{cache:"no-store"}).catch(()=>null),
+          currentData("feed.json",requested),
+          currentData("status.json",requested).catch(()=>null),
         ]);
         if(!feedResponse.ok)throw new Error("读取日报失败");
         const nextFeed:Feed=await feedResponse.json();
         const nextStatus:UpdateStatus=statusResponse?.ok?await statusResponse.json().catch(()=>emptyStatus):emptyStatus;
-        if(id===loadId.current){setFeed(nextFeed);setStatus(nextStatus);setLibraryVersion(n=>n+1);}
+        if(id===loadId.current){
+          setFeed(nextFeed);setStatus(nextStatus);setLibraryVersion(n=>n+1);
+          setLastChecked(requested);setNow(requested);
+        }
       }
     } catch {if(id===loadId.current)setError("暂时无法同步最新内容，已保留当前日报。你可以稍后重试。");}
     finally {if(id===loadId.current)setLoading(false);}
   }
+  // Check only the small status file while waiting for a new edition. Leave archived
+  // dates and open readers alone. A manual date change always takes precedence.
+  useEffect(()=>{
+    if(loading||reading||historical)return;
+    const request=new AbortController();
+    async function check(){
+      if(document.hidden)return;
+      const time=Date.now();
+      setNow(time);
+      if(beijingDay.format(time)<=latestDate||time-lastRequest.current<60000)return;
+      lastRequest.current=time;
+      const id=loadId.current;
+      try {
+        const response=await currentData("status.json",time,request.signal);
+        if(!response.ok)return;
+        const next:UpdateStatus=await response.json();
+        if(request.signal.aborted||id!==loadId.current||!next.editionDate||next.status!=="ok")return;
+        if(next.editionDate>latestDate)void load();
+        else setLastChecked(time);
+      } catch { /* Keep the last successful check time and retry on the next tick. */ }
+    }
+    void check();
+    const timer=window.setInterval(check,5*60*1000);
+    document.addEventListener("visibilitychange",check);
+    window.addEventListener("focus",check);
+    window.addEventListener("pageshow",check);
+    return ()=>{
+      request.abort();window.clearInterval(timer);
+      document.removeEventListener("visibilitychange",check);
+      window.removeEventListener("focus",check);
+      window.removeEventListener("pageshow",check);
+    };
+  },[loading,reading,historical,latestDate]);
   // The daily edition is small. Fetch the multi-megabyte archive only when readers use it.
   const needsLibrary=view==="library" || (view==="saved"&&Object.keys(saved).length>0);
   const loadedVersion=useRef(-1);
@@ -316,7 +366,7 @@ export default function ResearchDashboard() {
     <main className="main-area">
       <header className="topbar">
         <div className="breadcrumb"><button className="icon-button mobile-menu" onClick={()=>setMobileNav(true)} aria-label="打开导航"><Menu size={22}/></button><span>个人研究空间</span><span className="breadcrumb-divider">/</span><strong>{displayedTitle}</strong></div>
-        <div className="topbar-right"><div className="schedule-label"><Clock3 size={15}/><span>{loading?"正在同步":feed.schedule.enabled?"每日 "+String(feed.schedule.hour).padStart(2,"0")+":00 更新":"自动更新准备中"}</span><small>北京时间</small></div><button className="profile-button" onClick={()=>setShowProfile(true)} aria-label="查看研究画像"><SlidersHorizontal size={17}/><span>研究画像</span></button></div>
+        <div className="topbar-right"><div className="schedule-label"><Clock3 size={15}/><span>{loading?"正在同步":feed.schedule.enabled?"每日 "+expectedTime+" 左右":"自动更新准备中"}</span><small>北京时间</small></div><button className="profile-button" onClick={()=>setShowProfile(true)} aria-label="查看研究画像"><SlidersHorizontal size={17}/><span>研究画像</span></button></div>
       </header>
       <div className="main-content">
         <section className="hero">
@@ -328,6 +378,13 @@ export default function ResearchDashboard() {
           </div>
           {(view==="all"||view==="focus")&&<div className="edition-date"><span>当前日报 · {weekday}</span><div className="date-select"><CalendarDays size={17}/><select value={feed.edition.date} onChange={e=>selectDate(e.target.value)} aria-label="选择日报日期" disabled={loading}>{feed.archive.map(a=><option key={a.date} value={a.date}>{a.date.replaceAll("-",".")}</option>)}</select><ChevronDown size={15}/></div></div>}
         </section>
+
+        {(view==="all"||view==="focus")&&(historical||awaitingToday)&&<div className={"notice edition-notice"+(historical?" archived":"")} role="status">
+          <span>{historical?`正在查看 ${feed.edition.date.replaceAll("-",".")} 的历史日报。`:`今日日报暂未更新，当前最新一期为 ${latestDate.replaceAll("-",".")}。`}
+            {!historical&&lastChecked>0&&beijingDay.format(lastChecked)===today&&<small>北京时间 {clockTime.format(lastChecked)} 已检查</small>}
+          </span>
+          <button disabled={loading} onClick={()=>load()}><RefreshCw size={14}/>{loading?"同步中":historical?"回到最新":"检查更新"}</button>
+        </div>}
 
         {(view==="all"||view==="focus")&&<section className="digest-intro" aria-label="本期导读">
           <div className="intro-icon"><BookOpen size={20}/></div>
