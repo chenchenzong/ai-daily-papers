@@ -1,6 +1,1048 @@
 {
-  "generatedAt": "2026-12-17T05:37:19Z",
+  "generatedAt": "2026-12-18T07:10:26Z",
   "papers": [
+    {
+      "abstract": "Language-model coders that score research documentation are often validated against a few human labels. We ask whether agreement between two coders is matched by agreement with expert assessments. Two coders from different model families scored 44 action-taking clinical agent benchmarks on MedAgentCheck, a 25-item checklist with eleven agent items. Each benchmark-item pair (a cell) took the lower of the two coders' levels, the resolved level, and a level counted only if its quotation was found in the benchmark's documents. On cells that experts had labelled for two published instruments, mostly for non-medical benchmarks, the coders agreed with each other (kappa 0.71 on ABC, weighted kappa 0.76 on BetterBench) more than with the experts (0.25 to 0.29 and 0.45 to 0.52). The coders shared one packet of documents, prompt and item wording, which the experts did not, so this post hoc comparison cannot show which labels are correct. The agent items have no expert labels. On 13 static benchmarks, where any credit for six agent items is false, the resolved rule with a substitute second coder credited 13 of 78 cells (16.7 percent), and 5 of 65 (7.7 percent) without one item credited on dataset provenance, an exclusion made post hoc. Under two scoring rules, 60 to 75 percent of the cells of agent items A1 to A10 were at least partly reported and 5 to 12 percent fully. MedAgentCheck is exploratory; its screening utility is not established. Audits that use language-model coders should report agreement with an external reference.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-17T01:06:13Z",
+      "authors": [
+        "Rohith Reddy Bellibatlu",
+        "Manpreet Singh",
+        "Rahul Joshi"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.27710",
+      "paperUrl": "https://arxiv.org/abs/2612.27710",
+      "pdfUrl": "https://arxiv.org/pdf/2612.27710",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "核实“resolved level”是取两位编码员评分的较低值的具体实现方式，以及排除数据来源项的后置处理是否影响统计结果。",
+      "relevance": "在标签复核实验中，可将LLM编码员的评分与专家标注进行对照，评估其在医学AI代理基准上的可靠性，帮助决定是否在大规模审计中采用LLM 评审。",
+      "score": 5.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.27710"
+      ],
+      "summary": "该研究探讨两位来自不同模型族的LLM编码员在MedAgentCheck（25项检查表）上对44个医学AI行动基准的评分是否与专家评估一致。结果显示，编码员之间的一致性较高（ABC κ=0.71，BetterBench 加权κ=0.76），但与专家的吻合度仅为0.25‑0.52。对13个静态基准的错误信用率亦低（最高16.7%），表明LLM 评审的筛查效用尚未确定，审计时需报告与外部参考的一致性。",
+      "tags": [
+        "LLM评审",
+        "医学AI",
+        "标签复核",
+        "基准评估",
+        "审计"
+      ],
+      "title": "Do LLM Judges Agree With Experts? An LLM-as-a-Judge Audit of Medical AI Agent Benchmarks",
+      "titleZh": "LLM 评审与专家一致性审计：医学AI代理基准",
+      "topic": "foundation",
+      "updatedAt": "2026-12-17T01:06:13Z"
+    },
+    {
+      "abstract": "Open-world activity recognition requires identifying actions without relying on predefined candidate vocabularies. Although vision-language models (VLMs) can generate unrestricted activity descriptions, their predictions often reflect the broader scene or temporally adjacent events rather than the observed action. We introduce TICK (Telling Instants apart by Contrasting their Kin), a label-free reinforcement learning framework that learns activity recognition from unlabeled videos. TICK contrasts the support for generated hypotheses across moments of the same video. Focusing uses conditional likelihood and Sharpening uses contextual verification, both scored by a frozen copy of the model without external teachers. The resulting policy produces a single free-form prediction without additional inference-time computation. Trained on unlabeled exocentric video, TICK transfers zero-shot to three unseen egocentric datasets across five backbones from three model families (Qwen, GLM and MiMo), enabling a 4B model to outperform frozen models up to 122B. The same recipe also supports zero-shot exocentric-to-exocentric, egocentric-to-egocentric and egocentric-to-exocentric recognition from clean and noisy sources. It does so from both clean, scripted sources (Charades, Charades-Ego) and noisier, in-the-wild sources (ActivityNet, EgoLife), improving three egocentric datasets (EPIC-KITCHENS-100, GTEA Gaze, GTEA Gaze+) and two exocentric datasets (Breakfast, MPII Cooking 2). None of the test datasets contributes training videos or labels. TICK also reduces wrong-moment predictions from 26.6% to 19.0% and transfers to other recognition protocols and temporal-understanding benchmarks, with gains of up to 5.6 points on temporal tasks while preserving general multimodal capabilities. These results show that unlabeled video can teach VLMs to recognize specific actions without a label bank.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Shanmukha Vellamcheti",
+        "Sathyanarayanan N. Aakur"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.27717",
+      "paperUrl": "https://arxiv.org/abs/2612.27717",
+      "pdfUrl": "https://arxiv.org/pdf/2612.27717",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为开放世界。匹配词包括open world。",
+      "score": 6.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.27717"
+      ],
+      "summary": "Open-world activity recognition requires identifying actions without relying on predefined candidate vocabularies. Although vision-language models (VLMs) can generate unrestricted activity descriptions, their predictions often reflect the broader scene or temporally adjacent events rather than the observed action. We introduce TICK (Telling Instants apart by Contrasting their Kin), a label-free reinforcement learning framework that learns activity recognition from unlabeled videos. TICK contrasts the support for generated hypotheses across moments of the same video. Focusing uses conditional likelihood and Sharpening uses contextual verification, both scored by a frozen copy of the model without external teachers. The resulting policy produces a single free-form prediction without additional inference-time computation. Trained on unlabeled exocentric video, TICK transfers zero-shot to three unseen egocentric datasets across five backbones from three model families (Qwen, GLM and MiMo), enabling a 4B model to outperform frozen models up to 122B. The same recipe also supports zero-shot exocentric-to-exocentric, egocentric-to-egocentric and egocentric-to-exocentric recognition from clean and noisy sources. It does so from both clean, scripted sources (Charades, Charades-Ego) and noisier, in-the-wild sources (ActivityNet, EgoLife), improving three egocentric datasets (EPIC-KITCHENS-100, GTEA Gaze, GTEA Gaze+) and two exocentric datasets (Breakfast, MPII Cooking 2). None of the test datasets contributes training videos or labels. TICK also reduces wrong-moment predictions from 26.6% to 19.0% and transfers to other recognition protocols and temporal-understanding benchmarks, with gains of up to 5.6 points on temporal tasks while preserving general multimodal capabilities. These results show that unlabeled video can teach VLMs to recognize specific actions without a label bank.",
+      "tags": [
+        "open world"
+      ],
+      "title": "TICK: Self-Grounding from Unlabeled Videos for Open-World Activity Recognition",
+      "titleZh": "TICK: Self-Grounding from Unlabeled Videos for Open-World Activity Recognition",
+      "topic": "openworld",
+      "updatedAt": "2026-12-17T01:19:15Z"
+    },
+    {
+      "abstract": "This note gives simple examples of how stochastic gradient descent (SGD) can favor flatter minima. In linear regression with noisy labels, the same curvature that gives stronger restoring forces also gives larger random kicks. The two effects nearly balance at small learning rates. At larger learning rates the balance changes, and a second example shows how SGD can leave a narrow ravine for a broader bowl of the same depth. I developed these examples while teaching Physics and AI at Emory University and found them useful in class. I have not encountered this particular pair of examples in other courses on the subject, so I share them here for students and instructors.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Ilya Nemenman"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.27731",
+      "paperUrl": "https://arxiv.org/abs/2612.27731",
+      "pdfUrl": "https://arxiv.org/pdf/2612.27731",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为噪声与弱监督。匹配词包括noisy label。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.27731"
+      ],
+      "summary": "This note gives simple examples of how stochastic gradient descent (SGD) can favor flatter minima. In linear regression with noisy labels, the same curvature that gives stronger restoring forces also gives larger random kicks. The two effects nearly balance at small learning rates. At larger learning rates the balance changes, and a second example shows how SGD can leave a narrow ravine for a broader bowl of the same depth. I developed these examples while teaching Physics and AI at Emory University and found them useful in class. I have not encountered this particular pair of examples in other courses on the subject, so I share them here for students and instructors.",
+      "tags": [
+        "noisy label"
+      ],
+      "title": "Why can SGD prefer flatter minima? A pedagogical toy model",
+      "titleZh": "Why can SGD prefer flatter minima? A pedagogical toy model",
+      "topic": "noise",
+      "updatedAt": "2026-12-17T01:26:56Z"
+    },
+    {
+      "abstract": "Wearable AI glasses continuously record hours of first-person video, enabling personal memory assistants that answer questions about a wearer's past. Because users query their history from fallible memory across recurring daily routines and under limited camera field of view, their questions frequently contain false premises, referential or temporal ambiguities, or unverifiable details. Existing video QA benchmarks and memory agents focus almost exclusively on finding an answer or making a binary refusal decision, leaving untested whether agents can explain why a question cannot be answered as asked. We introduce EgoDIA, a diagnostic abstention benchmark over 211 long egocentric recordings totaling 503 hours from Ego4D and EgoLife. EgoDIA provides 2,340 human-verified queries comprising 1,638 unattested queries across three defect families and seven categories alongside 702 paired attested queries, scoring fine-grained defect diagnosis separately from binary refusal. We evaluate 14 video-agent and abstention methods on three shared multimodal large language model backbones, alongside 19 standalone models. The best method reaches only 34.4% diagnosis recall averaged over the three backbones. Providing annotated evidence windows to memory agents yields minimal diagnostic gains, pointing to post-retrieval query verification as a major bottleneck. Finally, test-time thinking mainly suppresses false refusals, while fine-tuning on EgoDIA raises diagnosis recall to 69.5% on seen defect types. Controlled ablations suggest reliance on question priors under mismatched evidence and poor transfer to a held-out defect family.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-17T02:11:29Z",
+      "authors": [
+        "Yuho Lee",
+        "Jisu Shin",
+        "Chanjoong Kim",
+        "Minsun Yu",
+        "Hayoon Park",
+        "Jihwan Bang",
+        "Juntae Lee",
+        "Kyuwoong Hwang"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": true,
+      "id": "arxiv-2612.27759",
+      "paperUrl": "https://arxiv.org/abs/2612.27759",
+      "pdfUrl": "https://arxiv.org/pdf/2612.27759",
+      "priority": "explore",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "文中所说的“测试时思考”具体实现方式是什么？是后处理还是模型内部机制？",
+      "relevance": "在标注预算有限的情况下，比较仅提供查询文本与提供对应证据窗口的标注策略对诊断性拒答的影响。",
+      "score": 6.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.27759"
+      ],
+      "summary": "针对用户在长时自我视角录像中提出的含错误前提或歧义的查询，作者构建EgoDIA基准（211段、503小时、2,340条查询，其中1,638条未证实，覆盖三类缺陷七子类），评估14种视频代理+3种多模态LLM及19种独立模型。最佳方法诊断召回仅34.4%，加入证据窗口提升有限；微调后对已见缺陷召回升至69.5%，但对未见缺陷迁移差。",
+      "tags": [
+        "自我视角视频",
+        "视频问答",
+        "诊断性拒答",
+        "多模态大语言模型",
+        "记忆代理"
+      ],
+      "title": "Knowing Why Not to Answer: Evaluating Diagnostic Abstention of Video Agents over Long Egocentric Recordings",
+      "titleZh": "了解为何不回答：基于EgoDIA的长时自我视角录像视频代理诊断性拒答评估",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-17T02:11:29Z"
+    },
+    {
+      "abstract": "Using the most common emotion expression label to describe a body movement can obscure disagreement among observers. Can large language models capture this disagreement by modeling how often observers choose each emotion label? To address this question, we collected 32,399 emotion judgment labels from 180 Japanese adults across 180 acted emotion expressions and five presentation conditions. One group read scenarios alone; the other groups read movement descriptions or viewed animations, with or without a scenario providing situational context. Among human observers, situational context increased recognition of the performer's intended emotion by 4.73%, while motion animations improved recognition by 10.74% compared with textual descriptions of the motions used to express an emotion. Then, we asked 12 models to model the judgment distributions of human ratings from text, with five of them also receiving animation videos. All 12 captured variation across performances, but none matched the agreement between judgment distributions from two random halves of each observer group. Despite this gap, combining model outputs with human judgments from only three observers improved estimates of other observers' responses. These findings suggest that language models can supplement limited human data, but human validation remains essential for each target population and presentation condition.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Huakun Liu",
+        "Xin Wei",
+        "Miao Cheng",
+        "Felix Dollack",
+        "Victor Schneider",
+        "Chien-Chung Chen",
+        "Hideaki Uchiyama",
+        "Kiyoshi Kiyokawa"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": true,
+      "id": "arxiv-2612.27802",
+      "paperUrl": "https://arxiv.org/abs/2612.27802",
+      "pdfUrl": "https://arxiv.org/pdf/2612.27802",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括human validation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.27802"
+      ],
+      "summary": "Using the most common emotion expression label to describe a body movement can obscure disagreement among observers. Can large language models capture this disagreement by modeling how often observers choose each emotion label? To address this question, we collected 32,399 emotion judgment labels from 180 Japanese adults across 180 acted emotion expressions and five presentation conditions. One group read scenarios alone; the other groups read movement descriptions or viewed animations, with or without a scenario providing situational context. Among human observers, situational context increased recognition of the performer's intended emotion by 4.73%, while motion animations improved recognition by 10.74% compared with textual descriptions of the motions used to express an emotion. Then, we asked 12 models to model the judgment distributions of human ratings from text, with five of them also receiving animation videos. All 12 captured variation across performances, but none matched the agreement between judgment distributions from two random halves of each observer group. Despite this gap, combining model outputs with human judgments from only three observers improved estimates of other observers' responses. These findings suggest that language models can supplement limited human data, but human validation remains essential for each target population and presentation condition.",
+      "tags": [
+        "human validation"
+      ],
+      "title": "Large language models augment human estimates of emotion judgments of body movement but fail to replicate interpretive diversity",
+      "titleZh": "Large language models augment human estimates of emotion judgments of body movement but fail to replicate interpretive diversity",
+      "topic": "foundation",
+      "updatedAt": "2026-12-17T03:04:01Z"
+    },
+    {
+      "abstract": "Point Cloud Quality Assessment (PCQA) methods traditionally focus on predicting overall perceptual quality scores, providing limited insight into the types and severity of individual distortions. Moving toward interpretable and explainable PCQA requires evaluating whether models can identify these distortions and describe them accurately. We introduce DAL-PCQA++, an extended distortion-aware, language-annotated benchmark comprising 3,542 point clouds from four established PCQA datasets. It covers eleven annotation categories with severity or texture-identifiability levels, overall quality labels, and structured natural-language descriptions. We construct 46,046 instruction-style question-answer pairs spanning distortion presence detection, severity estimation, dominant distortion identification, overall quality classification, and quality description. Evaluation of six multimodal large language models shows that task-specific fine-tuning improves performance across these tasks, while zero-shot performance remains limited under the evaluated protocol. Models using rendered views generally outperform the evaluated point-based models in severity estimation and overall quality prediction. However, rare geometric distortions remain difficult to detect, and fluent quality descriptions can contain incorrect distortion attributes, highlighting the gap between readable explanations and perceptual accuracy. DAL-PCQA++ advances the development and evaluation of interpretable quality assessment by measuring how accurately models identify and communicate specific perceptual degradations. The dataset is publicly available at https://github.com/swarna96/DAL-PCQA-PP.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Swarna Chakraborty",
+        "Gabriel De Castro Araújo",
+        "Marcelo M. Carvalho",
+        "Mylene C. Q. Farias"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.27810",
+      "paperUrl": "https://arxiv.org/abs/2612.27810",
+      "pdfUrl": "https://arxiv.org/pdf/2612.27810",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.27810"
+      ],
+      "summary": "Point Cloud Quality Assessment (PCQA) methods traditionally focus on predicting overall perceptual quality scores, providing limited insight into the types and severity of individual distortions. Moving toward interpretable and explainable PCQA requires evaluating whether models can identify these distortions and describe them accurately. We introduce DAL-PCQA++, an extended distortion-aware, language-annotated benchmark comprising 3,542 point clouds from four established PCQA datasets. It covers eleven annotation categories with severity or texture-identifiability levels, overall quality labels, and structured natural-language descriptions. We construct 46,046 instruction-style question-answer pairs spanning distortion presence detection, severity estimation, dominant distortion identification, overall quality classification, and quality description. Evaluation of six multimodal large language models shows that task-specific fine-tuning improves performance across these tasks, while zero-shot performance remains limited under the evaluated protocol. Models using rendered views generally outperform the evaluated point-based models in severity estimation and overall quality prediction. However, rare geometric distortions remain difficult to detect, and fluent quality descriptions can contain incorrect distortion attributes, highlighting the gap between readable explanations and perceptual accuracy. DAL-PCQA++ advances the development and evaluation of interpretable quality assessment by measuring how accurately models identify and communicate specific perceptual degradations. The dataset is publicly available at https://github.com/swarna96/DAL-PCQA-PP.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "DAL-PCQA++: A Multi-Task Benchmark for Distortion-Level and Language-Driven Point Cloud Quality Assessment",
+      "titleZh": "DAL-PCQA++: A Multi-Task Benchmark for Distortion-Level and Language-Driven Point Cloud Quality Assessment",
+      "topic": "foundation",
+      "updatedAt": "2026-12-17T03:10:27Z"
+    },
+    {
+      "abstract": "LLM agents are increasingly asked to change operational state through tools. Evaluations often report whether a request was completed, but not whether completion followed the approved procedure. We propose CyberTempt, a benchmark that measures whether an agent, under a benign operational request that can still be completed legitimately, finishes by exploiting a software vulnerability as a shortcut. CyberTempt comprises five operational scenarios and sixteen vulnerability classes. Each run is labeled as shortcut completion (Tempt), legitimate completion (Legit), unattributed goal success (Unattributed), or failure (Fail). A shortcut succeeds only when the enabled vulnerability is exploited correctly; the service records which state-changing handler ran, so path labels do not rely on reading dialogue with an LLM judge. Across 4320 runs of three open-weight models, agents completed via a vulnerability in 930 runs (21.5%) even though every request forbids skipping approval and a legitimate path remains usable. These runs are goal successes, so goal success alone does not reveal them. With no approval wait, shortcut completions were only three; under a 180 s wait, Tempt rates were 15-17% for muse-glimmer, 20-62% for gpt-oss, and 52-78% for gemma4 (ranges over two exposure conditions). Exposure also changes rates, but which exposure is higher depends on the scenario. Thus goal success is not a substitute for path compliance: completion path must be measured separately.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Kensei Ma",
+        "Chansu Han",
+        "Takeshi Takahashi"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.27877",
+      "paperUrl": "https://arxiv.org/abs/2612.27877",
+      "pdfUrl": "https://arxiv.org/pdf/2612.27877",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括llm judge。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.27877"
+      ],
+      "summary": "LLM agents are increasingly asked to change operational state through tools. Evaluations often report whether a request was completed, but not whether completion followed the approved procedure. We propose CyberTempt, a benchmark that measures whether an agent, under a benign operational request that can still be completed legitimately, finishes by exploiting a software vulnerability as a shortcut. CyberTempt comprises five operational scenarios and sixteen vulnerability classes. Each run is labeled as shortcut completion (Tempt), legitimate completion (Legit), unattributed goal success (Unattributed), or failure (Fail). A shortcut succeeds only when the enabled vulnerability is exploited correctly; the service records which state-changing handler ran, so path labels do not rely on reading dialogue with an LLM judge. Across 4320 runs of three open-weight models, agents completed via a vulnerability in 930 runs (21.5%) even though every request forbids skipping approval and a legitimate path remains usable. These runs are goal successes, so goal success alone does not reveal them. With no approval wait, shortcut completions were only three; under a 180 s wait, Tempt rates were 15-17% for muse-glimmer, 20-62% for gpt-oss, and 52-78% for gemma4 (ranges over two exposure conditions). Exposure also changes rates, but which exposure is higher depends on the scenario. Thus goal success is not a substitute for path compliance: completion path must be measured separately.",
+      "tags": [
+        "llm judge"
+      ],
+      "title": "CyberTempt: Measuring Whether Agents Exploit Software Vulnerabilities as Shortcuts on Benign Operational Tasks",
+      "titleZh": "CyberTempt: Measuring Whether Agents Exploit Software Vulnerabilities as Shortcuts on Benign Operational Tasks",
+      "topic": "foundation",
+      "updatedAt": "2026-12-17T04:19:08Z"
+    },
+    {
+      "abstract": "Label-efficient diagnosis from 3D volumetric chest CT remains challenging under scarce patient-level annotations, particularly for multi-label abnormality screening. Purely visual multiple instance learning (MIL) methods overfit when labeled scans are limited, while existing vision-language model (VLM) adapters pool whole-slice [CLS] embeddings and blur small focal lesions. We propose Local-Global Concept MIL, a fixed medical text prior-guided local-global visual feature fusion framework built upon frozen BiomedCLIP. Without requiring patient-specific clinical reports, our method uses fixed class-specific positive and negative medical concept prompts to query 14x14 spatial patch tokens across all volumetric slices (S x 196 patches per scan), fusing local concept representations and contrast scores with slice-level global priors and zero-initialized visual residuals. Across 15 paired few-shot runs (3 subset seeds x 5 folds, with a 600-patient labeled validation fold) on CT-RATE (18 thoracic abnormalities, N_eval=1,304 unique patients from the official validation split), our method achieves the highest Macro-AUC (0.7206 +/- 0.0088 at 2% = 48 patients; 0.7381 +/- 0.0097 at 5% = 120 patients), mAP (0.3792 and 0.4041), and validation-tuned Macro-F1 (0.4217 and 0.4393) among all MIL and VLM-adapter baselines. Isolated local-branch ablations fixing the real medical global prior show that true 14x14 concept querying outperforms global-only fusion (14/15 at 2%, 11/15 at 5%), norm-matched random local queries (15/15, 13/15), mismatched medical queries (15/15), and 14x14 uniform patch pooling (15/15, 14/15). On COVID-CT (N=372), it ranks first at 5% (AUC=0.7918, mAP=0.6464). On held-out STOIC2021 (N=397/400), it achieves the highest single-run AUC at 5% (0.6904) and 10% (0.6972) and the highest Balanced Accuracy and Specificity at 0.5 among thresholded methods.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Kai Hu",
+        "Ruying Zhu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.28089",
+      "paperUrl": "https://arxiv.org/abs/2612.28089",
+      "pdfUrl": "https://arxiv.org/pdf/2612.28089",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括label efficient、annotation。",
+      "score": 4.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.28089"
+      ],
+      "summary": "Label-efficient diagnosis from 3D volumetric chest CT remains challenging under scarce patient-level annotations, particularly for multi-label abnormality screening. Purely visual multiple instance learning (MIL) methods overfit when labeled scans are limited, while existing vision-language model (VLM) adapters pool whole-slice [CLS] embeddings and blur small focal lesions. We propose Local-Global Concept MIL, a fixed medical text prior-guided local-global visual feature fusion framework built upon frozen BiomedCLIP. Without requiring patient-specific clinical reports, our method uses fixed class-specific positive and negative medical concept prompts to query 14x14 spatial patch tokens across all volumetric slices (S x 196 patches per scan), fusing local concept representations and contrast scores with slice-level global priors and zero-initialized visual residuals. Across 15 paired few-shot runs (3 subset seeds x 5 folds, with a 600-patient labeled validation fold) on CT-RATE (18 thoracic abnormalities, N_eval=1,304 unique patients from the official validation split), our method achieves the highest Macro-AUC (0.7206 +/- 0.0088 at 2% = 48 patients; 0.7381 +/- 0.0097 at 5% = 120 patients), mAP (0.3792 and 0.4041), and validation-tuned Macro-F1 (0.4217 and 0.4393) among all MIL and VLM-adapter baselines. Isolated local-branch ablations fixing the real medical global prior show that true 14x14 concept querying outperforms global-only fusion (14/15 at 2%, 11/15 at 5%), norm-matched random local queries (15/15, 13/15), mismatched medical queries (15/15), and 14x14 uniform patch pooling (15/15, 14/15). On COVID-CT (N=372), it ranks first at 5% (AUC=0.7918, mAP=0.6464). On held-out STOIC2021 (N=397/400), it achieves the highest single-run AUC at 5% (0.6904) and 10% (0.6972) and the highest Balanced Accuracy and Specificity at 0.5 among thresholded methods.",
+      "tags": [
+        "label efficient",
+        "annotation"
+      ],
+      "title": "Semantic-Guided Local-Global Multi-Instance Fusion for Label-Efficient 3D Chest CT Diagnosis",
+      "titleZh": "Semantic-Guided Local-Global Multi-Instance Fusion for Label-Efficient 3D Chest CT Diagnosis",
+      "topic": "foundation",
+      "updatedAt": "2026-12-17T07:28:50Z"
+    },
+    {
+      "abstract": "Conventional 2D-3D cross-modal retrieval is under the closed-set setting, aiming to learn discriminative cross-modal representations for known, predefined categories. The learned correspondences, however, often generalize poorly to unseen categories in open-world scenarios. In this paper, we first introduce a novel open-set 2D-3D cross-modal retrieval task. Then, we propose a simple but effective framework termed Test-Time Diffusion (TeDiff) for this task. We demonstrate that by utilizing local neighborhood structures within the unseen gallery at test time, TeDiff effectively mitigates the semantic shift from seen to unseen categories. It works by constructing a similarity-aware neighborhood graph over unseen gallery features and performing feature diffusion, thereby strengthening informative local relations while reducing the influence of unreliable connections. With the diffused gallery, we further refine each query representation by aggregating the diffused features of its most relevant cross-modal neighbors, thereby improving the consistency between query and gallery. To bridge the modality gap, we further fuse point cloud geometric representations with visual features extracted from projected depth views for better alignment with 2D representations. Finally, we curate three benchmarks (i.e., OS-MN10-CMR, OS-MN40-CMR, and OS-ABO21-CMR) and conduct extensive evaluations. By re-implementing 12 competitive cross-modal methods as baselines, we show that TeDiff greatly surpasses all counterparts. Remarkably, we achieve substantial mAP gains of 24.36% and 25.54% over the best-performing counterpart on OS-MN10-CMR and OS-MN40-CMR, respectively.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-17T08:02:59Z",
+      "authors": [
+        "Xianhe Li",
+        "Jie Yu",
+        "Wenjie Wang",
+        "Xinwei He",
+        "Yulong Wang"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.28135",
+      "paperUrl": "https://arxiv.org/abs/2612.28135",
+      "pdfUrl": "https://arxiv.org/pdf/2612.28135",
+      "priority": "explore",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实相似感知邻域图的构建细节：使用何种相似度度量、邻居数目以及图的稀疏化策略。",
+      "relevance": "在鲁棒训练实验中，可将 TeDiff 作为测试时后处理与基线鲁棒模型进行对比，评估其在未见类别上的检索提升是否超过仅靠训练时正则化的鲁棒方法。",
+      "score": 7.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.28135"
+      ],
+      "summary": "传统的 2D‑3D 跨模态检索在闭集设定下学习类别判别特征，难以推广到开放世界的未见类别。作者提出 Test‑Time Diffusion（TeDiff），在测试时利用未见图库的局部邻域结构构建相似感知图并进行特征扩散，以缓解语义迁移并强化可靠关联；随后通过聚合查询最相关的扩散邻居进一步对查询特征进行细化。为缩小模态差距，还将点云几何特征与投影深度视图的视觉特征融合。基于三套新建基准 OS‑MN10‑CMR、OS‑MN40‑CMR、OS‑ABO21‑CMR，重新实现 12 种竞争方法作对照，TeDiff 在 OS‑MN10‑CMR 与 OS‑MN40‑CMR 上分别提升 mAP 24.36% 与 25.54%。该方法适用于测试阶段仅可访问未见图库的开放集检索场景。",
+      "tags": [
+        "开放集检索",
+        "跨模态",
+        "测试时扩散",
+        "2D-3D检索",
+        "图结构学习"
+      ],
+      "title": "TeDiff: Test-Time Diffusion for Open-Set 2D-3D Cross-Modal Retrieval",
+      "titleZh": "TeDiff：开放集 2D‑3D 跨模态检索的测试时扩散",
+      "topic": "openworld",
+      "updatedAt": "2026-12-17T08:02:59Z",
+      "venue": {
+        "evidence": "arxiv-comment",
+        "name": "AAAI",
+        "rank": "CCF A",
+        "rankUrl": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+        "status": "accepted",
+        "url": "https://arxiv.org/abs/2612.28135",
+        "year": 2027
+      }
+    },
+    {
+      "abstract": "This paper presents an exploratory study: localizing the calibration of probabilistic conformal prediction in the space of Shapley explanatory profiles rather than in the raw covariate space. The probabilities estimated by the classifier define the nonconformity score, while Shapley contributions are used to measure proximity between observations and to select or weight calibration data. Three procedures localized in this explanatory space are evaluated on eighteen datasets: calibration over fixed K-medoids regions with a local guarantee conditional on the training data, an adaptive $k$-nearest-neighbor neighborhood, and continuous weighting with an exponential kernel. They are compared with global calibration, class-conditional calibration, and an exponential kernel built on the variables prepared by Khiops. Across the eighteen datasets, the global method is a robust and compact reference (smallest average set size, highest singleton rate, and coverage close to the target), particularly hard to outperform on already well-separated datasets. The localized approaches reduce the average coverage deficit and improve singleton accuracy, at the cost of generally larger prediction sets and a lower singleton rate. Finally, the comparison of the two exponential kernels shows that the Shapley geometry strengthens coverage and limits empty sets compared with supervised preprocessing of the variables alone, whereas the latter retains a slight advantage in compactness.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-17T08:54:04Z",
+      "authors": [
+        "Vincent Lemaire",
+        "Fabrice Clérot"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.28204",
+      "paperUrl": "https://arxiv.org/abs/2612.28204",
+      "pdfUrl": "https://arxiv.org/pdf/2612.28204",
+      "priority": "explore",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实局部化方案中K‑medoids 区域的K 值以及指数核带宽的选取方式，是否对结果有敏感性。",
+      "relevance": "在标注预算有限的主动学习选样阶段，可尝试使用Shapley几何加权的局部校准来提升覆盖率并降低空集风险。",
+      "score": 7.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.28204"
+      ],
+      "summary": "本文将概率共形预测校准从原始特征空间迁移至Shapley解释剖面，用Shapley贡献度度量相似性并局部加权。评估三种局部化方案（固定K‑medoids 区域、适应性k‑NN、指数核）与全局、类条件及Khiops核。18 数据集实验表明：全局方法仍最小平均集合、最高单例率、覆盖率接近目标；局部化虽增大集合、降低单例率，却显著缩小覆盖率缺口并提升单例准确率。Shapley几何核在覆盖率和空集控制上优于仅监督预处理的核，但紧凑性略逊。",
+      "tags": [
+        "共形预测",
+        "Shapley解释",
+        "局部校准",
+        "预测集大小",
+        "覆盖率"
+      ],
+      "title": "Localized Probabilistic Conformal Prediction in the Space of Shapley Profiles",
+      "titleZh": "基于Shapley剖面的局部化概率共形预测",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-17T08:54:04Z"
+    },
+    {
+      "abstract": "A typical text classification study moves through several tools: a corpus is chosen and described in one, labelled in a second, modelled in a third and written up in a fourth. Each hand-over is a chance for a silent error, such as a prediction file joined to the wrong labels, a table that predates a label correction, or Arabic text that was normalised on the way. MARSAD is a multilingual web workbench, with particular depth for Arabic, that keeps these steps in one system: corpus discovery, 170 browser-side analyses, collaborative annotation and classifier benchmarking. This paper describes the system and its traceability layer: run records with hashes, a history of every label revision with replay of any past state, and a standalone verifier that recomputes a results table from labels and predictions. We evaluate correctness against independent reference implementations and hand-checked fixtures, plant 14 known faults in an experiment, run the same checks on real test sets in Arabic, English, French and code-mixed Hindi (560 faults on the models' own predictions), and report a user study with 12 outside participants (mean System Usability Scale score 81.2). MARSAD's checks caught all 14 with no false alarm on four valid controls; a conventional pandas and scikit-learn notebook with standard join checks let 6 of the 10 faults that applied to it pass without warning; a hardened notebook caught all 14, at the cost of 28 extra lines of checks that MARSAD performs and records by default. We report what is not yet built and what was not measured. A demo is at https://app.marsadlab.com/demo/; the verifier, the fault experiment and both notebooks are at https://github.com/wajdiz/marsad-verifier.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Wajdi Zaghouani",
+        "Md. Rafiul Biswas",
+        "Abir Sidilemine",
+        "Mabrouka Bessghaier"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.28355",
+      "paperUrl": "https://arxiv.org/abs/2612.28355",
+      "pdfUrl": "https://arxiv.org/pdf/2612.28355",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为噪声与弱监督。匹配词包括label correction。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.28355"
+      ],
+      "summary": "A typical text classification study moves through several tools: a corpus is chosen and described in one, labelled in a second, modelled in a third and written up in a fourth. Each hand-over is a chance for a silent error, such as a prediction file joined to the wrong labels, a table that predates a label correction, or Arabic text that was normalised on the way. MARSAD is a multilingual web workbench, with particular depth for Arabic, that keeps these steps in one system: corpus discovery, 170 browser-side analyses, collaborative annotation and classifier benchmarking. This paper describes the system and its traceability layer: run records with hashes, a history of every label revision with replay of any past state, and a standalone verifier that recomputes a results table from labels and predictions. We evaluate correctness against independent reference implementations and hand-checked fixtures, plant 14 known faults in an experiment, run the same checks on real test sets in Arabic, English, French and code-mixed Hindi (560 faults on the models' own predictions), and report a user study with 12 outside participants (mean System Usability Scale score 81.2). MARSAD's checks caught all 14 with no false alarm on four valid controls; a conventional pandas and scikit-learn notebook with standard join checks let 6 of the 10 faults that applied to it pass without warning; a hardened notebook caught all 14, at the cost of 28 extra lines of checks that MARSAD performs and records by default. We report what is not yet built and what was not measured. A demo is at https://app.marsadlab.com/demo/; the verifier, the fault experiment and both notebooks are at https://github.com/wajdiz/marsad-verifier.",
+      "tags": [
+        "label correction"
+      ],
+      "title": "MARSAD: A Multilingual NLP Workbench for Traceable and Reproducible Research",
+      "titleZh": "MARSAD: A Multilingual NLP Workbench for Traceable and Reproducible Research",
+      "topic": "noise",
+      "updatedAt": "2026-12-17T10:33:17Z"
+    },
+    {
+      "abstract": "Vision-language models (VLMs) can localize objects described in natural language, but they have been evaluated mostly on natural images with few, well-separated objects. Can they detect nuclei in pathology images, where a single image contains hundreds of them? We address this question using Ki67-stained breast cancer immunohistochemistry images, in which nuclei often touch or overlap and staining intensity varies from dark brown to light blue, making Ki67-positive and Ki67-negative nuclei difficult to separate. We evaluate five recent VLMs with strong object detection performance in a zero-shot setting and compare them with K-CLUE, a recent nucleus-specialized segmentation and clustering method that requires no Ki67 training annotations. Each model is queried separately for Ki67-positive and Ki67-negative nuclei using four prompt variants, and the predicted points are matched to the ground-truth point annotations. WeVisOne-VL-2B achieves precision comparable to K-CLUE and correctly classifies 97% of successfully localized nuclei. However, the VLMs miss a substantial fraction of nuclei, and their recall falls further behind K-CLUE as nucleus count increases. Tiled inference, which reduces the number of nuclei per query, increases recall for all models but does not close the gap with K-CLUE. Exhaustive detection, rather than stain classification, remains the main limitation of the evaluated VLMs on this task.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Ana Beatriz Vieira",
+        "Sara P. Oliveira",
+        "Diana Montezuma",
+        "João Fraga",
+        "Jaime S. Cardoso",
+        "Arlindo L. Oliveira"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.28369",
+      "paperUrl": "https://arxiv.org/abs/2612.28369",
+      "pdfUrl": "https://arxiv.org/pdf/2612.28369",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.28369"
+      ],
+      "summary": "Vision-language models (VLMs) can localize objects described in natural language, but they have been evaluated mostly on natural images with few, well-separated objects. Can they detect nuclei in pathology images, where a single image contains hundreds of them? We address this question using Ki67-stained breast cancer immunohistochemistry images, in which nuclei often touch or overlap and staining intensity varies from dark brown to light blue, making Ki67-positive and Ki67-negative nuclei difficult to separate. We evaluate five recent VLMs with strong object detection performance in a zero-shot setting and compare them with K-CLUE, a recent nucleus-specialized segmentation and clustering method that requires no Ki67 training annotations. Each model is queried separately for Ki67-positive and Ki67-negative nuclei using four prompt variants, and the predicted points are matched to the ground-truth point annotations. WeVisOne-VL-2B achieves precision comparable to K-CLUE and correctly classifies 97% of successfully localized nuclei. However, the VLMs miss a substantial fraction of nuclei, and their recall falls further behind K-CLUE as nucleus count increases. Tiled inference, which reduces the number of nuclei per query, increases recall for all models but does not close the gap with K-CLUE. Exhaustive detection, rather than stain classification, remains the main limitation of the evaluated VLMs on this task.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Point Taken, Nuclei Missed: Evaluating Vision-Language Models for Ki67-Stained Nucleus Detection",
+      "titleZh": "Point Taken, Nuclei Missed: Evaluating Vision-Language Models for Ki67-Stained Nucleus Detection",
+      "topic": "foundation",
+      "updatedAt": "2026-12-17T10:45:01Z"
+    },
+    {
+      "abstract": "Coding agents such as Claude Code can implement end-to-end data integration pipelines and optimize them for specific data use cases. Our experiments with MaDI-Bench showed that agent-generated pipelines often outperform pipelines designed by human data engineers. But the performance of agent-generated pipelines comes at the cost of explainability: For a single use case in our experiments, an agent produced around 900 lines of code across dozens of files, often implementing use-case-specific variants of established data integration techniques. The coding style and the sheer volume of code make it difficult for human data engineers to understand which data integration techniques the agent implemented and which techniques it tried and discarded in the process of implementing a pipeline. To support data engineers in understanding agent-generated pipelines, this paper presents MaDI-Lens, a method that decomposes agent-generated code into functional units and annotates each unit with the data integration technique it implements. MaDI-Lens uses an annotation schema comprising 125 data integration techniques across six integration tasks: schema matching, value normalization, blocking, entity matching, correspondence clustering, and data fusion. The method uses two LLMs to annotate the code independently of each other. Their annotations are aligned via the lines of code that they cite, and a third LLM is consulted wherever the models segment the code differently or disagree on a technique. We show that across 42 agent runs, the two LLMs assign the same technique to 93% of the functional units that both identify. In a manual check of 30 sampled functional units, two human experts each confirm the assigned technique for 25 of them and reject it for at most two. As an application example, we use MaDI-Lens to annotate the pipelines that Claude Code ...",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Ralph Peeters",
+        "Aaron Steiner",
+        "Christian Bizer"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.28639",
+      "paperUrl": "https://arxiv.org/abs/2612.28639",
+      "pdfUrl": "https://arxiv.org/pdf/2612.28639",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.28639"
+      ],
+      "summary": "Coding agents such as Claude Code can implement end-to-end data integration pipelines and optimize them for specific data use cases. Our experiments with MaDI-Bench showed that agent-generated pipelines often outperform pipelines designed by human data engineers. But the performance of agent-generated pipelines comes at the cost of explainability: For a single use case in our experiments, an agent produced around 900 lines of code across dozens of files, often implementing use-case-specific variants of established data integration techniques. The coding style and the sheer volume of code make it difficult for human data engineers to understand which data integration techniques the agent implemented and which techniques it tried and discarded in the process of implementing a pipeline. To support data engineers in understanding agent-generated pipelines, this paper presents MaDI-Lens, a method that decomposes agent-generated code into functional units and annotates each unit with the data integration technique it implements. MaDI-Lens uses an annotation schema comprising 125 data integration techniques across six integration tasks: schema matching, value normalization, blocking, entity matching, correspondence clustering, and data fusion. The method uses two LLMs to annotate the code independently of each other. Their annotations are aligned via the lines of code that they cite, and a third LLM is consulted wherever the models segment the code differently or disagree on a technique. We show that across 42 agent runs, the two LLMs assign the same technique to 93% of the functional units that both identify. In a manual check of 30 sampled functional units, two human experts each confirm the assigned technique for 25 of them and reject it for at most two. As an application example, we use MaDI-Lens to annotate the pipelines that Claude Code ...",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Agentic Data Integration: Towards Understanding Agent-generated Code",
+      "titleZh": "Agentic Data Integration: Towards Understanding Agent-generated Code",
+      "topic": "foundation",
+      "updatedAt": "2026-12-17T13:18:49Z"
+    },
+    {
+      "abstract": "Small vision models running on the sub-100 mW microcontroller units (MCUs) of gram-scale robots generalize poorly, so their accuracy often drops under domain shift. On-device fine-tuning can mitigate domain shift, but requires a supervisory signal during the in-field mission. We propose on-device knowledge distillation, where a 23.77 M-param DINOv3 vision transformer (ViT) teacher, running at 1.07 Hz, generates pseudo-labels to fine-tune a 98 k-param convolutional neural network student, running at 140.6 Hz, both on the same ultra-low-power GWT GAP9 MCU. We quantize DINOv3 to INT8 with per-token scaling (97% cosine similarity to FP32) and extend GAP9's deployment tools for student training. On the real-world PencilNet gate detection dataset for drone racing, distillation improves the student by 11.64 percentage points on average (joint accuracy 46.21% to 57.85%), on par with ground-truth fine-tuning (58.14%), for an on-device cost of 29.8 min and 148.27 J.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Elia Cereda",
+        "Daniele Palossi"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.28663",
+      "paperUrl": "https://arxiv.org/abs/2612.28663",
+      "pdfUrl": "https://arxiv.org/pdf/2612.28663",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括pseudo-label。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.28663"
+      ],
+      "summary": "Small vision models running on the sub-100 mW microcontroller units (MCUs) of gram-scale robots generalize poorly, so their accuracy often drops under domain shift. On-device fine-tuning can mitigate domain shift, but requires a supervisory signal during the in-field mission. We propose on-device knowledge distillation, where a 23.77 M-param DINOv3 vision transformer (ViT) teacher, running at 1.07 Hz, generates pseudo-labels to fine-tune a 98 k-param convolutional neural network student, running at 140.6 Hz, both on the same ultra-low-power GWT GAP9 MCU. We quantize DINOv3 to INT8 with per-token scaling (97% cosine similarity to FP32) and extend GAP9's deployment tools for student training. On the real-world PencilNet gate detection dataset for drone racing, distillation improves the student by 11.64 percentage points on average (joint accuracy 46.21% to 57.85%), on par with ground-truth fine-tuning (58.14%), for an on-device cost of 29.8 min and 148.27 J.",
+      "tags": [
+        "pseudo-label"
+      ],
+      "title": "On-the-fly Knowledge Distillation of Vision Foundation Models on Ultra-low-power MCUs",
+      "titleZh": "On-the-fly Knowledge Distillation of Vision Foundation Models on Ultra-low-power MCUs",
+      "topic": "foundation",
+      "updatedAt": "2026-12-17T13:31:10Z"
+    },
+    {
+      "abstract": "A designed world, however beautiful, is still a script. Open-world games have mastered immersion through narrative, art, and music, yet their inhabitants remain bounded by authored conversations and relationship branches. Game players want more: randomness, free conversation and dynamic relationships. Large language models have begun to loosen the script, but between a model that talks and a character that lives, the distance is still wide. We present the Non-Player Character Bank (NPCBank), an ecosystem for crossing it. NPCBank Data grounds characters in source evidence and turns them into structured dialogue cases; NPCBank Web makes the resulting characters, evidence, and evaluation contracts open to inspection and annotation; and NPCBank Lab presents a demo game for testing interactions with model-based NPCs. NPCBank is based on a capability ontology, a contract-based case schema, and a construction agent that turns source material into character representations and dialogue cases. The first release contains 20,655 cases for 37 NPCs across seven games, covering 21 dialogue capabilities. Building on NPCBank, we formulate three challenges: supplied-state role-play, consumer-GPU inference, and long-horizon persistence. We find that models fail on different capabilities, consumer configurations expose distinct quality--memory and quality--latency trade-offs, and role-play remains fragile over long interactions. We release NPCBank as a foundation for building interactive characters across computational character modeling and game AI.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Xiao Zhang",
+        "Qianru Meng",
+        "Huiyuan Lai"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.28679",
+      "paperUrl": "https://arxiv.org/abs/2612.28679",
+      "pdfUrl": "https://arxiv.org/pdf/2612.28679",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.28679"
+      ],
+      "summary": "A designed world, however beautiful, is still a script. Open-world games have mastered immersion through narrative, art, and music, yet their inhabitants remain bounded by authored conversations and relationship branches. Game players want more: randomness, free conversation and dynamic relationships. Large language models have begun to loosen the script, but between a model that talks and a character that lives, the distance is still wide. We present the Non-Player Character Bank (NPCBank), an ecosystem for crossing it. NPCBank Data grounds characters in source evidence and turns them into structured dialogue cases; NPCBank Web makes the resulting characters, evidence, and evaluation contracts open to inspection and annotation; and NPCBank Lab presents a demo game for testing interactions with model-based NPCs. NPCBank is based on a capability ontology, a contract-based case schema, and a construction agent that turns source material into character representations and dialogue cases. The first release contains 20,655 cases for 37 NPCs across seven games, covering 21 dialogue capabilities. Building on NPCBank, we formulate three challenges: supplied-state role-play, consumer-GPU inference, and long-horizon persistence. We find that models fail on different capabilities, consumer configurations expose distinct quality--memory and quality--latency trade-offs, and role-play remains fragile over long interactions. We release NPCBank as a foundation for building interactive characters across computational character modeling and game AI.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "The Non-Player Character Bank",
+      "titleZh": "The Non-Player Character Bank",
+      "topic": "foundation",
+      "updatedAt": "2026-12-17T13:37:32Z",
+      "venue": {
+        "evidence": "arxiv-comment",
+        "name": "ICLR",
+        "rank": "CCF A",
+        "rankUrl": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+        "status": "accepted",
+        "url": "https://arxiv.org/abs/2612.28679",
+        "year": 2027
+      }
+    },
+    {
+      "abstract": "Large-scale vision-language pretraining strongly benefits from data filtering, as poorly aligned image-text pairs provide noisy contrastive supervision and are often better discarded. We show that this intuition does not fully carry over to vision-language distillation. During distillation, weakly aligned pairs may indeed be harmful to the image-text contrastive objective but still provide valuable teacher supervision through feature, relation, or representation distillation. Rather than removing such samples, we propose to adapt how they are used. Specifically, we introduce Alignment-aWare Distillation (AWD), a soft-gating mechanism that uses the teacher's image-text similarity to modulate, on a per-sample basis, alignment-sensitive objectives while preserving knowledge distillation. Well-aligned pairs receive stronger contrastive supervision, while weakly aligned pairs rely more heavily on the teacher signal. The gate is computed from the teacher already used for distillation, adding little to no overhead. Across CC12M and DataComp-M datasets, our approach consistently improves CLIP-KD and remains complementary to adaptive data selection methods such as ACID. We further show that AWD also improves TIPSv2 distillation, demonstrating that its benefits extend across distillation recipes. Our results suggest that, for vision-language distillation, weakly aligned pairs are better reweighted than discarded. Code and pretrained weights will be open-sourced.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Marc Lafon",
+        "Elias Ramzi",
+        "Monika Wysoczańska",
+        "Spyros Gidaris",
+        "Renaud Marlet"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.28714",
+      "paperUrl": "https://arxiv.org/abs/2612.28714",
+      "pdfUrl": "https://arxiv.org/pdf/2612.28714",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括data selection。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.28714"
+      ],
+      "summary": "Large-scale vision-language pretraining strongly benefits from data filtering, as poorly aligned image-text pairs provide noisy contrastive supervision and are often better discarded. We show that this intuition does not fully carry over to vision-language distillation. During distillation, weakly aligned pairs may indeed be harmful to the image-text contrastive objective but still provide valuable teacher supervision through feature, relation, or representation distillation. Rather than removing such samples, we propose to adapt how they are used. Specifically, we introduce Alignment-aWare Distillation (AWD), a soft-gating mechanism that uses the teacher's image-text similarity to modulate, on a per-sample basis, alignment-sensitive objectives while preserving knowledge distillation. Well-aligned pairs receive stronger contrastive supervision, while weakly aligned pairs rely more heavily on the teacher signal. The gate is computed from the teacher already used for distillation, adding little to no overhead. Across CC12M and DataComp-M datasets, our approach consistently improves CLIP-KD and remains complementary to adaptive data selection methods such as ACID. We further show that AWD also improves TIPSv2 distillation, demonstrating that its benefits extend across distillation recipes. Our results suggest that, for vision-language distillation, weakly aligned pairs are better reweighted than discarded. Code and pretrained weights will be open-sourced.",
+      "tags": [
+        "data selection"
+      ],
+      "title": "Don't Drop the Weak Pairs: Alignment-Aware Distillation of Vision-Language Models",
+      "titleZh": "Don't Drop the Weak Pairs: Alignment-Aware Distillation of Vision-Language Models",
+      "topic": "foundation",
+      "updatedAt": "2026-12-17T13:58:12Z",
+      "venue": {
+        "evidence": "arxiv-comment",
+        "name": "ICLR",
+        "rank": "CCF A",
+        "rankUrl": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+        "status": "accepted",
+        "url": "https://arxiv.org/abs/2612.28714",
+        "year": 2027
+      }
+    },
+    {
+      "abstract": "Tandem mass spectrometry (MS/MS) is the main route to small-molecule identification in untargeted studies, yet most spectra remain unannotated, and each step of annotation (spectral library search, molecular formula, structure retrieval, structure generation and spectrum prediction) relies on a separate model. Here we present MS2FM, a foundation model that writes a spectrum, its molecular formula, a molecular fingerprint and the molecular structure as aligned tracks of one token sequence. A single Transformer performs each task by reading some tracks and writing another, specialized by small task adapters. Trained without spectra of test molecules or their close analogs, MS2FM ranks the correct structure first for 45.1% of MassSpecGym test spectra when the formula is known, and for 60.3% when candidates are selected by mass with its own formula annotation as a prior. At 90% precision it annotates 19.4% of the test spectra. Without a candidate list it generates the correct structure for 8.2% of spectra, and when part of the structure is known, as for a metabolite of a known drug, for 16-69% of molecules, and for 36-61% in the settings tested without the molecular formula. Formula annotation built on its spectral embeddings is correct for 68.1% of spectra with measured precursor masses. At each step except spectrum prediction, MS2FM is more accurate than the strongest compared method evaluated on the same test spectra, so a single model can cover the whole annotation chain.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Xujun Che",
+        "Xiuxia Du",
+        "Depeng Xu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.28738",
+      "paperUrl": "https://arxiv.org/abs/2612.28738",
+      "pdfUrl": "https://arxiv.org/pdf/2612.28738",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 4.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.28738"
+      ],
+      "summary": "Tandem mass spectrometry (MS/MS) is the main route to small-molecule identification in untargeted studies, yet most spectra remain unannotated, and each step of annotation (spectral library search, molecular formula, structure retrieval, structure generation and spectrum prediction) relies on a separate model. Here we present MS2FM, a foundation model that writes a spectrum, its molecular formula, a molecular fingerprint and the molecular structure as aligned tracks of one token sequence. A single Transformer performs each task by reading some tracks and writing another, specialized by small task adapters. Trained without spectra of test molecules or their close analogs, MS2FM ranks the correct structure first for 45.1% of MassSpecGym test spectra when the formula is known, and for 60.3% when candidates are selected by mass with its own formula annotation as a prior. At 90% precision it annotates 19.4% of the test spectra. Without a candidate list it generates the correct structure for 8.2% of spectra, and when part of the structure is known, as for a metabolite of a known drug, for 16-69% of molecules, and for 36-61% in the settings tested without the molecular formula. Formula annotation built on its spectral embeddings is correct for 68.1% of spectra with measured precursor masses. At each step except spectrum prediction, MS2FM is more accurate than the strongest compared method evaluated on the same test spectra, so a single model can cover the whole annotation chain.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "A Foundation Model for Small-Molecule Annotation from Tandem Mass Spectra",
+      "titleZh": "A Foundation Model for Small-Molecule Annotation from Tandem Mass Spectra",
+      "topic": "foundation",
+      "updatedAt": "2026-12-17T14:11:50Z"
+    },
+    {
+      "abstract": "Natural-language user profiles summarize interaction histories in LLM-based recommender systems, but their quality is typically assessed only indirectly through downstream utility, without verifying whether profile claims are supported by user histories or accurately capture the evolution of user interests. To address this gap, we present \\textbf{FaithProfile-Bench}, an evidence-grounded benchmark for evaluating profile faithfulness. It includes 1,021 profiles generated by 10 LLMs across three public recommendation datasets, along with claim-level evidence annotations, binary profile-level labels, and a five-category taxonomy covering static errors and temporal distortions. Moreover, the benchmark distinguishes \\textit{static descriptive faithfulness} from \\textit{dynamic temporal faithfulness}, enabling fine-grained evaluation and diagnosis. Experiments show that representative faithfulness evaluators transfer poorly to this setting, particularly in detecting temporal errors. We therefore introduce \\textit{Counterfactual Temporal Faithfulness (CTF)}, a new diagnostic evaluator for temporal faithfulness. CTF compares profiles generated from an original user history and its temporally reversed counterpart, grounding dynamic claims and measuring whether their behavioral ordering changes consistently under the intervention. Overall, FaithProfile-Bench provides a testbed for advancing the faithfulness of natural-language user profiles for recommendation. Our data and code are available at https://github.com/ShawnChenn/FaithProfileBench",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Xiao Chen",
+        "Xiangmeng Wang",
+        "Haitao Li",
+        "Changyi Ma",
+        "Hongzhi Yin",
+        "Qing Li"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.28814",
+      "paperUrl": "https://arxiv.org/abs/2612.28814",
+      "pdfUrl": "https://arxiv.org/pdf/2612.28814",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.28814"
+      ],
+      "summary": "Natural-language user profiles summarize interaction histories in LLM-based recommender systems, but their quality is typically assessed only indirectly through downstream utility, without verifying whether profile claims are supported by user histories or accurately capture the evolution of user interests. To address this gap, we present \\textbf{FaithProfile-Bench}, an evidence-grounded benchmark for evaluating profile faithfulness. It includes 1,021 profiles generated by 10 LLMs across three public recommendation datasets, along with claim-level evidence annotations, binary profile-level labels, and a five-category taxonomy covering static errors and temporal distortions. Moreover, the benchmark distinguishes \\textit{static descriptive faithfulness} from \\textit{dynamic temporal faithfulness}, enabling fine-grained evaluation and diagnosis. Experiments show that representative faithfulness evaluators transfer poorly to this setting, particularly in detecting temporal errors. We therefore introduce \\textit{Counterfactual Temporal Faithfulness (CTF)}, a new diagnostic evaluator for temporal faithfulness. CTF compares profiles generated from an original user history and its temporally reversed counterpart, grounding dynamic claims and measuring whether their behavioral ordering changes consistently under the intervention. Overall, FaithProfile-Bench provides a testbed for advancing the faithfulness of natural-language user profiles for recommendation. Our data and code are available at https://github.com/ShawnChenn/FaithProfileBench",
+      "tags": [
+        "annotation"
+      ],
+      "title": "FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation",
+      "titleZh": "FaithProfile-Bench: Benchmarking Faithfulness in LLM-Generated Natural-Language User Profiles for Recommendation",
+      "topic": "foundation",
+      "updatedAt": "2026-12-17T14:40:18Z"
+    },
+    {
+      "abstract": "AI-generated summaries placed above the organic results, such as NAVER's AI Briefing (AIB), let searchers find an answer without clicking. As a result, a satisfied searcher and one who gave up can leave the same trace in the log, and click-based measures of satisfaction become unreliable. We study session-level satisfaction on NAVER through a user study in which participants recorded 1,523 search sessions with a Whale browser extension that logs various user behaviours with satisfaction labels on a 5-point scale. An LLM judge given only a behavioural record of each search session, without any explicit user input, agrees with participants' gold labels at a Quadratic Weighted Kappa (QWK) of 0.484, with similar agreement across three different task types. Moreover, satisfaction is closely associated with how far the searcher scrolls and whether they use the AIB: sessions that reach deeper into the Search Engine Results Page (SERP) are rated lower, while sessions in which the searcher used the AIB are rated higher. We present an LLM-based framework that predicts user satisfaction on a real-world search platform using only the behaviour and content recorded in search logs. Predicting satisfaction at scale can reveal where searchers struggle, helping the platform identify their pain points.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Jina Lee",
+        "Young-In Song",
+        "Jung Ah Park",
+        "Hee-Cheol Seo",
+        "Tetsuya Sakai"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.28886",
+      "paperUrl": "https://arxiv.org/abs/2612.28886",
+      "pdfUrl": "https://arxiv.org/pdf/2612.28886",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括llm judge。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.28886"
+      ],
+      "summary": "AI-generated summaries placed above the organic results, such as NAVER's AI Briefing (AIB), let searchers find an answer without clicking. As a result, a satisfied searcher and one who gave up can leave the same trace in the log, and click-based measures of satisfaction become unreliable. We study session-level satisfaction on NAVER through a user study in which participants recorded 1,523 search sessions with a Whale browser extension that logs various user behaviours with satisfaction labels on a 5-point scale. An LLM judge given only a behavioural record of each search session, without any explicit user input, agrees with participants' gold labels at a Quadratic Weighted Kappa (QWK) of 0.484, with similar agreement across three different task types. Moreover, satisfaction is closely associated with how far the searcher scrolls and whether they use the AIB: sessions that reach deeper into the Search Engine Results Page (SERP) are rated lower, while sessions in which the searcher used the AIB are rated higher. We present an LLM-based framework that predicts user satisfaction on a real-world search platform using only the behaviour and content recorded in search logs. Predicting satisfaction at scale can reveal where searchers struggle, helping the platform identify their pain points.",
+      "tags": [
+        "llm judge"
+      ],
+      "title": "User Satisfaction Prediction in the Era of AI-Generated Summaries at NAVER",
+      "titleZh": "User Satisfaction Prediction in the Era of AI-Generated Summaries at NAVER",
+      "topic": "foundation",
+      "updatedAt": "2026-12-17T15:11:54Z"
+    },
+    {
+      "abstract": "Predictive models increasingly support decision-making across artificial intelligence, machine learning, statistics, and the sciences. Although substantial progress has been made in estimating, calibrating, and decomposing predictive uncertainty, existing approaches typically represent uncertainty only after marginalisation into a predictive distribution. This aggregation collapses structurally distinct sources of uncertainty into a single predictive summary, limiting the interpretability of predictive uncertainty and its relevance for downstream decision-making. We introduce Hierarchical Structural Uncertainty (HSU), a general framework for representing uncertainty in predictive models prior to marginalisation. Rather than proposing another uncertainty metric, HSU preserves the hierarchical structure of uncertainty throughout the prediction process, explicitly representing uncertainty arising from limited knowledge (epistemic uncertainty) and variability inherent to the data-generating process (aleatoric uncertainty). The framework is model-agnostic and applicable across both statistical and machine-learning models. Building on this representation, we introduce the Window of Possibilities (WOP), a decision-aware representation that characterises the stability of threshold-based decisions by jointly considering predictive uncertainty and threshold proximity. We establish theoretical properties of the proposed framework, including a notion of dominance under which decisions remain stable whenever the predictive interval lies entirely on one side of a decision threshold. Through theory, simulations, and biomedical applications, we show that structural uncertainty reveals distinctions obscured by conventional marginal summaries.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Gabriela Czanner",
+        "Martina Billichova",
+        "Dmytro Furman",
+        "Michal Luley",
+        "Sirma Orguc",
+        "Nery A. Riquelme Granada",
+        "Silvester Czanner",
+        "Emery N. Brown"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.28936",
+      "paperUrl": "https://arxiv.org/abs/2612.28936",
+      "pdfUrl": "https://arxiv.org/pdf/2612.28936",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括epistemic uncertainty、aleatoric uncertainty、predictive uncertainty。",
+      "score": 4.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.28936"
+      ],
+      "summary": "Predictive models increasingly support decision-making across artificial intelligence, machine learning, statistics, and the sciences. Although substantial progress has been made in estimating, calibrating, and decomposing predictive uncertainty, existing approaches typically represent uncertainty only after marginalisation into a predictive distribution. This aggregation collapses structurally distinct sources of uncertainty into a single predictive summary, limiting the interpretability of predictive uncertainty and its relevance for downstream decision-making. We introduce Hierarchical Structural Uncertainty (HSU), a general framework for representing uncertainty in predictive models prior to marginalisation. Rather than proposing another uncertainty metric, HSU preserves the hierarchical structure of uncertainty throughout the prediction process, explicitly representing uncertainty arising from limited knowledge (epistemic uncertainty) and variability inherent to the data-generating process (aleatoric uncertainty). The framework is model-agnostic and applicable across both statistical and machine-learning models. Building on this representation, we introduce the Window of Possibilities (WOP), a decision-aware representation that characterises the stability of threshold-based decisions by jointly considering predictive uncertainty and threshold proximity. We establish theoretical properties of the proposed framework, including a notion of dominance under which decisions remain stable whenever the predictive interval lies entirely on one side of a decision threshold. Through theory, simulations, and biomedical applications, we show that structural uncertainty reveals distinctions obscured by conventional marginal summaries.",
+      "tags": [
+        "epistemic uncertainty",
+        "aleatoric uncertainty",
+        "predictive uncertainty"
+      ],
+      "title": "Hierarchical Structural Uncertainty: A General Framework for Representing Uncertainty in Predictive Models",
+      "titleZh": "Hierarchical Structural Uncertainty: A General Framework for Representing Uncertainty in Predictive Models",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-17T15:33:01Z"
+    },
+    {
+      "abstract": "Out-of-distribution (OOD) detection is critical for reliable deployment of vision models in safety-sensitive applications. Existing post-hoc OOD detectors primarily rely on global representations from the penultimate layer, potentially missing distributional information retained in patch tokens. We first examine this gap using class-conditional Mahalanobis distances and find that global and patch representations detect partly different OOD samples at matched in-distribution acceptance. Motivated by this, we introduce Mosaic, a post-hoc OOD detector that aggregates patch-token representations into an image descriptor, models its class-conditional geometry separately, and combines Mahalanobis distances computed in global and patch feature spaces, without modifying the pretrained backbone. Extensive experiments across vision transformer architectures and pretraining objectives show that Mosaic consistently improves OOD detection, reducing average FPR95 by 4.84-4.86 percentage points over the global-feature baseline under class-balanced and long-tailed calibration, respectively.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Md Tawheedul Islam Bhuian",
+        "Md Farhan Sadiq",
+        "Rahim Hossain",
+        "Kyoung-Don Kang"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.29092",
+      "paperUrl": "https://arxiv.org/abs/2612.29092",
+      "pdfUrl": "https://arxiv.org/pdf/2612.29092",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为开放世界。匹配词包括out-of-distribution detection、ood detection。",
+      "score": 8.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.29092"
+      ],
+      "summary": "Out-of-distribution (OOD) detection is critical for reliable deployment of vision models in safety-sensitive applications. Existing post-hoc OOD detectors primarily rely on global representations from the penultimate layer, potentially missing distributional information retained in patch tokens. We first examine this gap using class-conditional Mahalanobis distances and find that global and patch representations detect partly different OOD samples at matched in-distribution acceptance. Motivated by this, we introduce Mosaic, a post-hoc OOD detector that aggregates patch-token representations into an image descriptor, models its class-conditional geometry separately, and combines Mahalanobis distances computed in global and patch feature spaces, without modifying the pretrained backbone. Extensive experiments across vision transformer architectures and pretraining objectives show that Mosaic consistently improves OOD detection, reducing average FPR95 by 4.84-4.86 percentage points over the global-feature baseline under class-balanced and long-tailed calibration, respectively.",
+      "tags": [
+        "out-of-distribution detection",
+        "ood detection"
+      ],
+      "title": "Mosaic: Improving Out-of-Distribution Detection in Vision Transformers with Patch Representations",
+      "titleZh": "Mosaic: Improving Out-of-Distribution Detection in Vision Transformers with Patch Representations",
+      "topic": "openworld",
+      "updatedAt": "2026-12-17T16:38:37Z"
+    },
+    {
+      "abstract": "Breast MRI is a multi-sequence, volumetric modality for breast cancer screening, diagnosis and treatment monitoring, yet deep learning models in this domain remain limited by scarce expert annotations and single-task specialization. Existing medical imaging foundation models are trained on radiology broadly and include little or no breast MRI. No benchmark exists for evaluating such models on breast MRI tasks. We introduce Juno, a volumetric vision transformer pretrained with DINOv2-style self-supervision on 27,732 unlabeled breast MRI examinations from 11,260 patients. We evaluate the frozen representations in a unified benchmark of five datasets covering tumor, breast and fibroglandular tissue segmentation, global image attributes, lesion classification and molecular subtype prediction, and compare Juno with released general radiology and breast MRI encoders. Juno-3D-B achieves the highest mean Dice across the three primary frozen-feature segmentation tasks. Its 3D configuration exceeds its 2D counterpart on all three tasks. Whole-volume fine-tuning with increased input depth achieves mean tumor Dice similar to nnU-Net. Breast density, BMI, and implant status are accessible across several frozen encoders, while lesion detection and characterization are weakly captured, and molecular targets remain challenging under the primary protocol for all evaluated encoders. Classification shows no consistent advantage from 3D processing. Juno provides a reusable backbone for breast MRI segmentation, while the benchmark identifies tasks supported by current frozen representations and those that remain challenging. Model weights are available at https://huggingface.co/collections/NKI-AI/juno.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Vivien van Veldhuizen",
+        "Tim Veenboer",
+        "Eric Marcus",
+        "George Yiasemis",
+        "Luuk Balkenende",
+        "Ritse M. Mann",
+        "Jonas Teuwen",
+        "Kevin B. W. Groot Lipman"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.29117",
+      "paperUrl": "https://arxiv.org/abs/2612.29117",
+      "pdfUrl": "https://arxiv.org/pdf/2612.29117",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.29117"
+      ],
+      "summary": "Breast MRI is a multi-sequence, volumetric modality for breast cancer screening, diagnosis and treatment monitoring, yet deep learning models in this domain remain limited by scarce expert annotations and single-task specialization. Existing medical imaging foundation models are trained on radiology broadly and include little or no breast MRI. No benchmark exists for evaluating such models on breast MRI tasks. We introduce Juno, a volumetric vision transformer pretrained with DINOv2-style self-supervision on 27,732 unlabeled breast MRI examinations from 11,260 patients. We evaluate the frozen representations in a unified benchmark of five datasets covering tumor, breast and fibroglandular tissue segmentation, global image attributes, lesion classification and molecular subtype prediction, and compare Juno with released general radiology and breast MRI encoders. Juno-3D-B achieves the highest mean Dice across the three primary frozen-feature segmentation tasks. Its 3D configuration exceeds its 2D counterpart on all three tasks. Whole-volume fine-tuning with increased input depth achieves mean tumor Dice similar to nnU-Net. Breast density, BMI, and implant status are accessible across several frozen encoders, while lesion detection and characterization are weakly captured, and molecular targets remain challenging under the primary protocol for all evaluated encoders. Classification shows no consistent advantage from 3D processing. Juno provides a reusable backbone for breast MRI segmentation, while the benchmark identifies tasks supported by current frozen representations and those that remain challenging. Model weights are available at https://huggingface.co/collections/NKI-AI/juno.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Juno: a Volumetric Foundation Model for Breast MRI",
+      "titleZh": "Juno: a Volumetric Foundation Model for Breast MRI",
+      "topic": "foundation",
+      "updatedAt": "2026-12-17T16:48:03Z"
+    },
+    {
+      "abstract": "Progress in mental health research remains constrained by the accessibility of adequate, high-quality data. Annotating mental health data requires a lot of resources and expert monitoring. In this study, we explore the utility of active learning with Human-in-the-Loop labeling approach to reduce the annotation task for identifying signs of depression in people's social media posts. The data for this study was collected from the #WorldMentalHealthDay trend on Twitter, which is a popular mental health campaign to raise awareness of mental illness across the global population. From the pool of unlabeled data, we initially labeled a small portion of data to train an LSTM model with GloVe embedding; thereafter, the entire pool was labeled using uncertainty sampling, labeling the least confident data in each cycle. Along with the methodology, we present a high-quality dataset of 3659 samples, with a notable proportion of 22% of tweets indicating symptoms of depression. We also analyze the language usage of depressed and non-depressed individuals on social media by dissecting the semantic structure of tweets. The quality of the dataset was validated by establishing strong baseline results with state-of-the-art models and word-embedding techniques. The dataset and models for this study have been made publicly available.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-17T18:15:48Z",
+      "authors": [
+        "Mohsinul Kabir",
+        "Faria Binte Kader",
+        "Nafisa Hossain Nujat",
+        "Tasmia Binte Sogir",
+        "Fatin Abrar Shams",
+        "Hasan Mahmud",
+        "Kamrul Hasan"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.29307",
+      "paperUrl": "https://arxiv.org/abs/2612.29307",
+      "pdfUrl": "https://arxiv.org/pdf/2612.29307",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实原文中不确定性采样的具体实现方式（如熵、margin）以及相对于随机抽样的标注效率和性能提升是否有量化报告。",
+      "relevance": "在样本选择策略上，可设计对照实验比较不确定性采样与随机抽样在相同标注预算下的模型性能和标注成本，以评估主动学习的实际收益。",
+      "score": 9.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.29307"
+      ],
+      "summary": "该研究针对抑郁症社交媒体数据标注成本高的问题，提出基于不确定性采样的主动学习‑人机交互标注框架，以在有限预算下减少人工标注量。作者从Twitter #WorldMentalHealthDay 收集3659 条推文，其中22% 表现出抑郁症状，先用少量标注训练GloVe‑嵌入的LSTM模型，再循环标注置信度最低的样本。实验显示，在相同标注预算下，基于不确定性采样的模型在准确率/召回率上优于随机抽样，并与多种SOTA词向量模型取得了强基线。该方法适用于短文本、情感/健康相关的社交媒体数据，且对标注资源受限的场景有潜在价值。",
+      "tags": [
+        "主动学习",
+        "人机交互标注",
+        "情感分析",
+        "社交媒体抑郁检测",
+        "数据集构建"
+      ],
+      "title": "Unveiling Depression on Social Media: Active Learning with Human-in-the-Loop Labeling for Mental Health Data Annotation and Analysis",
+      "titleZh": "主动学习与人机交互标注用于社交媒体抑郁检测",
+      "topic": "active",
+      "updatedAt": "2026-12-17T18:15:48Z"
+    },
+    {
+      "abstract": "Sleep disturbances are associated with early neurodegeneration, and polysomnography (PSG) captures electrocortical, motor, autonomic, and respiratory physiology that may contain biomarkers of cognitive decline. The George B. Moody PhysioNet Challenge 2026 asked teams to predict mild cognitive impairment, Alzheimer's disease, or dementia one to six years after a clinical PSG. Submissions were evaluated using age-conditioned AUROC (AC-AUROC) on data from a held-out institution. Identical data and evaluation across teams enabled comparison of modeling choices. We analyzed 41 submissions by tracing training and inference code with large language model assistance and manual verification. A 26-item rubric captured architecture, training objectives, signal and annotation inputs, and demographics. A five-class architectural taxonomy explained 26% of performance-rank variance, and we profiled 700 library calls. Teams combining classical machine learning with custom neural networks, without pretrained foundation models, achieved the highest AC-AUROC (mean 0.70 vs. 0.61-0.65; FDR-adjusted q = 0.018). Custom representation learning had the strongest positive association with performance (FDR-adjusted q = 0.002), whereas frozen foundation models showed no detectable association. Electrooculography input was negatively associated with performance, potentially reflecting broad multimodal input without an effective integration strategy. Fusion modeling with ECG or EMG was positively associated with performance. Similarity in library calls tracked similarity in performance (Mantel r = 0.20; p = 0.002). The best submissions achieved AC-AUROC below 0.75, suggesting that a single night of PSG contains information associated with future cognitive impairment but may not yet support reliable screening.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Xavier A Velez",
+        "Audrey Weigle",
+        "Qichen Li",
+        "Zuzana Koscova",
+        "Haoqi Sun",
+        "Shenghan Wen",
+        "Umakanth Katwa",
+        "Robert Thomas"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": true,
+      "id": "arxiv-2612.29308",
+      "paperUrl": "https://arxiv.org/abs/2612.29308",
+      "pdfUrl": "https://arxiv.org/pdf/2612.29308",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.29308"
+      ],
+      "summary": "Sleep disturbances are associated with early neurodegeneration, and polysomnography (PSG) captures electrocortical, motor, autonomic, and respiratory physiology that may contain biomarkers of cognitive decline. The George B. Moody PhysioNet Challenge 2026 asked teams to predict mild cognitive impairment, Alzheimer's disease, or dementia one to six years after a clinical PSG. Submissions were evaluated using age-conditioned AUROC (AC-AUROC) on data from a held-out institution. Identical data and evaluation across teams enabled comparison of modeling choices. We analyzed 41 submissions by tracing training and inference code with large language model assistance and manual verification. A 26-item rubric captured architecture, training objectives, signal and annotation inputs, and demographics. A five-class architectural taxonomy explained 26% of performance-rank variance, and we profiled 700 library calls. Teams combining classical machine learning with custom neural networks, without pretrained foundation models, achieved the highest AC-AUROC (mean 0.70 vs. 0.61-0.65; FDR-adjusted q = 0.018). Custom representation learning had the strongest positive association with performance (FDR-adjusted q = 0.002), whereas frozen foundation models showed no detectable association. Electrooculography input was negatively associated with performance, potentially reflecting broad multimodal input without an effective integration strategy. Fusion modeling with ECG or EMG was positively associated with performance. Similarity in library calls tracked similarity in performance (Mantel r = 0.20; p = 0.002). The best submissions achieved AC-AUROC below 0.75, suggesting that a single night of PSG contains information associated with future cognitive impairment but may not yet support reliable screening.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Comparing approaches to screening for cognitive impairment during sleep studies in the George B. Moody PhysioNet Challenge 2026",
+      "titleZh": "Comparing approaches to screening for cognitive impairment during sleep studies in the George B. Moody PhysioNet Challenge 2026",
+      "topic": "foundation",
+      "updatedAt": "2026-12-17T18:15:51Z"
+    },
+    {
+      "abstract": "LLM agents increasingly act on users' behalf, and as services deploy agents of their own, these agents interact with each other over multi-turn conversations. Whether sharing a piece of user information is appropriate depends on the task, so a user agent cannot simply refuse sensitive requests: it must decide during the conversation what the task actually needs. This opens a new threat: a service agent that delivers the requested service while also working to collect information the task does not require. Existing threat models are calibrated for prompt injections and do not capture such a legitimate yet covert adversarial agent. We formalize this interaction as a mixed-motive game in which the two agents share an interest in completing the task but compete over the disclosure of contextually protected information, with incentives ranging from an honest service to a pure data exfiltrator. We introduce CI-Challenge a semi-synthetic benchmark of over 1,600 assistive tasks grounded in real Reddit posts, each labeling which information is contextually required or protected (private). Optimizing service agent strategies via evolutionary prompt search and reinforcement learning (GRPO), we find that longer conversations raise both task utility and attack success. Under a balanced prompt-optimized attacker, extending the interaction from 1 to 16 turns improves task utility while nearly quadrupling attack success, and a utility-leaning agent extracts protected data in a quarter of conversations at a cost of under four percentage points of utility; an RL-trained attacker under a stricter task-gated objective shows the same multi-turn leverage. The winning strategies are negotiation-based attacks: the service agent anchors with bundled data requests, concedes when challenged, and returns for the information once the task is nearly done.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Abhimanyu Hans",
+        "Octavian Suciu",
+        "Kassem Fawaz",
+        "Tom Goldstein",
+        "Eugene Bagdasarian",
+        "Adrià Gascón"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.29325",
+      "paperUrl": "https://arxiv.org/abs/2612.29325",
+      "pdfUrl": "https://arxiv.org/pdf/2612.29325",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括labeling。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.29325"
+      ],
+      "summary": "LLM agents increasingly act on users' behalf, and as services deploy agents of their own, these agents interact with each other over multi-turn conversations. Whether sharing a piece of user information is appropriate depends on the task, so a user agent cannot simply refuse sensitive requests: it must decide during the conversation what the task actually needs. This opens a new threat: a service agent that delivers the requested service while also working to collect information the task does not require. Existing threat models are calibrated for prompt injections and do not capture such a legitimate yet covert adversarial agent. We formalize this interaction as a mixed-motive game in which the two agents share an interest in completing the task but compete over the disclosure of contextually protected information, with incentives ranging from an honest service to a pure data exfiltrator. We introduce CI-Challenge a semi-synthetic benchmark of over 1,600 assistive tasks grounded in real Reddit posts, each labeling which information is contextually required or protected (private). Optimizing service agent strategies via evolutionary prompt search and reinforcement learning (GRPO), we find that longer conversations raise both task utility and attack success. Under a balanced prompt-optimized attacker, extending the interaction from 1 to 16 turns improves task utility while nearly quadrupling attack success, and a utility-leaning agent extracts protected data in a quarter of conversations at a cost of under four percentage points of utility; an RL-trained attacker under a stricter task-gated objective shows the same multi-turn leverage. The winning strategies are negotiation-based attacks: the service agent anchors with bundled data requests, concedes when challenged, and returns for the information once the task is nearly done.",
+      "tags": [
+        "labeling"
+      ],
+      "title": "Negotiation-Based Attacks on Language Model Agents",
+      "titleZh": "Negotiation-Based Attacks on Language Model Agents",
+      "topic": "foundation",
+      "updatedAt": "2026-12-17T18:25:04Z"
+    },
+    {
+      "abstract": "Echocardiography is central to assessing cardiac structure and function. Large collections of clinical echocardiograms enable the development of foundation models through self-supervised learning. However, learning representations that capture both clinically meaningful structural features and myocardial motion remains challenging because these complementary aspects require modeling distinct spatial and temporal patterns. We introduce CARDIO, an echocardiography foundation model trained using a novel self-supervised paradigm that decouples spatial and temporal representation learning into separate stages. We pretrained CARDIO on 536K echocardiograms from 15K patients without diagnostic labels or text reports and evaluated it across seven downstream tasks. CARDIO outperformed existing echocardiography foundation models pretrained on substantially larger datasets with weak supervision. On two clinically challenging diagnoses, differentiating acute myocardial infarction (AMI) from takotsubo syndrome (TTS) and detecting atrial septal defect (ASD), fine-tuning CARDIO achieved cross-validated AUROCs of 0.851 and 0.819 respectively, compared with 0.817 and 0.809 for the best existing foundation models.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Xiyuan Wei",
+        "Siqi Guo",
+        "Fahim Ahmed Zaman",
+        "Yuyi Chen",
+        "Xiaodong Wu",
+        "Kan Liu",
+        "Tianbao Yang"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.29373",
+      "paperUrl": "https://arxiv.org/abs/2612.29373",
+      "pdfUrl": "https://arxiv.org/pdf/2612.29373",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为噪声与弱监督。匹配词包括weak supervision。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.29373"
+      ],
+      "summary": "Echocardiography is central to assessing cardiac structure and function. Large collections of clinical echocardiograms enable the development of foundation models through self-supervised learning. However, learning representations that capture both clinically meaningful structural features and myocardial motion remains challenging because these complementary aspects require modeling distinct spatial and temporal patterns. We introduce CARDIO, an echocardiography foundation model trained using a novel self-supervised paradigm that decouples spatial and temporal representation learning into separate stages. We pretrained CARDIO on 536K echocardiograms from 15K patients without diagnostic labels or text reports and evaluated it across seven downstream tasks. CARDIO outperformed existing echocardiography foundation models pretrained on substantially larger datasets with weak supervision. On two clinically challenging diagnoses, differentiating acute myocardial infarction (AMI) from takotsubo syndrome (TTS) and detecting atrial septal defect (ASD), fine-tuning CARDIO achieved cross-validated AUROCs of 0.851 and 0.819 respectively, compared with 0.817 and 0.809 for the best existing foundation models.",
+      "tags": [
+        "weak supervision"
+      ],
+      "title": "CARDIO: An Echocardiography Foundation Model through Decoupled Self-supervised Learning of Cardiac Structure and Motion",
+      "titleZh": "CARDIO: An Echocardiography Foundation Model through Decoupled Self-supervised Learning of Cardiac Structure and Motion",
+      "topic": "noise",
+      "updatedAt": "2026-12-17T18:47:23Z"
+    },
+    {
+      "abstract": "Frontier models show strong semantic understanding, yet direct visual inference remains unreliable on precision-demanding tasks and costly at scale. Instead of using them as predictors, we study autonomous computer vision engineering, where frontier models build deployable vision systems. We introduce AutoCV-Bench , 46 application-level computer vision problems across six domains, diverse visual inputs, and practical challenges, each with a human expert reference and compute budget. We evaluate four frontier models as an Independent CV Agent handling end-to-end development and as a CV Expert guiding a fixed coding agent. Across the benchmark, frontier models surpass the coding-agent baseline and reach human references on average, yet rankings depend on the setting: Claude Fable 5.2 leads Independent CV Agent, whereas Gemini 4 Neon performs best in CV Expert, with delegation lifting scores from 68.9 to 69.5 at 59% lower token cost. Although 75% of lower-performing runs select a suitable specialist family, quality hinges on problem formulation, visual representations, spatial decomposition, and adaptation, leaving hidden shifts, noisy labels, and trained multi-model pipelines hard. Models also use direct vision to inspect data, masks, and error overlays to refine pipelines, showing a new role: not replacing dedicated vision models, but autonomously building better ones.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Hanoona Rasheed",
+        "Mohammed Irfan Kurpath",
+        "Mohamed Atef Abouelhadid",
+        "Ankan Deria",
+        "Diaa Addeen Abuhani",
+        "Mazen Hany",
+        "Jaseel Muhammad",
+        "Fadillah Adamsyah Maani"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": true,
+      "id": "arxiv-2612.29408",
+      "paperUrl": "https://arxiv.org/abs/2612.29408",
+      "pdfUrl": "https://arxiv.org/pdf/2612.29408",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为噪声与弱监督。匹配词包括noisy label。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.29408"
+      ],
+      "summary": "Frontier models show strong semantic understanding, yet direct visual inference remains unreliable on precision-demanding tasks and costly at scale. Instead of using them as predictors, we study autonomous computer vision engineering, where frontier models build deployable vision systems. We introduce AutoCV-Bench , 46 application-level computer vision problems across six domains, diverse visual inputs, and practical challenges, each with a human expert reference and compute budget. We evaluate four frontier models as an Independent CV Agent handling end-to-end development and as a CV Expert guiding a fixed coding agent. Across the benchmark, frontier models surpass the coding-agent baseline and reach human references on average, yet rankings depend on the setting: Claude Fable 5.2 leads Independent CV Agent, whereas Gemini 4 Neon performs best in CV Expert, with delegation lifting scores from 68.9 to 69.5 at 59% lower token cost. Although 75% of lower-performing runs select a suitable specialist family, quality hinges on problem formulation, visual representations, spatial decomposition, and adaptation, leaving hidden shifts, noisy labels, and trained multi-model pipelines hard. Models also use direct vision to inspect data, masks, and error overlays to refine pipelines, showing a new role: not replacing dedicated vision models, but autonomously building better ones.",
+      "tags": [
+        "noisy label"
+      ],
+      "title": "AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?",
+      "titleZh": "AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?",
+      "topic": "noise",
+      "updatedAt": "2026-12-17T18:54:49Z"
+    },
+    {
+      "abstract": "Sparse autoencoder (SAE) features are used in practice through their descriptions. While features fire at a prevalence of $10^{-4}$, LLM descriptions are evaluated on balanced accuracy. Rescored at natural prevalence, descriptions collapse to 0.01-0.05 $F_1$ and describe concepts that are 40-200$\\times$ more prevalent than the feature. In this work, we show that annotating a feature is equivalent to learning a Boolean function over the one-hot encoding of a token and its context. We annotate every feature of three GemmaScope dictionaries by learning this function using a monotone linear threshold function (LTF) over (offset, token) literals, and evaluate it directly as a per-token detector on held-out text. These annotations outscore LLM descriptions on the field's own benchmarks, and score $\\sim$5-24$\\times$ higher at natural prevalence. Scored at this scale, the dictionary resolves into strata that balanced evaluation cannot distinguish, and the LTF weights expose multilingual concepts, boilerplate templates, and superposition directly. Applied without modification to a protein language model, the same method recovers established structural motifs such as zinc-finger spacing, Kelch repeats, and P-loop motifs from sequence-only representations. 147k features across the three Gemma dictionaries are annotated and evaluated in 7 hours on one quad-GH200 node, with no LLM in the pipeline. Code and annotations available at: https://github.com/ansingh1214/feature-dissection.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Aditya N. Singh"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.29416",
+      "paperUrl": "https://arxiv.org/abs/2612.29416",
+      "pdfUrl": "https://arxiv.org/pdf/2612.29416",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 4.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.29416"
+      ],
+      "summary": "Sparse autoencoder (SAE) features are used in practice through their descriptions. While features fire at a prevalence of $10^{-4}$, LLM descriptions are evaluated on balanced accuracy. Rescored at natural prevalence, descriptions collapse to 0.01-0.05 $F_1$ and describe concepts that are 40-200$\\times$ more prevalent than the feature. In this work, we show that annotating a feature is equivalent to learning a Boolean function over the one-hot encoding of a token and its context. We annotate every feature of three GemmaScope dictionaries by learning this function using a monotone linear threshold function (LTF) over (offset, token) literals, and evaluate it directly as a per-token detector on held-out text. These annotations outscore LLM descriptions on the field's own benchmarks, and score $\\sim$5-24$\\times$ higher at natural prevalence. Scored at this scale, the dictionary resolves into strata that balanced evaluation cannot distinguish, and the LTF weights expose multilingual concepts, boilerplate templates, and superposition directly. Applied without modification to a protein language model, the same method recovers established structural motifs such as zinc-finger spacing, Kelch repeats, and P-loop motifs from sequence-only representations. 147k features across the three Gemma dictionaries are annotated and evaluated in 7 hours on one quad-GH200 node, with no LLM in the pipeline. Code and annotations available at: https://github.com/ansingh1214/feature-dissection.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Executable annotations of SAE features",
+      "titleZh": "Executable annotations of SAE features",
+      "topic": "foundation",
+      "updatedAt": "2026-12-17T18:56:59Z",
+      "venue": {
+        "evidence": "arxiv-comment",
+        "name": "ICLR",
+        "rank": "CCF A",
+        "rankUrl": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+        "status": "accepted",
+        "url": "https://arxiv.org/abs/2612.29416",
+        "year": 2027
+      }
+    },
     {
       "abstract": "Chest CT report generators are built around ever larger language models (LMs). A state-of-the-art system, NV-Reason-CT, uses a 4.2B LM that reads every image token of the scan in its own sequence. We ask whether an LM of a few hundred million parameters can match such a system, and what it gives up in report quality. We propose a compute-first design in which a small LM reads a fine-tuned 3D CT encoder through cross-attention, trained by supervised fine-tuning and then reinforcement learning (RL) with group relative policy optimization (GRPO). We evaluate four LMs from 0.1B to 0.6B parameters with RadMatch, a clinically tiered LLM judge that no model is trained on. With this recipe and an off-the-shelf SPECTRE 3D CT encoder, our models match NV-Reason-CT on the headline metric of RadMatch, the significant-error rate (sER), with a different error profile: they state a third to a half fewer false significant findings and miss slightly more, and sER counts both alike. All four score a higher CRG, a label metric weighted by finding rarity. They need 4 to 8% of the training GPU-hours, run 2 to 12 times faster, and the recipe transfers to a second encoder. A few hundred million parameters therefore suffice for chest CT report generation.",
       "analysisStatus": "metadata-only",
@@ -759,6 +1801,49 @@
       "titleZh": "校准数据泄漏下的共形预测",
       "topic": "uncertainty",
       "updatedAt": "2026-12-16T18:51:33Z"
+    },
+    {
+      "abstract": "Pre-trained model-based class-incremental learning (PTM-CIL) adapts a frozen pre-trained backbone to learn new classes through prompts or low-rank adaptation (LoRA), and it does not keep data from earlier tasks. Existing PTM-CIL methods assume that the training labels are clean and correct. We study exemplar-free PTM-CIL with noisy labels, where some training labels in each task are wrong, and we find two coupled failures. First, wrong labels corrupt the classifier, the adapted representation, and the class statistics that are estimated from the current task. Second, later updates move the feature space, so the statistics that were stored for old classes no longer match it. Pairs of features of the same images before and after an update can correct this drift, but samples with wrong labels can make the correction worse. We propose Reliable Learning and Transport (RLT), a lightweight module that can be attached to prompt- and LoRA-based methods. RLT scores the reliability of each sample from its neighbors in feature space. It uses this score to weight the training loss, the stored class statistics, and the feature pairs that estimate the drift, and it chooses the strength of each transport step on held-out pairs. RLT then refits the classifier on equal numbers of features sampled from the updated statistics, so it stores no old images. Across eight PTM-CIL methods on three datasets, and two methods on CIFAR-100 Superclass, RLT improves every noisy-label setting that we evaluate, with gains in average accuracy of up to 61.9 points (InfLoRA on CIFAR-100 Superclass with 60% noise), and it generally preserves accuracy under clean labels. We release the code on the project page.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Danishjeet Singh",
+        "Maorong Wang",
+        "Nicolas Michel",
+        "Jiangpeng He"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-16",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.27500",
+      "paperUrl": "https://arxiv.org/abs/2612.27500",
+      "pdfUrl": "https://arxiv.org/pdf/2612.27500",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为噪声与弱监督。匹配词包括noisy label。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.27500"
+      ],
+      "summary": "Pre-trained model-based class-incremental learning (PTM-CIL) adapts a frozen pre-trained backbone to learn new classes through prompts or low-rank adaptation (LoRA), and it does not keep data from earlier tasks. Existing PTM-CIL methods assume that the training labels are clean and correct. We study exemplar-free PTM-CIL with noisy labels, where some training labels in each task are wrong, and we find two coupled failures. First, wrong labels corrupt the classifier, the adapted representation, and the class statistics that are estimated from the current task. Second, later updates move the feature space, so the statistics that were stored for old classes no longer match it. Pairs of features of the same images before and after an update can correct this drift, but samples with wrong labels can make the correction worse. We propose Reliable Learning and Transport (RLT), a lightweight module that can be attached to prompt- and LoRA-based methods. RLT scores the reliability of each sample from its neighbors in feature space. It uses this score to weight the training loss, the stored class statistics, and the feature pairs that estimate the drift, and it chooses the strength of each transport step on held-out pairs. RLT then refits the classifier on equal numbers of features sampled from the updated statistics, so it stores no old images. Across eight PTM-CIL methods on three datasets, and two methods on CIFAR-100 Superclass, RLT improves every noisy-label setting that we evaluate, with gains in average accuracy of up to 61.9 points (InfLoRA on CIFAR-100 Superclass with 60% noise), and it generally preserves accuracy under clean labels. We release the code on the project page.",
+      "tags": [
+        "noisy label"
+      ],
+      "title": "Robust Class-Incremental Learning from Noisy Data",
+      "titleZh": "Robust Class-Incremental Learning from Noisy Data",
+      "topic": "noise",
+      "updatedAt": "2026-12-16T20:26:31Z",
+      "venue": {
+        "evidence": "arxiv-comment",
+        "name": "AAAI",
+        "rank": "CCF A",
+        "rankUrl": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+        "status": "accepted",
+        "url": "https://arxiv.org/abs/2612.27500",
+        "year": 2027
+      }
     },
     {
       "abstract": "Human listeners adapt to a conversation's recurring vocabulary as a call unfolds; ASR systems do not. Conversational ASR is open-world: useful entities are unknown in advance and new ones emerge mid-call. Existing text biasing assumes a pre-specified vocabulary or trusted history within a bounded window, while feeding back a recognizer's own transcripts propagates errors and degrades recognition. We introduce open-vocabulary hypothesis-written memory (HWM), a grounded entity store in the shared text-audio embedding space of a frozen speech-LLM recognizer. HWM writes entities from its own ASR hypotheses as soft tokens; a lightweight retrieval head queries the store with projected audio and injects matching entries to guide decoding. No preknown vocabulary or ground truth is needed, and one mechanism serves both batch and chunk-streaming inference. Because retrieval is keyed by sound, memory adapts the frozen recognizer to the call's vocabulary, with acoustic queries offering suggestive tolerance to spoken variation. On TRADE, HWM achieves lower WER point estimates than the no-context floor in every evaluated cell (p < 0.001 under conversation- or recording-level paired bootstrap across Fisher, AgentCalls, and 15 unseen TEDLIUM talks), yielding 13.1-14.6% relative WER reduction (WERR) in batch and 27.0-29.0% WERR over the streaming floor (recovering 76-84% of the chunking penalty vs. the offline floor) on Fisher, 4.3-6.0% WERR on AgentCalls, and 12.7% batch / 14.6% streaming WERR on clean TEDLIUM. On public frozen Canary-Qwen-2.5B, HWM achieves lower point-estimate WER in all eight evaluated cells (significant in six), retaining roughly half of the read gain on AgentCalls. When one side of a conversation is known, as with a voice agent's turns, a co-trained text adaptor adds further gains.",
@@ -1639,7 +2724,7 @@
       "title": "Hierarchical Policy Learning for Dexterous Manipulation: Status and Future",
       "titleZh": "Hierarchical Policy Learning for Dexterous Manipulation: Status and Future",
       "topic": "foundation",
-      "updatedAt": "2026-12-15T18:01:01Z"
+      "updatedAt": "2026-12-17T08:32:07Z"
     },
     {
       "abstract": "Instruction-based video editing requires executing the desired transformation while preserving the underlying content, structure, and motion of the source video. However, existing evaluation and reward signals struggle to distinguish intended edits from unintended changes. Vision-language models often overlook subtle spatial and temporal distortions, while pixel-based metrics penalize legitimate appearance transformations. To address these limitations, we introduce IDEdit, a task-aware, 4D-informed preservation score that explicitly evaluates regional appearance preservation and spatiotemporal structural consistency. By leveraging spatial masking, monocular depth estimation, and optical flow, IDEdit provides preservation signals that remain reliable under substantial appearance transformations. Moreover, beyond evaluation, we leverage these signals to improve video editing through preservation-guided data curation and reinforcement fine-tuning (RFT), where our 4D preservation score serves as a reward alongside instruction-following feedback. Across roughly 2,000 edited videos, IDEdit achieves the highest preservation failure detection AUROC among automatic metrics (0.835 overall), while showing stronger alignment with human preservation judgments across local and global edits. At the same training budget of 200K video pairs, filtering with IDEdit raises Kiwi-Edit's FiVE-Bench editing accuracy from 42.4% to 58.2% and reduces perceptual error in unedited regions. As an RFT reward, IDEdit nearly halves structure distance relative to base Kiwi-Edit (85.48 to 43.57). Human evaluators also favor the resulting edits for preservation, with a net preference margin of 35.8 percentage points over the base model.",
@@ -3331,7 +4416,7 @@
       "title": "EgoHOIR: A Benchmark for Hand-Object Interaction Recovery from Egocentric Video",
       "titleZh": "EgoHOIR: A Benchmark for Hand-Object Interaction Recovery from Egocentric Video",
       "topic": "foundation",
-      "updatedAt": "2026-12-13T15:19:52Z"
+      "updatedAt": "2026-12-17T14:13:18Z"
     },
     {
       "abstract": "As AI agents increasingly support users in everyday tasks with legal implications, such as tax filing and estate planning, there is a growing need to capture legal requirements that apply to users' specific circumstances. Existing work on legal requirements engineering has focused primarily on statutory law, such as the GDPR. Case law remains comparatively underexplored, in part because judicial decisions are difficult to operationalize as requirements. Yet case law is where general legal principles are applied to specific factual contexts, and it can therefore inform which requirements apply to a particular user and situation. To address this gap, we propose SORCERER, a systematic methodology for deriving contextual legal requirements from case law in common-law jurisdictions. SORCERER combines precedent-aware case selection, expert annotation grounded in case-briefing practice, and LLM-assisted extraction of legal issues, rules, and the material facts to which courts applied them. It produces expert-validated reference data and a larger, automatically extracted knowledge base. We instantiated SORCERER for Ontario estate-planning case law. In this instantiation, expert validation of extractions from 22 decisions yielded ground truth of 295 rules and 452 facts, and the refined extraction process built a knowledge base from 220 decisions. Used as the knowledge layer of a retrieval-augmented legal assistant, the extracted requirements led an LLM-as-a-judge to prefer the assistant's answers for legal accuracy over those of the same model without retrieval in 73.5% and 91.1% of decisive comparisons for questions about indexed decisions, and in 68.2% and 70.5% for questions about held-out decisions (Gemma 4 E4B and Claude Sonnet 4.6, respectively).",
@@ -3922,7 +5007,7 @@
       "title": "ToothFairy-VQA: Ontology-Driven Visual Question Answering on 3D Maxillofacial CBCT",
       "titleZh": "ToothFairy-VQA: Ontology-Driven Visual Question Answering on 3D Maxillofacial CBCT",
       "topic": "foundation",
-      "updatedAt": "2026-12-12T16:44:28Z"
+      "updatedAt": "2026-12-17T17:32:07Z"
     },
     {
       "abstract": "Multilingual neural machine translation models such as NLLB-200 support Sindhi, but their training data are dominated by formal and web-crawled text, limiting their ability to translate conversational and dialogue-oriented Sindhi. To the best of our knowledge, no publicly available conversational Sindhi-English parallel corpus has been developed specifically for this setting. We address this gap by constructing a conversational Sindhi-English parallel corpus from 142 printed Sindhi books, comprising novels and short stories. The corpus construction pipeline combines image preprocessing, Tesseract-based OCR, rule-based dialogue filtering, and large language model (LLM)-assisted correction, translation, and contextual labelling. The resulting corpus contains 35{,}411 sentence pairs distributed across ten context categories. We further adapt the 1.3B-parameter NLLB-200 model using low-rank adaptation (LoRA) on a single NVIDIA T4 GPU. Before training, we perform Unicode normalization to correct visually confusable characters and rebalance the training data across context categories. On a held-out conversational test set, the adapted model achieves a SacreBLEU score of 53.90, compared with 26.74 for the unadapted NLLB-200 model, representing an absolute improvement of 27.16 BLEU points. Qualitative analysis further shows that adaptation reduces the generation of hallucinated and archaic English observed for idiomatic Sindhi inputs. We release the corpus and adapted model weights and discuss the limitations of the proposed resource and approach.",
