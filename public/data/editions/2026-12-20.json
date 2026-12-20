@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-20",
+  "generatedAt": "2026-12-20T07:04:04Z",
+  "headline": "今日未发现新增的高相关论文",
+  "papers": [],
+  "searchWindow": "arXiv 检索范围为 2026-12-14 至 2026-12-20，按论文编号合并版本。",
+  "selection": {
+    "candidates": 110,
+    "limit": 18,
+    "windowDays": 7
+  },
+  "summary": "已完成检索，本期没有达到推荐标准的新论文。可以到全部论文库按研究方向查找。"
+}

@@ -1,6 +1,11 @@
 {
   "archive": [
     {
+      "date": "2026-12-20",
+      "headline": "今日未发现新增的高相关论文",
+      "paper_count": 0
+    },
+    {
       "date": "2026-12-19",
       "headline": "今日未发现新增的高相关论文",
       "paper_count": 0
@@ -37,13 +42,13 @@
     }
   ],
   "edition": {
-    "date": "2026-12-19",
-    "generatedAt": "2026-12-19T04:54:05Z",
+    "date": "2026-12-20",
+    "generatedAt": "2026-12-20T07:04:04Z",
     "headline": "今日未发现新增的高相关论文",
     "papers": [],
-    "searchWindow": "arXiv 检索范围为 2026-12-13 至 2026-12-19，按论文编号合并版本。",
+    "searchWindow": "arXiv 检索范围为 2026-12-14 至 2026-12-20，按论文编号合并版本。",
     "selection": {
-      "candidates": 123,
+      "candidates": 110,
       "limit": 18,
       "windowDays": 7
     },
