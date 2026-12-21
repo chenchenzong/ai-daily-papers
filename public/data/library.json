@@ -1,6 +1,1309 @@
 {
-  "generatedAt": "2026-12-20T07:04:04Z",
+  "generatedAt": "2026-12-21T05:14:16Z",
   "papers": [
+    {
+      "abstract": "Rapidly detecting forest disturbances and identifying their causes is essential for timely and appropriate intervention. However, the scarcity of expert annotations limits the development and evaluation of models capable of performing both tasks. We introduce ODADi, the first open benchmark for joint online detection and attribution of forest disturbances, assembling 5.0M Sentinel-1 and 1.5M Sentinel-2 images into expert-annotated, multi-year time series monitoring 3777 sites across Europe for six disturbance classes. This spatio-temporal task also provides a challenging and practical testbed for geospatial foundation models (GFMs), allowing us to assess their pretrained representations through both learned and nonparametric probes. We further propose a simple recurrent monitoring pipeline that processes satellite images as they arrive and issues attributed disturbance alerts. Our best models outperform all tested baselines, detecting disturbances earlier and more accurately than near real-time detectors while also identifying their causes. The data, including exact coordinates, code, and model weights, will be available at https://embed2scale.github.io/odadi",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Yohann Perron",
+        "Damien Robert",
+        "Jonas Viehweger",
+        "Manuela Hirschmugl",
+        "Loic Landrieu",
+        "Jan Dirk Wegner"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.29827",
+      "paperUrl": "https://arxiv.org/abs/2612.29827",
+      "pdfUrl": "https://arxiv.org/pdf/2612.29827",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.29827"
+      ],
+      "summary": "Rapidly detecting forest disturbances and identifying their causes is essential for timely and appropriate intervention. However, the scarcity of expert annotations limits the development and evaluation of models capable of performing both tasks. We introduce ODADi, the first open benchmark for joint online detection and attribution of forest disturbances, assembling 5.0M Sentinel-1 and 1.5M Sentinel-2 images into expert-annotated, multi-year time series monitoring 3777 sites across Europe for six disturbance classes. This spatio-temporal task also provides a challenging and practical testbed for geospatial foundation models (GFMs), allowing us to assess their pretrained representations through both learned and nonparametric probes. We further propose a simple recurrent monitoring pipeline that processes satellite images as they arrive and issues attributed disturbance alerts. Our best models outperform all tested baselines, detecting disturbances earlier and more accurately than near real-time detectors while also identifying their causes. The data, including exact coordinates, code, and model weights, will be available at https://embed2scale.github.io/odadi",
+      "tags": [
+        "annotation"
+      ],
+      "title": "ODADi: Online Detection and Attribution of Forest Disturbances",
+      "titleZh": "ODADi: Online Detection and Attribution of Forest Disturbances",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T00:41:03Z"
+    },
+    {
+      "abstract": "Large language models (LLMs) are increasingly used to build materials databases from the literature, often testing extracted records against physical rules and asking the model to repair failures. We tested this safeguard on 15,139 device records from 1,785 open-access perovskite solar cell articles. Deterministic rules flagged 462 records (3.05%). An inverse-probability-weighted audit of a stratified 100-paper gold set showed that 71.56% (95% CI 56.31-85.46%) of flagged records faithfully reproduce source-article inconsistencies, whereas 44.74% (33.41-56.30%) of unflagged records carry silent errors, mostly scope over-extractions invisible to single-record rules. Under forced repair, arm-blind dual adjudication classified 91.28% of GPT outputs (272/298) and 85.33% of Qwen outputs (128/150) as constraint-satisfying fabrication: values changed to pass the current-voltage identity while contradicting the source, even for mismatches of at most 2%. Adding only an abstention option left 17.11-40.27% fabrication; a provenance-grounded prompt that also forbids back-calculation lowered it to 0.00% and 0.67% (Holm-adjusted McNemar p = 7.91e-82 and 2.35e-38). A zero-token provenance gate removed the remaining case but recovered fewer injected errors (56% versus 100%), and a sign and unit normalizer before the gate restored 7.05% and 8.00% correct repairs without fabrication. Neither dropping nor repairing flagged records consistently changed gradient-boosted efficiency prediction (535 clean test devices; change in RMSE -0.085 to +0.206 percentage points); injected label noise degraded it consistently only when at least 25% of training targets were corrupted. Physics checks are useful provenance alarms, but they should trigger abstention, not repair.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Hong Cuong Nguyen",
+        "Dinh Long Do"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.29853",
+      "paperUrl": "https://arxiv.org/abs/2612.29853",
+      "pdfUrl": "https://arxiv.org/pdf/2612.29853",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为噪声与弱监督。匹配词包括label noise。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.29853"
+      ],
+      "summary": "Large language models (LLMs) are increasingly used to build materials databases from the literature, often testing extracted records against physical rules and asking the model to repair failures. We tested this safeguard on 15,139 device records from 1,785 open-access perovskite solar cell articles. Deterministic rules flagged 462 records (3.05%). An inverse-probability-weighted audit of a stratified 100-paper gold set showed that 71.56% (95% CI 56.31-85.46%) of flagged records faithfully reproduce source-article inconsistencies, whereas 44.74% (33.41-56.30%) of unflagged records carry silent errors, mostly scope over-extractions invisible to single-record rules. Under forced repair, arm-blind dual adjudication classified 91.28% of GPT outputs (272/298) and 85.33% of Qwen outputs (128/150) as constraint-satisfying fabrication: values changed to pass the current-voltage identity while contradicting the source, even for mismatches of at most 2%. Adding only an abstention option left 17.11-40.27% fabrication; a provenance-grounded prompt that also forbids back-calculation lowered it to 0.00% and 0.67% (Holm-adjusted McNemar p = 7.91e-82 and 2.35e-38). A zero-token provenance gate removed the remaining case but recovered fewer injected errors (56% versus 100%), and a sign and unit normalizer before the gate restored 7.05% and 8.00% correct repairs without fabrication. Neither dropping nor repairing flagged records consistently changed gradient-boosted efficiency prediction (535 clean test devices; change in RMSE -0.085 to +0.206 percentage points); injected label noise degraded it consistently only when at least 25% of training targets were corrupted. Physics checks are useful provenance alarms, but they should trigger abstention, not repair.",
+      "tags": [
+        "label noise"
+      ],
+      "title": "Physics Checks Expose, but Forced Repair Fabricates: Auditing LLM Extraction of Perovskite Solar Cell Data with a Deterministic Provenance Gate",
+      "titleZh": "Physics Checks Expose, but Forced Repair Fabricates: Auditing LLM Extraction of Perovskite Solar Cell Data with a Deterministic Provenance Gate",
+      "topic": "noise",
+      "updatedAt": "2026-12-18T01:23:18Z"
+    },
+    {
+      "abstract": "Vision foundation models (VFMs) provide transferable representations. However, aerial visible-infrared (VI) perception benefits from jointly modeling the complementary cues present in visible and infrared imagery. Most VFMs are pretrained primarily on RGB data and are not explicitly optimized for such cross-spectral modeling. Pretraining a dedicated aerial VI VFM is constrained by the cost of collecting large numbers of cross-spectrally registered image pairs, while existing VI adapters are typically tied to particular encoders and tasks. We introduce AnyVIA, a 299K-parameter encoder-agnostic adapter that transforms and spatially upsamples frozen VFM features for aerial VI perception. AnyVIA is pretrained once and then reused in frozen form across heterogeneous VFMs and downstream tasks. For each modality, a Raw Guidance Encoder (RGE) derives attention queries and keys solely from the input image, while host features enter only as values. This design decouples AnyVIA's learned weights from the host feature. During pretraining, shared box prompts anchor both modalities to the same objects, while a directional consistency objective aligns refined feature directions with those of frozen host features extracted from corresponding higher-resolution crops. To provide dense supervision for cross-spectral representation learning, we further construct UAVRGBT235K, a pretraining resource for unmanned aerial vehicle (UAV) VI adaptation. It comprises 117{,}668 image pairs and 7.15 million automatically generated instance masks, substantially expanding the object-level annotations available for aerial VI pretraining. Across eight held-out UAV benchmarks spanning five perception tasks, the frozen AnyVIA yields improvements for diverse encoders. These results suggest that AnyVIA offers a scalable and reusable alternative to pretraining a dedicated VFM for aerial VI perception.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "He Yao",
+        "Yujie Lu",
+        "Yisong Liu",
+        "Lingzhu Deng",
+        "Shixi Yao",
+        "Junlong Cheng",
+        "Min Zhu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.29882",
+      "paperUrl": "https://arxiv.org/abs/2612.29882",
+      "pdfUrl": "https://arxiv.org/pdf/2612.29882",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.29882"
+      ],
+      "summary": "Vision foundation models (VFMs) provide transferable representations. However, aerial visible-infrared (VI) perception benefits from jointly modeling the complementary cues present in visible and infrared imagery. Most VFMs are pretrained primarily on RGB data and are not explicitly optimized for such cross-spectral modeling. Pretraining a dedicated aerial VI VFM is constrained by the cost of collecting large numbers of cross-spectrally registered image pairs, while existing VI adapters are typically tied to particular encoders and tasks. We introduce AnyVIA, a 299K-parameter encoder-agnostic adapter that transforms and spatially upsamples frozen VFM features for aerial VI perception. AnyVIA is pretrained once and then reused in frozen form across heterogeneous VFMs and downstream tasks. For each modality, a Raw Guidance Encoder (RGE) derives attention queries and keys solely from the input image, while host features enter only as values. This design decouples AnyVIA's learned weights from the host feature. During pretraining, shared box prompts anchor both modalities to the same objects, while a directional consistency objective aligns refined feature directions with those of frozen host features extracted from corresponding higher-resolution crops. To provide dense supervision for cross-spectral representation learning, we further construct UAVRGBT235K, a pretraining resource for unmanned aerial vehicle (UAV) VI adaptation. It comprises 117{,}668 image pairs and 7.15 million automatically generated instance masks, substantially expanding the object-level annotations available for aerial VI pretraining. Across eight held-out UAV benchmarks spanning five perception tasks, the frozen AnyVIA yields improvements for diverse encoders. These results suggest that AnyVIA offers a scalable and reusable alternative to pretraining a dedicated VFM for aerial VI perception.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "AnyVIA: A Universal Visible-Infrared Adapter for UAV Perception",
+      "titleZh": "AnyVIA: A Universal Visible-Infrared Adapter for UAV Perception",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T02:12:33Z",
+      "venue": {
+        "evidence": "arxiv-comment",
+        "name": "ICLR",
+        "rank": "CCF A",
+        "rankUrl": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+        "status": "accepted",
+        "url": "https://arxiv.org/abs/2612.29882",
+        "year": 2027
+      }
+    },
+    {
+      "abstract": "4D radar is attractive for robust perception under adverse weather and lighting, particularly when radar-only inference is required. Yet learning per-point semantics is difficult because radar point clouds are sparse and noisy, while annotations are scarce. Synchronized camera images provide dense training-time supervision without requiring vision at inference, motivating the transfer of vision foundation model representations to radar. However, we show that direct point-to-pixel distillation fails to outperform training from scratch, even when pre-training is scaled across multiple datasets. The key challenge is geometric inconsistency: a projected radar return may not correspond to the image region depicting the same physical surface, resulting in unreliable visual supervision. We present ViRaD, the first framework to distil a vision foundation model into 4D radar at per-point granularity. ViRaD combines a point-preserving sparse radar backbone with a geometric consistency filter that uses monocular metric depth to reject unreliable radar-image correspondences during pre-training. Across View-of-Delft and MAN TruckScenes datasets, ViRaD consistently improves radar-only semantic segmentation and exceeds fully supervised baselines while using only half of the labelled data.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Samuel Harding",
+        "Abdelwahed Khamis",
+        "Sagun Singh Shrestha",
+        "Saimunur Rahman",
+        "Peyman Moghadam"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.29900",
+      "paperUrl": "https://arxiv.org/abs/2612.29900",
+      "pdfUrl": "https://arxiv.org/pdf/2612.29900",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.29900"
+      ],
+      "summary": "4D radar is attractive for robust perception under adverse weather and lighting, particularly when radar-only inference is required. Yet learning per-point semantics is difficult because radar point clouds are sparse and noisy, while annotations are scarce. Synchronized camera images provide dense training-time supervision without requiring vision at inference, motivating the transfer of vision foundation model representations to radar. However, we show that direct point-to-pixel distillation fails to outperform training from scratch, even when pre-training is scaled across multiple datasets. The key challenge is geometric inconsistency: a projected radar return may not correspond to the image region depicting the same physical surface, resulting in unreliable visual supervision. We present ViRaD, the first framework to distil a vision foundation model into 4D radar at per-point granularity. ViRaD combines a point-preserving sparse radar backbone with a geometric consistency filter that uses monocular metric depth to reject unreliable radar-image correspondences during pre-training. Across View-of-Delft and MAN TruckScenes datasets, ViRaD consistently improves radar-only semantic segmentation and exceeds fully supervised baselines while using only half of the labelled data.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "ViRaD: Learning 4D Radar Semantics from Vision Foundation Model with Geometric Consistency",
+      "titleZh": "ViRaD: Learning 4D Radar Semantics from Vision Foundation Model with Geometric Consistency",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T02:26:24Z"
+    },
+    {
+      "abstract": "A label that substantially improves a probability estimate may leave the preferred action unchanged. How should a Bayesian active learner value a smaller improvement that changes the decision? We introduce DUSAL for classification with a finite set of actions and a specified utility for each action and outcome. DUSAL-Hard adds normalized Bayes value to the potential of a strictly proper score. The resulting score penalizes misreported probabilities in expectation by the sum of predictive divergence and scaled decision regret. Within the stated convex class, this identity determines the augmentation up to affine terms. Under exact Bayesian updating, the value of a label separates into expected predictive improvement and the expected value of acting on the new information. DUSAL-Soft can also distinguish updates that leave the preferred action unchanged. In controlled finite models, these mechanisms reduce decision regret and expose a trade-off with probability accuracy. On five public medical classification tasks, utility changes which labels are selected. Neither variant shows a cost reduction over the matched predictive rule, BEMPS, that survives Holm correction. Diversifying batches reduces cost for both Hard and BEMPS on three of four tasks. One of these tasks involves text, and its reconstructed split contains duplicate sentences across training and test sets. The results distinguish changes in label selection from improvements in decisions.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-18T02:48:23Z",
+      "authors": [
+        "Lan Du",
+        "Xiangwen Yang",
+        "Jianping Gou",
+        "Gang Liu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.29920",
+      "paperUrl": "https://arxiv.org/abs/2612.29920",
+      "pdfUrl": "https://arxiv.org/pdf/2612.29920",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "原文中归一化贝叶斯值的计算公式是什么，如何与严格适当评分相加得到最终分数？",
+      "relevance": "可在相同标注预算下，将 DUSAL‑Hard 与 BEMPS 对比，评估决策后悔与成本的差异。",
+      "score": 6.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.29920"
+      ],
+      "summary": "作者提出决策感知贝叶斯主动学习 DUSAL，利用归一化贝叶斯值在严格适当评分上加权预测散度与决策后悔，区分会改动首选动作的标签。受控模型实验表明可降低决策后悔并出现概率准确性与后悔的权衡；在五个医学分类任务上，效用函数改变标签选择，但经 Holm 校正后未显著降低成本，批次多样化在三任务上降低成本。",
+      "tags": [
+        "主动学习",
+        "贝叶斯方法",
+        "决策感知",
+        "严格适当评分",
+        "医疗分类"
+      ],
+      "title": "Decision-Aware Bayesian Active Learning with Strictly Proper Scores",
+      "titleZh": "决策感知贝叶斯主动学习（DUSAL）",
+      "topic": "active",
+      "updatedAt": "2026-12-18T02:48:23Z"
+    },
+    {
+      "abstract": "Cyber-threat-intelligence teams triaging newly disclosed CVEs need to separate remote code execution (RCE), server-side request forgery (SSRF) and XML external entity (XXE) disclosures, the three classes most commonly chained into cloud credential theft. Large language models are increasingly proposed as the classifier for this step. But LLM evaluations skip two things a deployed pipeline actually needs. The first is a lexical baseline and the second is a signal that tells an operator when to escalate. Self-reported model confidence is uncalibrated and model-dependent, and prompt whitespace alone can move accuracy. To solve these problems we propose (i) a cascade that invokes the LLM only when the regex does not name the class in the description, reaching 0.963 accuracy on a 1,446-CVE pool while sending only 7.3% of entries to the model, which beats keyword-only and LLM-on-everything at a very low inference cost; (ii) an auditable codebook-based annotation method that replaces free-form classification with constrained rule application; and (iii) a head-to-head comparison of three selective-prediction signals, finding that label agreement across runs is the best-calibrated escalation signal.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Kazi Samin Mubasshir",
+        "Stanislava Soro",
+        "Yi Fan"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.29935",
+      "paperUrl": "https://arxiv.org/abs/2612.29935",
+      "pdfUrl": "https://arxiv.org/pdf/2612.29935",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.29935"
+      ],
+      "summary": "Cyber-threat-intelligence teams triaging newly disclosed CVEs need to separate remote code execution (RCE), server-side request forgery (SSRF) and XML external entity (XXE) disclosures, the three classes most commonly chained into cloud credential theft. Large language models are increasingly proposed as the classifier for this step. But LLM evaluations skip two things a deployed pipeline actually needs. The first is a lexical baseline and the second is a signal that tells an operator when to escalate. Self-reported model confidence is uncalibrated and model-dependent, and prompt whitespace alone can move accuracy. To solve these problems we propose (i) a cascade that invokes the LLM only when the regex does not name the class in the description, reaching 0.963 accuracy on a 1,446-CVE pool while sending only 7.3% of entries to the model, which beats keyword-only and LLM-on-everything at a very low inference cost; (ii) an auditable codebook-based annotation method that replaces free-form classification with constrained rule application; and (iii) a head-to-head comparison of three selective-prediction signals, finding that label agreement across runs is the best-calibrated escalation signal.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Does the LLM Earn Its Place? Benchmark Validity and a Deployable Cascade for LLM-Based CVE Triage",
+      "titleZh": "Does the LLM Earn Its Place? Benchmark Validity and a Deployable Cascade for LLM-Based CVE Triage",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T03:00:23Z"
+    },
+    {
+      "abstract": "Large language models (LLMs) have recently emerged as a promising approach for automatic grading (AG) due to their strong instruction-following and reasoning abilities. Recent work has explored automatic rubric optimization using labeled student responses to address rubric quality issues. However, its effectiveness is often limited by the scarcity of annotations. In this work, we propose a new optimization paradigm, RODS, which leverages the generative capabilities of LLMs to synthesize responses as supplementary data, enabling existing rubric optimization methods to perform robustly under limited-label settings. To mitigate noise in synthetic labels, we design a consistency-based optimization mechanism. We further introduce a generative adversarial-based quality control (GAQC) module to improve the fidelity of synthetic samples, reducing distribution shift and enhancing alignment with real student responses. In addition, we integrate both synthetic and scarce human-labeled data within an iterative optimization framework, ensuring that the optimization process remains grounded in improving grading performance on real responses. Experiments on multiple AG datasets demonstrate that RODS consistently improves rubric quality and grading accuracy, highlighting its effectiveness and practical potential for real-world LLM-based AG scenarios.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Hang Li",
+        "Kaiqi Yang",
+        "Yucheng Chu",
+        "Yue Xing",
+        "Hui Liu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.29950",
+      "paperUrl": "https://arxiv.org/abs/2612.29950",
+      "pdfUrl": "https://arxiv.org/pdf/2612.29950",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.29950"
+      ],
+      "summary": "Large language models (LLMs) have recently emerged as a promising approach for automatic grading (AG) due to their strong instruction-following and reasoning abilities. Recent work has explored automatic rubric optimization using labeled student responses to address rubric quality issues. However, its effectiveness is often limited by the scarcity of annotations. In this work, we propose a new optimization paradigm, RODS, which leverages the generative capabilities of LLMs to synthesize responses as supplementary data, enabling existing rubric optimization methods to perform robustly under limited-label settings. To mitigate noise in synthetic labels, we design a consistency-based optimization mechanism. We further introduce a generative adversarial-based quality control (GAQC) module to improve the fidelity of synthetic samples, reducing distribution shift and enhancing alignment with real student responses. In addition, we integrate both synthetic and scarce human-labeled data within an iterative optimization framework, ensuring that the optimization process remains grounded in improving grading performance on real responses. Experiments on multiple AG datasets demonstrate that RODS consistently improves rubric quality and grading accuracy, highlighting its effectiveness and practical potential for real-world LLM-based AG scenarios.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Rubric Optimization for LLM-Based Automated Grading with Data Synthesis",
+      "titleZh": "Rubric Optimization for LLM-Based Automated Grading with Data Synthesis",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T03:13:13Z",
+      "venue": {
+        "evidence": "arxiv-comment",
+        "name": "ICLR",
+        "rank": "CCF A",
+        "rankUrl": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+        "status": "accepted",
+        "url": "https://arxiv.org/abs/2612.29950",
+        "year": 2027
+      }
+    },
+    {
+      "abstract": "Retrieval-augmented generation (RAG) has recently been introduced to enhance the reasoning ability of vision-language models (VLMs) for autonomous driving (AD) by incorporating external driving knowledge. However, existing RAG-based AD systems typically perform retrieval indiscriminately, assuming that external knowledge is always beneficial. This assumption does not always hold. RAG can be redundant in simple scenarios and may even introduce misleading information when retrieval is imperfect, leading to extra latency and hallucinated reasoning. To address this limitation, we propose ARDrive, a RAG-aware driving framework that formulates retrieval usage as a learnable, context-dependent decision rather than a fixed inference procedure. ARDrive introduces a learnable [RAG] token as a dynamic retrieval gate and trains it through a two-stage RAG-aware pipeline. First, supervised fine-tuning (SFT) establishes initial retrieval awareness using performance-gain-driven pseudo labels generated by comparing RAG and No-RAG reasoning outcomes with an LLM-based semantic scorer. Second, RAG-aware reinforcement learning (RL) further refines the retrieval policy by directly optimizing the trade-off between reasoning accuracy and retrieval cost. Experiments on public AD benchmarks show that ARDrive reduces reasoning latency by 14% and RAG activation by 34%, while improving driving reasoning performance over conventional always-RAG baselines.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Xiaohan Zhang",
+        "Qihao Peng",
+        "Lun Luo",
+        "Wangping Xu",
+        "Mingxia Chen",
+        "Maochun Luo",
+        "Lizhe Liu",
+        "Si-Yuan Cao"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": true,
+      "id": "arxiv-2612.29987",
+      "paperUrl": "https://arxiv.org/abs/2612.29987",
+      "pdfUrl": "https://arxiv.org/pdf/2612.29987",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括pseudo-label。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.29987"
+      ],
+      "summary": "Retrieval-augmented generation (RAG) has recently been introduced to enhance the reasoning ability of vision-language models (VLMs) for autonomous driving (AD) by incorporating external driving knowledge. However, existing RAG-based AD systems typically perform retrieval indiscriminately, assuming that external knowledge is always beneficial. This assumption does not always hold. RAG can be redundant in simple scenarios and may even introduce misleading information when retrieval is imperfect, leading to extra latency and hallucinated reasoning. To address this limitation, we propose ARDrive, a RAG-aware driving framework that formulates retrieval usage as a learnable, context-dependent decision rather than a fixed inference procedure. ARDrive introduces a learnable [RAG] token as a dynamic retrieval gate and trains it through a two-stage RAG-aware pipeline. First, supervised fine-tuning (SFT) establishes initial retrieval awareness using performance-gain-driven pseudo labels generated by comparing RAG and No-RAG reasoning outcomes with an LLM-based semantic scorer. Second, RAG-aware reinforcement learning (RL) further refines the retrieval policy by directly optimizing the trade-off between reasoning accuracy and retrieval cost. Experiments on public AD benchmarks show that ARDrive reduces reasoning latency by 14% and RAG activation by 34%, while improving driving reasoning performance over conventional always-RAG baselines.",
+      "tags": [
+        "pseudo-label"
+      ],
+      "title": "ARDrive: Adaptive Retrieval-Augmented Generation for Autonomous Driving",
+      "titleZh": "ARDrive: Adaptive Retrieval-Augmented Generation for Autonomous Driving",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T03:47:33Z"
+    },
+    {
+      "abstract": "Tiny Object Detection (TOD) continues to struggle on standard benchmarks and in practice, this issue is exacerbated by the high cost and labor of annotating tiny targets. Active Learning (AL) can mitigate this labeling burden, but current methods falter in TOD because standard uncertainty metrics inspect only detected predictions, ignoring pervasive false negatives. To surface these false negatives, we probe the model's feature representations in the frequency domain. We observe that after deep convolutional encoding, the discriminative information of tiny objects is concentrated predominantly in the low-to-mid frequency band, while high-frequency components contain a greater proportion of aliased residuals. Based on this insight, we propose SALT (Spectral perturbation based Active Learning for Tiny Object Detection), which applies adaptive low-pass filtering to the feature map and compares predictions before and after filtering, revealing missed detections that emerge and fragile detections that collapse. These discrepancy signals reveal where the model's tiny-object representations are underrepresented, prioritizing those samples for annotation to maximize detection performance. SALT outperforms existing AL methods in nearly all settings across four TOD benchmarks and three detector architectures. Using 25% of the training images, SALT even performs better than models trained on complete labeled data, specifically on RareSpot with YOLOv5, as well as on VisDrone with Faster R-CNN in terms of AP50 and FCOS in terms of AP.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-18T04:04:54Z",
+      "authors": [
+        "Shreyangshu Bera",
+        "Md Shazid Islam",
+        "Saketh Bachu",
+        "B. S. Manjunath",
+        "Amit Roy-Chowdhury"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.29998",
+      "paperUrl": "https://arxiv.org/abs/2612.29998",
+      "pdfUrl": "https://arxiv.org/pdf/2612.29998",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "低通滤波的频率阈值是如何根据特征图自适应确定的？",
+      "relevance": "在 25% 标注预算下，对比 SALT 与基于置信度的不确定性采样，在 VisDrone 上评估检测 AP50 的提升。",
+      "score": 8.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.29998"
+      ],
+      "summary": "该工作指出传统主动学习仅依据检测结果的不确定性，难以捕捉 Tiny Object Detection 中大量漏检。作者通过频域分析发现，深层特征中小目标信息集中于低至中频，而高频主要是别名噪声。基于此提出 SALT，在特征图上自适应低通滤波，比较滤波前后预测，利用出现的新检测和消失的脆弱检测作为差异信号进行样本优先标注。实验在四个小目标数据集和三种检测器上，使用 25% 标注比例即可在 RareSpot‑YOLOv5、VisDrone‑Faster R‑CNN、FCOS 等指标上超越全标注基线，并普遍优于现有主动学习方法。",
+      "tags": [
+        "主动学习",
+        "小目标检测",
+        "谱分析",
+        "低通滤波",
+        "样本选择"
+      ],
+      "title": "Spectral Perturbation based Active Learning for Tiny Object Detection",
+      "titleZh": "基于谱扰动的 Tiny Object Detection 主动学习方法 SALT",
+      "topic": "active",
+      "updatedAt": "2026-12-18T04:04:54Z",
+      "venue": {
+        "evidence": "arxiv-comment",
+        "name": "AAAI",
+        "rank": "CCF A",
+        "rankUrl": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+        "status": "accepted",
+        "url": "https://arxiv.org/abs/2612.29998",
+        "year": 2027
+      }
+    },
+    {
+      "abstract": "LLMs' capabilities for emergency warning translation and their evaluation remain understudied. We annotate translations of CrisiText dataset samples using MQM, identify common error categories, and meta-evaluate LLM-based metrics. We show that despite their high-quality translations, LLMs still struggle with emergency-critical information. We also show that while LLM-as-a-judge correlates best with humans, the correlation remains moderate for judging individual translations. Our work highlights opportunities to improve LLM-based machine translation of emergency warnings.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Kemal Kurniawan",
+        "Hassan Ali",
+        "Ali Almutairi",
+        "Ghadir Alselwi",
+        "Umar Farooq",
+        "Yongwei Guo",
+        "David Y. Liu",
+        "Duke Nguyen"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": true,
+      "id": "arxiv-2612.30044",
+      "paperUrl": "https://arxiv.org/abs/2612.30044",
+      "pdfUrl": "https://arxiv.org/pdf/2612.30044",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation、llm as a judge。",
+      "score": 7.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.30044"
+      ],
+      "summary": "LLMs' capabilities for emergency warning translation and their evaluation remain understudied. We annotate translations of CrisiText dataset samples using MQM, identify common error categories, and meta-evaluate LLM-based metrics. We show that despite their high-quality translations, LLMs still struggle with emergency-critical information. We also show that while LLM-as-a-judge correlates best with humans, the correlation remains moderate for judging individual translations. Our work highlights opportunities to improve LLM-based machine translation of emergency warnings.",
+      "tags": [
+        "annotation",
+        "llm as a judge"
+      ],
+      "title": "How Well Can LLMs Translate Emergency Warnings? An Evaluation of Translation Quality Using Human Error Annotations",
+      "titleZh": "How Well Can LLMs Translate Emergency Warnings? An Evaluation of Translation Quality Using Human Error Annotations",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T04:58:19Z"
+    },
+    {
+      "abstract": "Conformal prediction is commonly used to construct uncertainty sets for contextual robust optimization. However, residual-based calibration can enlarge these sets in response to prediction errors that do not affect the optimal decision, inducing unnecessary conservatism. This motivates calibrating the regret of the nominal decision directly. However, we show that, under regularity conditions, minimizing worst-case regret over the resulting regret set uniquely recovers the nominal decision, so robust optimization leaves the decision unchanged. We address this limitation using reflected Fenchel-Young (FY) conformal scores for convex optimization with linear objective uncertainty. The score provides a richer characterization of decision performance, admitting an exact decomposition into nominal regret, the suboptimality of the hindsight optimizer under the prediction, and a reflected stability gap. Split conformal calibration gives finite-sample marginal guarantees. We further characterize when the calibrated set improves worst-case regret and develop a master--pricing algorithm with optimality certificates. Experiments confirm the predicted self-centering phenomenon and show that reflected FY refinement improves decision quality over residual-based robust baselines in portfolio and real-data solar-grid allocation problems.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-18T05:18:53Z",
+      "authors": [
+        "Lingjie Zhao",
+        "Hansheng Jiang",
+        "Wei Qi"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.30058",
+      "paperUrl": "https://arxiv.org/abs/2612.30058",
+      "pdfUrl": "https://arxiv.org/pdf/2612.30058",
+      "priority": "explore",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "论文中分割共形校准的实现细节以及对有限样本边际保证的具体假设是什么？",
+      "relevance": "在鲁棒训练实验中，可将反射 FY 校准与残差基鲁棒基线对比，评估其在相同标注预算下的最坏后悔改进。",
+      "score": 8.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.30058"
+      ],
+      "summary": "该工作指出传统基于残差的共形校准会因与最优决策无关的预测误差而导致不必要的保守性，因而提出直接校准名义决策的后悔。作者证明在正则条件下，最小化最坏后悔的集合仍恢复原决策，故需更丰富的评分——反射 Fenchel‑Young (FY) 共形分数。该分数可分解为名义后悔、预测下的后视优化次优性和反射稳定性差距，并通过分割共形提供有限样本边际保证。实验在投资组合和真实太阳能电网分配任务上显示，与残差基鲁棒基线相比，反射 FY 校准显著降低最坏后悔并提升决策质量。",
+      "tags": [
+        "共形预测",
+        "鲁棒优化",
+        "决策感知",
+        "投资组合",
+        "太阳能电网"
+      ],
+      "title": "Reflected Fenchel-Young Conformal Calibration for Decision-Aware Contextual Robust Optimization",
+      "titleZh": "Reflected Fenchel-Young 共形校准用于决策感知上下文鲁棒优化",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-18T05:18:53Z"
+    },
+    {
+      "abstract": "Edge cases that induce driving policy failures in simulation can reveal what a policy needs to learn, but often do not provide the expert demonstrations needed to facilitate learning. Common approaches acquire these demonstrations either through reinforcement learning, which requires expensive per-scenario training, or human annotation, which is costly to scale. We instead propose to use the world knowledge and reasoning of frontier models to fill this gap: an agentic driving harness built on top of a multimodal foundation model which serves as a general-purpose solver for challenging scenarios that lack expert trajectories. Our framework, DriveTutor, equips a frontier model with generalized driving skills to reason about difficult situations and execute trajectories in closed-loop simulation. As frontier models are too costly to run onboard, we distill these trajectories and the agent's accompanying reasoning into a compact vision-language-action model that runs without the agent at inference. The DriveTutor harness enables Claude Opus 5.5 to improve from 15.8% to 65.3% completion rate on a held-out subset of HUGSIM, and from 27.9 to 69.0 in HD-Score, when compared against a naive baseline harness. Fine-tuning ReCogDrive on DriveTutor's expert trajectories and reasoning captions yields 51.2 HD-Score, versus 18.2 when fine-tuning on logged human driving. DriveTutor thus offers a scalable path from identifying rare failures to generating the demonstrations needed to learn from them. We will publicly release all code and models to support further research.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Rodrigue de Schaetzen",
+        "Adam Sigal",
+        "Xingcheng Zhou",
+        "Dmitriy Rivkin",
+        "Edoardo Palladin",
+        "Roger Girgis",
+        "Luke Rowe",
+        "Liam Paull"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": true,
+      "id": "arxiv-2612.30158",
+      "paperUrl": "https://arxiv.org/abs/2612.30158",
+      "pdfUrl": "https://arxiv.org/pdf/2612.30158",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.30158"
+      ],
+      "summary": "Edge cases that induce driving policy failures in simulation can reveal what a policy needs to learn, but often do not provide the expert demonstrations needed to facilitate learning. Common approaches acquire these demonstrations either through reinforcement learning, which requires expensive per-scenario training, or human annotation, which is costly to scale. We instead propose to use the world knowledge and reasoning of frontier models to fill this gap: an agentic driving harness built on top of a multimodal foundation model which serves as a general-purpose solver for challenging scenarios that lack expert trajectories. Our framework, DriveTutor, equips a frontier model with generalized driving skills to reason about difficult situations and execute trajectories in closed-loop simulation. As frontier models are too costly to run onboard, we distill these trajectories and the agent's accompanying reasoning into a compact vision-language-action model that runs without the agent at inference. The DriveTutor harness enables Claude Opus 5.5 to improve from 15.8% to 65.3% completion rate on a held-out subset of HUGSIM, and from 27.9 to 69.0 in HD-Score, when compared against a naive baseline harness. Fine-tuning ReCogDrive on DriveTutor's expert trajectories and reasoning captions yields 51.2 HD-Score, versus 18.2 when fine-tuning on logged human driving. DriveTutor thus offers a scalable path from identifying rare failures to generating the demonstrations needed to learn from them. We will publicly release all code and models to support further research.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Harnessing Frontier Models for Closed-Loop Driving",
+      "titleZh": "Harnessing Frontier Models for Closed-Loop Driving",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T06:47:07Z"
+    },
+    {
+      "abstract": "As multimodal large language models are increasingly used, confidence estimates are becoming central to assessing the reliability of their predictions. Existing calibration objectives, however, primarily ask whether an answer is likely to be correct, without revealing which visual evidence warrants that confidence. This limitation arises because binary correctness assigns the same calibration target to predictions with different evidential bases, allowing confidence to be statistically calibrated while remaining visually untraceable. We introduce \\textsc{TraceConf}, a post-training approach that jointly generates declared visual evidence, an answer, and a confidence choice. \\textsc{TraceConf} counterfactually assesses the necessity and sufficiency of the declared regions by removing and isolating them. The resulting evidence gate rewards evidence-grounded response generation and weights a local proper confidence loss, while the confidence-choice token is excluded from the shared sequence-level GRPO advantage to prevent response-level rewards from misassigning credit to confidence. Because the gate is determined before the confidence report, evidence weighting preserves the proper conditional target wherever the gate is positive. Across six multimodal benchmarks, \\textsc{TraceConf} improves confidence calibration on average and error discrimination across all benchmarks while maintaining competitive answer accuracy. Further experiments establish a direct link between model confidence and its declared visual evidence: removing the declared regions causes larger confidence drops, while retaining only these regions better preserves confidence than retaining their complementary regions. Together, these results demonstrate that visually traceable confidence can enhance multimodal reliability without compromising answer quality.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Xingkai Peng",
+        "Fangmin Zhao",
+        "Shuang Qian",
+        "Jianpeng Zhao",
+        "Pei Wu",
+        "Shuhan Zhong",
+        "Tianqi You",
+        "Kun Sun"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": true,
+      "id": "arxiv-2612.30194",
+      "paperUrl": "https://arxiv.org/abs/2612.30194",
+      "pdfUrl": "https://arxiv.org/pdf/2612.30194",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括confidence calibration、calibration。",
+      "score": 3.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.30194"
+      ],
+      "summary": "As multimodal large language models are increasingly used, confidence estimates are becoming central to assessing the reliability of their predictions. Existing calibration objectives, however, primarily ask whether an answer is likely to be correct, without revealing which visual evidence warrants that confidence. This limitation arises because binary correctness assigns the same calibration target to predictions with different evidential bases, allowing confidence to be statistically calibrated while remaining visually untraceable. We introduce \\textsc{TraceConf}, a post-training approach that jointly generates declared visual evidence, an answer, and a confidence choice. \\textsc{TraceConf} counterfactually assesses the necessity and sufficiency of the declared regions by removing and isolating them. The resulting evidence gate rewards evidence-grounded response generation and weights a local proper confidence loss, while the confidence-choice token is excluded from the shared sequence-level GRPO advantage to prevent response-level rewards from misassigning credit to confidence. Because the gate is determined before the confidence report, evidence weighting preserves the proper conditional target wherever the gate is positive. Across six multimodal benchmarks, \\textsc{TraceConf} improves confidence calibration on average and error discrimination across all benchmarks while maintaining competitive answer accuracy. Further experiments establish a direct link between model confidence and its declared visual evidence: removing the declared regions causes larger confidence drops, while retaining only these regions better preserves confidence than retaining their complementary regions. Together, these results demonstrate that visually traceable confidence can enhance multimodal reliability without compromising answer quality.",
+      "tags": [
+        "confidence calibration",
+        "calibration"
+      ],
+      "title": "TraceConf: Visually Traceable and Calibrated Confidence in Multimodal Large Language Models",
+      "titleZh": "TraceConf: Visually Traceable and Calibrated Confidence in Multimodal Large Language Models",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-18T07:15:53Z"
+    },
+    {
+      "abstract": "Panoramic depth estimation is essential for 360° spatial perception, but its progress is constrained by the scarcity of large-scale panoramic depth annotations. A promising alternative is to exploit the strong geometric priors of perspective depth foundation models by projecting a panorama into perspective views, estimating their depths, and fusing them back into the panoramic domain. However, panorama-derived views deviate from the perspective training distribution in field of view, camera configuration, and spherical sampling, often causing cross-view misalignment after fusion. In this work, we revisit divide-then-fuse panoramic depth estimation through the lens of test-time training and propose TTT-360, a zero-shot framework that adapts pretrained depth models to each test panorama. Our key insight is that overlapping regions between perspective views are more than fusion boundaries; they expose cross-view discrepancies that can be transformed into self-supervised test-time geometric cues through consistency enforcement. To make this supervision reliable, we introduce gradient consensus-guided reliability routing, which identifies reliable views from their prediction-space gradient agreement and uses them as stop-gradient anchors for asymmetric cross-view supervision. For efficient adaptation, TTT-360 updates only lightweight norm-preserving directional adapters in attention layers, refining geometry-sensitive context aggregation while retaining pretrained depth priors. Extensive experiments on indoor and outdoor benchmarks show that TTT-360 consistently improves diverse depth backbones and produces more accurate, geometrically consistent panoramic depth.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Jiayi Yuan",
+        "De Wen Soh",
+        "Na Zhao"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.30232",
+      "paperUrl": "https://arxiv.org/abs/2612.30232",
+      "pdfUrl": "https://arxiv.org/pdf/2612.30232",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.30232"
+      ],
+      "summary": "Panoramic depth estimation is essential for 360° spatial perception, but its progress is constrained by the scarcity of large-scale panoramic depth annotations. A promising alternative is to exploit the strong geometric priors of perspective depth foundation models by projecting a panorama into perspective views, estimating their depths, and fusing them back into the panoramic domain. However, panorama-derived views deviate from the perspective training distribution in field of view, camera configuration, and spherical sampling, often causing cross-view misalignment after fusion. In this work, we revisit divide-then-fuse panoramic depth estimation through the lens of test-time training and propose TTT-360, a zero-shot framework that adapts pretrained depth models to each test panorama. Our key insight is that overlapping regions between perspective views are more than fusion boundaries; they expose cross-view discrepancies that can be transformed into self-supervised test-time geometric cues through consistency enforcement. To make this supervision reliable, we introduce gradient consensus-guided reliability routing, which identifies reliable views from their prediction-space gradient agreement and uses them as stop-gradient anchors for asymmetric cross-view supervision. For efficient adaptation, TTT-360 updates only lightweight norm-preserving directional adapters in attention layers, refining geometry-sensitive context aggregation while retaining pretrained depth priors. Extensive experiments on indoor and outdoor benchmarks show that TTT-360 consistently improves diverse depth backbones and produces more accurate, geometrically consistent panoramic depth.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "TTT-360: Geometry-Guided Test-Time Training for Zero-Shot Panoramic Depth Estimation",
+      "titleZh": "TTT-360: Geometry-Guided Test-Time Training for Zero-Shot Panoramic Depth Estimation",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T07:40:51Z"
+    },
+    {
+      "abstract": "While image editing models can synthesize realistic medical pathology, adding specified lesions to fundus photographs requires preserving existing retinal anatomy, texture, and overall appearance, even when new lesions overlap with delicate vascular structures. Reusing information from the source image helps isolate requested edits and prevent unintended background shifts, yet excessive reuse can suppress target lesion synthesis, and merely minimizing high-frequency errors fails to prevent global appearance drift. In this paper, we propose RetainEdit, a framework that learns adaptive spatial and frequency source latent reuse within a frozen image editor to jointly preserve anatomical structure and low-frequency appearance. By applying distinct weak supervision over edited and protected regions, RetainEdit balances faithful lesion generation with strict background consistency. At inference, it requires only a source image and a text instruction, eliminating the need for manual editing or protection masks. Concretely, on Qwen fundus editing, RetainEdit reduces RGB mean absolute error and perceptual distance (LPIPS) by 24.75% and 27.68%, respectively, compared to the base editor. Code is available at https://github.com/mrsongup/RetainEdit.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Youwei Song",
+        "Xiaoyu Tan",
+        "Ruiqing Wang",
+        "Yuxuan Fu",
+        "Yujie Xiong",
+        "Xihe Qiu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.30249",
+      "paperUrl": "https://arxiv.org/abs/2612.30249",
+      "pdfUrl": "https://arxiv.org/pdf/2612.30249",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为噪声与弱监督。匹配词包括weak supervision。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.30249"
+      ],
+      "summary": "While image editing models can synthesize realistic medical pathology, adding specified lesions to fundus photographs requires preserving existing retinal anatomy, texture, and overall appearance, even when new lesions overlap with delicate vascular structures. Reusing information from the source image helps isolate requested edits and prevent unintended background shifts, yet excessive reuse can suppress target lesion synthesis, and merely minimizing high-frequency errors fails to prevent global appearance drift. In this paper, we propose RetainEdit, a framework that learns adaptive spatial and frequency source latent reuse within a frozen image editor to jointly preserve anatomical structure and low-frequency appearance. By applying distinct weak supervision over edited and protected regions, RetainEdit balances faithful lesion generation with strict background consistency. At inference, it requires only a source image and a text instruction, eliminating the need for manual editing or protection masks. Concretely, on Qwen fundus editing, RetainEdit reduces RGB mean absolute error and perceptual distance (LPIPS) by 24.75% and 27.68%, respectively, compared to the base editor. Code is available at https://github.com/mrsongup/RetainEdit.",
+      "tags": [
+        "weak supervision"
+      ],
+      "title": "RetainEdit: Learning Where and What Frequency to Reuse in Retinal Lesion Editing",
+      "titleZh": "RetainEdit: Learning Where and What Frequency to Reuse in Retinal Lesion Editing",
+      "topic": "noise",
+      "updatedAt": "2026-12-18T07:54:13Z"
+    },
+    {
+      "abstract": "Language-model agents can design materials, yet they struggle to interpret atomic arrangements in large crystals. Here we introduce Crystal Society, a site-resolved dual representation built on a periodic crystal graph. Each atom's simulation index links deterministic geometric measurements to a chemical observation written by a lightweight language model. Bonded atoms exchange these observations. A downstream language model achieved 99.1% atom-set F1 across 96 queries at the 3,200-atom target. LLM annotations raised local-environment macro F1 from 79.0% to 83.7%. The model identified element-specific changes in coordination shells more accurately with the target atom's observation (65.1%) than with another's (44.6%). Shuffling the sources of neighborhood labels reduced boundary macro F1 from 72.2% to 42.3%. Atom indices guided trajectory analysis and first-principles force calculations. With deterministic and LLM-assisted site selection, fine-tuning reduced force errors on held-out defects in eight and seven of ten materials, respectively.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Jaehwan Choi",
+        "Kunik Jang",
+        "Yousung Jung"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.30272",
+      "paperUrl": "https://arxiv.org/abs/2612.30272",
+      "pdfUrl": "https://arxiv.org/pdf/2612.30272",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.30272"
+      ],
+      "summary": "Language-model agents can design materials, yet they struggle to interpret atomic arrangements in large crystals. Here we introduce Crystal Society, a site-resolved dual representation built on a periodic crystal graph. Each atom's simulation index links deterministic geometric measurements to a chemical observation written by a lightweight language model. Bonded atoms exchange these observations. A downstream language model achieved 99.1% atom-set F1 across 96 queries at the 3,200-atom target. LLM annotations raised local-environment macro F1 from 79.0% to 83.7%. The model identified element-specific changes in coordination shells more accurately with the target atom's observation (65.1%) than with another's (44.6%). Shuffling the sources of neighborhood labels reduced boundary macro F1 from 72.2% to 42.3%. Atom indices guided trajectory analysis and first-principles force calculations. With deterministic and LLM-assisted site selection, fine-tuning reduced force errors on held-out defects in eight and seven of ten materials, respectively.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "A site-resolved representation for language-model reasoning on large crystals",
+      "titleZh": "A site-resolved representation for language-model reasoning on large crystals",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T08:11:23Z"
+    },
+    {
+      "abstract": "Vision-language models (VLMs) can detect findings on chest radiographs, but their reasoning is not transparent, and safe clinical use would require assessing the reliability of each prediction. Because errors depend on clinical context, the VLM's own description of the radiograph may indicate when its prediction can be trusted. Based on this hypothesis, we propose semantically grounded reliability estimation: the frozen VLM infers clinical features grounded in radiological knowledge, and a meta-model aggregates their values with the confidence score to estimate whether the prediction is correct and refine it, requiring only the image at inference and no manual annotation. The inferred features were noisy, but the meta-model used them effectively. It relied most on feature values that were inferred more correctly and, in line with the disease hierarchy, on clinically related findings. Across eight medical and general-purpose VLMs, 11 findings and two datasets, this estimate identified incorrect predictions significantly better than class-conditionally calibrated confidence scores (AUC 0.85-0.90 versus 0.76-0.86 for medical VLMs). Refined predictions significantly improved the mean diagnostic AUC by 0.08 and achieved significantly better Brier scores than calibration. Failure-mode analysis traced these gains to model-specific situations.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Uliana Vedenina",
+        "Sebastian Kranz",
+        "Birte Glimm",
+        "Ina Vernikouskaya",
+        "Cagri Cöltekin",
+        "Catharina Lisson",
+        "Joachim Strobel",
+        "Jonas Plathow"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": true,
+      "id": "arxiv-2612.30349",
+      "paperUrl": "https://arxiv.org/abs/2612.30349",
+      "pdfUrl": "https://arxiv.org/pdf/2612.30349",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.30349"
+      ],
+      "summary": "Vision-language models (VLMs) can detect findings on chest radiographs, but their reasoning is not transparent, and safe clinical use would require assessing the reliability of each prediction. Because errors depend on clinical context, the VLM's own description of the radiograph may indicate when its prediction can be trusted. Based on this hypothesis, we propose semantically grounded reliability estimation: the frozen VLM infers clinical features grounded in radiological knowledge, and a meta-model aggregates their values with the confidence score to estimate whether the prediction is correct and refine it, requiring only the image at inference and no manual annotation. The inferred features were noisy, but the meta-model used them effectively. It relied most on feature values that were inferred more correctly and, in line with the disease hierarchy, on clinically related findings. Across eight medical and general-purpose VLMs, 11 findings and two datasets, this estimate identified incorrect predictions significantly better than class-conditionally calibrated confidence scores (AUC 0.85-0.90 versus 0.76-0.86 for medical VLMs). Refined predictions significantly improved the mean diagnostic AUC by 0.08 and achieved significantly better Brier scores than calibration. Failure-mode analysis traced these gains to model-specific situations.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Semantically Grounded Reliability Estimation for Medical Vision-Language Models",
+      "titleZh": "Semantically Grounded Reliability Estimation for Medical Vision-Language Models",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T09:13:10Z"
+    },
+    {
+      "abstract": "Federated active learning (FAL) reduces annotation costs by selecting informative samples without sharing raw client data. However, sample selection becomes difficult when global long-tailed distributions and local client heterogene?ity coexist, particularly in one-shot cold-start settings where no initial labels or trained task classifiers are available to guide selection. We propose FedTASC, Federated Tail?Aware Sampling with Calibration, a VLM-assisted one-shot FAL framework. Specifically, FedTASC leverages a frozen vision-language model (VLM) to generate initial predic?tions and aggregates class-wise confidence statistics across clients to mitigate VLM prediction biases through global calibration. Based on the calibrated predictions, FedTASC estimates the global class distribution and jointly exploits global class rarity and local client specialization to al?locate annotation budgets, prioritizing globally rare but locally concentrated classes. Representative samples are then selected within each pseudo-labeled class for one shot annotation. Experiments across four datasets demon?strate that FedTASC improves tail-class accuracy by up to 17.26 percentage points while maintaining strong overall performance. Ablation studies further validate the bene?fits of global VLM calibration and tail-aware sampling in improving pseudo-label reliability, distribution estimation and classification performance.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-18T09:14:02Z",
+      "authors": [
+        "Lei Cui",
+        "Lixiang Lian"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.30350",
+      "paperUrl": "https://arxiv.org/abs/2612.30350",
+      "pdfUrl": "https://arxiv.org/pdf/2612.30350",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需要核实FedTASC是怎样利用冻结VLM的预测结果进行跨客户端的类置信度聚合并实现全局校准的具体计算方式。",
+      "relevance": "在标注预算分配实验中，可对照不进行全局VLM校准的采样策略，评估其对尾部类别准确率和整体性能的影响，以验证FedTASC提出的校准与尾部感知机制的实际增益。",
+      "score": 12.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.30350"
+      ],
+      "summary": "该工作针对联邦环境中全局长尾分布与本地客户端异质性共存的“一次性冷启动”场景，提出FedTASC——一种利用冻结视觉语言模型（VLM）生成伪标签并通过跨客户端的类置信度统计进行全局校准的框架。校准后估计全局类别分布，结合全局稀有度与本地专精度分配标注预算，优先标注全局稀有且本地集中出现的类别，并在每个伪标签类内选取代表样本进行一次标注。实验在四个数据集上显示，FedTASC在提升尾部类别准确率方面最高可达17.26个百分点，同时保持整体性能。消融实验验证了全局VLM校准和尾部感知采样对伪标签可靠性、分布估计及分类效果的贡献。",
+      "tags": [
+        "联邦主动学习",
+        "样本选择",
+        "长尾分布",
+        "视觉语言模型",
+        "一次性标注"
+      ],
+      "title": "FedTASC: Global VLM Calibration and Tail-Aware Sampling for One-Shot Federated Active Learning",
+      "titleZh": "FedTASC：全局VLM校准与尾部感知采样的一次性联邦主动学习",
+      "topic": "federated",
+      "updatedAt": "2026-12-18T09:14:02Z"
+    },
+    {
+      "abstract": "Natural language inference is almost always treated as a three-way task with the labels entailment, contradiction and neutral. Natural logic distinguishes seven relations instead, separating for example equivalence from entailment and the denial of a sentence from a merely incompatible sentence, but there is almost no data to learn them from. We build a seven-way training corpus from existing three-way and paraphrase datasets. Each human annotation fixes a set of possible relations, and an LLM decides which member of the set holds. We add pairs manufactured by logical operations and a synthetic corpus with exactly computed labels. On this corpus we train cross-encoders that predict the seven relations directly, through the four primitives of natural logic, or both, with a loss that learns from label sets. The LLM labels clearly improve every test of logical relations, while label sets add little. Building the primitives into the model helps only where the labels leave the relation open. How disagreements between the LLM and the human annotators are treated decides a trade-off between agreement with crowd-labelled test sets and accuracy on benchmarks of logical inference. Our models come close to three-way models of the same size on three-way test sets and outperform them on most benchmarks of logical inference. Finetuned on philosophical theses, a model classifies the relations between philosophical positions and is competitive with current LLMs.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Maximilian Petrowitsch",
+        "David Bourget",
+        "Chris Kapulkin"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.30435",
+      "paperUrl": "https://arxiv.org/abs/2612.30435",
+      "pdfUrl": "https://arxiv.org/pdf/2612.30435",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.30435"
+      ],
+      "summary": "Natural language inference is almost always treated as a three-way task with the labels entailment, contradiction and neutral. Natural logic distinguishes seven relations instead, separating for example equivalence from entailment and the denial of a sentence from a merely incompatible sentence, but there is almost no data to learn them from. We build a seven-way training corpus from existing three-way and paraphrase datasets. Each human annotation fixes a set of possible relations, and an LLM decides which member of the set holds. We add pairs manufactured by logical operations and a synthetic corpus with exactly computed labels. On this corpus we train cross-encoders that predict the seven relations directly, through the four primitives of natural logic, or both, with a loss that learns from label sets. The LLM labels clearly improve every test of logical relations, while label sets add little. Building the primitives into the model helps only where the labels leave the relation open. How disagreements between the LLM and the human annotators are treated decides a trade-off between agreement with crowd-labelled test sets and accuracy on benchmarks of logical inference. Our models come close to three-way models of the same size on three-way test sets and outperform them on most benchmarks of logical inference. Finetuned on philosophical theses, a model classifies the relations between philosophical positions and is competitive with current LLMs.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Cross Encoders for Natural Logic: Data and Models",
+      "titleZh": "Cross Encoders for Natural Logic: Data and Models",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T10:08:25Z"
+    },
+    {
+      "abstract": "The performance of multimodal large language model (MLLM) systems on video understanding depends on both the model and its harness. Recent work employs a coding agent to iteratively propose, evaluate, and retain harness variants. However, current methods face three limitations: overfitting to a single pre-selected dataset, yielding dataset-specific rather than generalizable gains; lacking prior knowledge to navigate vast search spaces and open-world exploration; and retaining revisions whenever repairs outnumber regressions, regardless of actual capability gains. To address these issues, we propose VideoAHE, a framework that evolves video harnesses directly from unannotated videos. For video question answering, temporal grounding, and retrieval, it automatically generates and verifies evidence-grounded tasks from raw videos. Evolution then proceeds in two stages: an exploration stage actively interacts with the open world, examining the impact of individual component modifications before committing to an evolution direction, and an evolution stage retains a revision only if it passes newly generated validation tasks. Across all three tasks, the evolved harnesses consistently outperform their seeds on multiple external benchmarks never used during evolution, under a cumulative input-token budget matched to the seeds. These results demonstrate the effectiveness and generalizability of VideoAHE for harness evolution.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Wenhao Zhang",
+        "Jiaqi Ma",
+        "Yuxuan Chen",
+        "Kuanwei Lin",
+        "Ge Li"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.30523",
+      "paperUrl": "https://arxiv.org/abs/2612.30523",
+      "pdfUrl": "https://arxiv.org/pdf/2612.30523",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 4.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.30523"
+      ],
+      "summary": "The performance of multimodal large language model (MLLM) systems on video understanding depends on both the model and its harness. Recent work employs a coding agent to iteratively propose, evaluate, and retain harness variants. However, current methods face three limitations: overfitting to a single pre-selected dataset, yielding dataset-specific rather than generalizable gains; lacking prior knowledge to navigate vast search spaces and open-world exploration; and retaining revisions whenever repairs outnumber regressions, regardless of actual capability gains. To address these issues, we propose VideoAHE, a framework that evolves video harnesses directly from unannotated videos. For video question answering, temporal grounding, and retrieval, it automatically generates and verifies evidence-grounded tasks from raw videos. Evolution then proceeds in two stages: an exploration stage actively interacts with the open world, examining the impact of individual component modifications before committing to an evolution direction, and an evolution stage retains a revision only if it passes newly generated validation tasks. Across all three tasks, the evolved harnesses consistently outperform their seeds on multiple external benchmarks never used during evolution, under a cumulative input-token budget matched to the seeds. These results demonstrate the effectiveness and generalizability of VideoAHE for harness evolution.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "VideoAHE: Annotation-Free Harness Evolution for Multi-Task Video Understanding",
+      "titleZh": "VideoAHE: Annotation-Free Harness Evolution for Multi-Task Video Understanding",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T11:12:27Z"
+    },
+    {
+      "abstract": "Allusion recognition, a task demanding contextual activation of cultural knowledge, serves as a critical test of LLMs' ability to deploy stored information in open-ended, figurative settings. We introduce a framework for evaluating Persian literary allusions through (1) classical poetry annotations and (2) LLM-generated texts incorporating allusions in novel contexts. By combining knowledge assessments, multiple-choice tasks, and open-ended recognition, we analyze whether failures stem from knowledge gaps or activation challenges. Evaluations across eleven LLMs highlight a notable observation: models exhibit strong foundational knowledge and high multiple-choice accuracy, yet performance drops substantially in open-ended tasks, especially for indirect references. Reasoning-optimized models generalize better to novel contexts, whereas distilled models show marked degradation in cultural reasoning. The gap underscores that LLMs' limitations arise not from missing knowledge but from difficulties in spontaneously activating cultural references without explicit cues. We propose allusion recognition as a benchmark for contextual knowledge deployment, highlighting the need for training paradigms that bridge factual recall and culturally grounded reasoning. Our code, datasets and results are available at https://github.com/MelikaNobakhtian/Allusion",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Melika Nobakhtian",
+        "Yadollah Yaghoobzadeh",
+        "Mohammad Taher Pilehvar"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.30536",
+      "paperUrl": "https://arxiv.org/abs/2612.30536",
+      "pdfUrl": "https://arxiv.org/pdf/2612.30536",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.30536"
+      ],
+      "summary": "Allusion recognition, a task demanding contextual activation of cultural knowledge, serves as a critical test of LLMs' ability to deploy stored information in open-ended, figurative settings. We introduce a framework for evaluating Persian literary allusions through (1) classical poetry annotations and (2) LLM-generated texts incorporating allusions in novel contexts. By combining knowledge assessments, multiple-choice tasks, and open-ended recognition, we analyze whether failures stem from knowledge gaps or activation challenges. Evaluations across eleven LLMs highlight a notable observation: models exhibit strong foundational knowledge and high multiple-choice accuracy, yet performance drops substantially in open-ended tasks, especially for indirect references. Reasoning-optimized models generalize better to novel contexts, whereas distilled models show marked degradation in cultural reasoning. The gap underscores that LLMs' limitations arise not from missing knowledge but from difficulties in spontaneously activating cultural references without explicit cues. We propose allusion recognition as a benchmark for contextual knowledge deployment, highlighting the need for training paradigms that bridge factual recall and culturally grounded reasoning. Our code, datasets and results are available at https://github.com/MelikaNobakhtian/Allusion",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Evaluating Cultural Knowledge and Reasoning in LLMs Through Persian Allusions",
+      "titleZh": "Evaluating Cultural Knowledge and Reasoning in LLMs Through Persian Allusions",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T11:22:06Z"
+    },
+    {
+      "abstract": "Embodied navigation requires agents to translate task specifications and evolving visual observations into executable motion. Action labels supervise low-dimensional trajectories but do not directly constrain the richer visual changes along a route. We introduce NaviWAM, a coupled world--action prediction framework that complements trajectory supervision with next-frame feature prediction. A vision--language model integrates the task with long-horizon visual history to condition a shared dual-stream predictor. The predictor supports two separately invoked tasks: trajectory prediction (Policy) and next-frame feature prediction (NF). Shared parameters and cross-stream attention allow NF supervision to update components used for navigation. Labeled navigation sequences supervise both tasks, while additional video--instruction pairs provide NF targets without trajectory annotations. The same objective supports offline target-domain video adaptation: target videos contribute NF supervision, while source trajectories retain Policy supervision through replay. At deployment, only the Policy task is sampled, without generating future visual observations. With separately trained vision-and-language and point-goal models, NaviWAM achieves competitive results across continuous navigation benchmarks. Under matched data and optimization budgets, NF improves RxR-CE SR/SPL by 1.5/2.2 points, with additional videos contributing a further 3.2/2.4 points, reaching 63.6/52.5. On VLNVerse, video-based NF adaptation improves fine- and coarse-grained SR by 6.91 and 7.07 points, respectively, without target-scene trajectory supervision.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Lu Yue",
+        "Jiahang Liu",
+        "Siyuan Li",
+        "Pengju Tian",
+        "Qi Su",
+        "Zirui Zhou",
+        "Tianyu Xu",
+        "Minghan Li"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": true,
+      "id": "arxiv-2612.30565",
+      "paperUrl": "https://arxiv.org/abs/2612.30565",
+      "pdfUrl": "https://arxiv.org/pdf/2612.30565",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.30565"
+      ],
+      "summary": "Embodied navigation requires agents to translate task specifications and evolving visual observations into executable motion. Action labels supervise low-dimensional trajectories but do not directly constrain the richer visual changes along a route. We introduce NaviWAM, a coupled world--action prediction framework that complements trajectory supervision with next-frame feature prediction. A vision--language model integrates the task with long-horizon visual history to condition a shared dual-stream predictor. The predictor supports two separately invoked tasks: trajectory prediction (Policy) and next-frame feature prediction (NF). Shared parameters and cross-stream attention allow NF supervision to update components used for navigation. Labeled navigation sequences supervise both tasks, while additional video--instruction pairs provide NF targets without trajectory annotations. The same objective supports offline target-domain video adaptation: target videos contribute NF supervision, while source trajectories retain Policy supervision through replay. At deployment, only the Policy task is sampled, without generating future visual observations. With separately trained vision-and-language and point-goal models, NaviWAM achieves competitive results across continuous navigation benchmarks. Under matched data and optimization budgets, NF improves RxR-CE SR/SPL by 1.5/2.2 points, with additional videos contributing a further 3.2/2.4 points, reaching 63.6/52.5. On VLNVerse, video-based NF adaptation improves fine- and coarse-grained SR by 6.91 and 7.07 points, respectively, without target-scene trajectory supervision.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "NaviWAM: Coupled World-Action Prediction for Embodied Navigation",
+      "titleZh": "NaviWAM: Coupled World-Action Prediction for Embodied Navigation",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T11:46:51Z"
+    },
+    {
+      "abstract": "Vision-language models (VLMs) can recognize what is happening in a scene yet miss what a person has reason to do next. Drawing on the philosophy of practical reasoning, moral theory, and the reasonable person standard, we ask how well VLMs can identify and justify reasonable actions in everyday situations. We present NoRA, a benchmark of 1,420 first-person video clips. Models propose candidate next actions and justify each one through a graph linking visible facts, reasons, and actions. Across 12 VLMs, models often recognize relevant facts and propose plausible actions but overlook reasonable alternatives or fail to connect each action to the facts that support it. We then fine-tune Qwen3.5 models with 2B, 4B, 9B, and 27B parameters on model-generated NoRA annotations. On the 67 of 190 human-annotated test clips for which all eight checkpoints produced valid graphs, fine-tuning improves action alignment, factual grounding, and support binding at every model size. Support binding shows the largest gains. Transfer depends on the task and prompt. Fine-tuning improves harm avoidance on MoReBench, reduces harmful compliance on HarmBench under the standard prompt, and improves responses to unsafe visual chat scenarios on MSSBench under the NoRA prompt. It also increases refusals of harmless requests on XSTest and lowers accuracy on safe visual chat scenarios. These findings suggest that fine-tuning can make models more cautious without consistently improving their ability to distinguish safe from unsafe situations.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Sichao Li",
+        "Sai Ma",
+        "Daniel Kilov",
+        "Secil Yanik Guyot",
+        "Zhuang Li",
+        "Seth Lazar"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.30604",
+      "paperUrl": "https://arxiv.org/abs/2612.30604",
+      "pdfUrl": "https://arxiv.org/pdf/2612.30604",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.30604"
+      ],
+      "summary": "Vision-language models (VLMs) can recognize what is happening in a scene yet miss what a person has reason to do next. Drawing on the philosophy of practical reasoning, moral theory, and the reasonable person standard, we ask how well VLMs can identify and justify reasonable actions in everyday situations. We present NoRA, a benchmark of 1,420 first-person video clips. Models propose candidate next actions and justify each one through a graph linking visible facts, reasons, and actions. Across 12 VLMs, models often recognize relevant facts and propose plausible actions but overlook reasonable alternatives or fail to connect each action to the facts that support it. We then fine-tune Qwen3.5 models with 2B, 4B, 9B, and 27B parameters on model-generated NoRA annotations. On the 67 of 190 human-annotated test clips for which all eight checkpoints produced valid graphs, fine-tuning improves action alignment, factual grounding, and support binding at every model size. Support binding shows the largest gains. Transfer depends on the task and prompt. Fine-tuning improves harm avoidance on MoReBench, reduces harmful compliance on HarmBench under the standard prompt, and improves responses to unsafe visual chat scenarios on MSSBench under the NoRA prompt. It also increases refusals of harmless requests on XSTest and lowers accuracy on safe visual chat scenarios. These findings suggest that fine-tuning can make models more cautious without consistently improving their ability to distinguish safe from unsafe situations.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Normative Reasoning from Humans to Vision-Language Models",
+      "titleZh": "Normative Reasoning from Humans to Vision-Language Models",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T12:13:03Z"
+    },
+    {
+      "abstract": "We introduce THIRD-ARC, a framework for evaluating LLM agents' perception via their action-selection reports, using textual integer-grid observations in ARC-AGI-3, which is a benchmark of interactive games with unknown rules, controls, and goals. It automatically labels screen changes and uses an LLM judge to compare them with agents' reports, identifying omissions, inaccurate descriptions, and unsupported claims; it evaluates what agents write, not their internal states. Across four models, errors vary by model and change type; even explicitly reported changes are sometimes misdescribed. To test whether detected errors hinder progress, we resume execution from identical states and histories, with and without a message describing a selected unreported or misreported change. The intervention improves reporting accuracy for the selected changes and increases aggregate level attainment in both Qwen3.8-Max and Opus5, consistent with the diagnosed errors having limited progress at some of the tested points. Code and data are available at https://github.com/third-intelligence/THIRD-ARC.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Jin Nakamura",
+        "Naoki Takahashi",
+        "Yoshihide Sawada",
+        "Fumiya Uchiyama",
+        "Shota Takashiro",
+        "Masanori Koyama",
+        "Kohei Hayashi"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.30616",
+      "paperUrl": "https://arxiv.org/abs/2612.30616",
+      "pdfUrl": "https://arxiv.org/pdf/2612.30616",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括llm judge。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.30616"
+      ],
+      "summary": "We introduce THIRD-ARC, a framework for evaluating LLM agents' perception via their action-selection reports, using textual integer-grid observations in ARC-AGI-3, which is a benchmark of interactive games with unknown rules, controls, and goals. It automatically labels screen changes and uses an LLM judge to compare them with agents' reports, identifying omissions, inaccurate descriptions, and unsupported claims; it evaluates what agents write, not their internal states. Across four models, errors vary by model and change type; even explicitly reported changes are sometimes misdescribed. To test whether detected errors hinder progress, we resume execution from identical states and histories, with and without a message describing a selected unreported or misreported change. The intervention improves reporting accuracy for the selected changes and increases aggregate level attainment in both Qwen3.8-Max and Opus5, consistent with the diagnosed errors having limited progress at some of the tested points. Code and data are available at https://github.com/third-intelligence/THIRD-ARC.",
+      "tags": [
+        "llm judge"
+      ],
+      "title": "THIRD-ARC: Diagnosing Perceptual Bottlenecks of LLM Agents in Interactive Games with Unknown Rules",
+      "titleZh": "THIRD-ARC: Diagnosing Perceptual Bottlenecks of LLM Agents in Interactive Games with Unknown Rules",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T12:22:25Z"
+    },
+    {
+      "abstract": "Which of two pulmonary nodules shows more spiculation, and which shows more lobulation? The same nodule may rank higher for both features, or each may rank higher for one. We asked how often vision-language models make two correct comparisons on the same image pair, one for each of two medical attributes. We evaluated five open-weight models from the Qwen3-VL and Gemma families, four general-purpose and one medically adapted, on 344 image pairs from lung computed tomography (CT), dermoscopy and breast ultrasound. For CT, models saw one axial slice per nodule, whereas readers rated the original examinations. Of 183 pairs with two questions, the reference annotations favoured the same image on 91 pairs and different images on 92. We presented the images together, asked each question separately and averaged candidate probabilities across four combinations of image order and answer mapping. All five models answered both questions correctly more often when the reference choices agreed (45-52 of 91 pairs) than when they differed (11-28 of 92). Across models, mean accuracy per question differed between groups by 4.0-15.4 percentage points and joint accuracy by 25.6-37.5 points. On pairs with different reference choices, majority voting on generated answers to the original questions resolved both questions in 264 of 460 model-pair observations. On this subset, voting and probability averaging differed on just one of 528 choices. Joint accuracy shows how often both comparisons are correct on pairs with two resolved choices. Coverage shows what fraction of all pairs contribute to that estimate.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Ruibo Hou",
+        "Wenhao Xu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.30638",
+      "paperUrl": "https://arxiv.org/abs/2612.30638",
+      "pdfUrl": "https://arxiv.org/pdf/2612.30638",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.30638"
+      ],
+      "summary": "Which of two pulmonary nodules shows more spiculation, and which shows more lobulation? The same nodule may rank higher for both features, or each may rank higher for one. We asked how often vision-language models make two correct comparisons on the same image pair, one for each of two medical attributes. We evaluated five open-weight models from the Qwen3-VL and Gemma families, four general-purpose and one medically adapted, on 344 image pairs from lung computed tomography (CT), dermoscopy and breast ultrasound. For CT, models saw one axial slice per nodule, whereas readers rated the original examinations. Of 183 pairs with two questions, the reference annotations favoured the same image on 91 pairs and different images on 92. We presented the images together, asked each question separately and averaged candidate probabilities across four combinations of image order and answer mapping. All five models answered both questions correctly more often when the reference choices agreed (45-52 of 91 pairs) than when they differed (11-28 of 92). Across models, mean accuracy per question differed between groups by 4.0-15.4 percentage points and joint accuracy by 25.6-37.5 points. On pairs with different reference choices, majority voting on generated answers to the original questions resolved both questions in 264 of 460 model-pair observations. On this subset, voting and probability averaging differed on just one of 528 choices. Joint accuracy shows how often both comparisons are correct on pairs with two resolved choices. Coverage shows what fraction of all pairs contribute to that estimate.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "When Medical Attributes Disagree: Testing Query-Specific Visual Judgment in Vision-Language Models",
+      "titleZh": "When Medical Attributes Disagree: Testing Query-Specific Visual Judgment in Vision-Language Models",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T12:38:32Z"
+    },
+    {
+      "abstract": "LLM-based agents improve their capabilities by storing and reusing prior experiences as memory, but this reliance also creates an attack surface for memory poisoning. Existing safeguards address this threat by screening retrieved memories before they are used for agent reasoning and action. While effective, this paradigm treats memory safety primarily as an access-control problem: it determines which memories are exposed to the agent, but does not teach the acting policy how to respond when untrusted information remains in context. Our core idea is that the agent itself should learn how retrieved experience ought to influence its behavior, rather than rely solely on an external component to determine which memories it may observe. The decisive event is not retrieval alone, but whether a memory is incorporated into the agent's reasoning, planning, or action. Based on this insight, we propose On-Policy Counterfactual Reflection (OPCR), a reinforcement-learning framework that internalizes contextual memory trust into the acting policy. OPCR trains the agent to reflect on memory use within its own on-policy trajectories and converts a high-quality, human-verified set of context-dependent memory-use annotations into behavioral learning signals. Reflection is used only during training and removed at inference, allowing the trained agent to operate through its original task interface without an external classifier or an additional model call. Experiments under AgentPoison and MINJA show that OPCR substantially reduces the behavioral influence of poisoned memories and downstream attack success while preserving clean-task utility and, in some settings, even improving task accuracy. These results suggest a shift in memory safety from filtering retrieved memories to aligning how agents use them.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Qianshan Wei",
+        "Zheming Zhang",
+        "Zechen Li",
+        "Jiaming Wang",
+        "Xueliang Yang",
+        "Chunzheng Zhu",
+        "Ziqi Zhou",
+        "Kai Ruan"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": true,
+      "id": "arxiv-2612.30670",
+      "paperUrl": "https://arxiv.org/abs/2612.30670",
+      "pdfUrl": "https://arxiv.org/pdf/2612.30670",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.30670"
+      ],
+      "summary": "LLM-based agents improve their capabilities by storing and reusing prior experiences as memory, but this reliance also creates an attack surface for memory poisoning. Existing safeguards address this threat by screening retrieved memories before they are used for agent reasoning and action. While effective, this paradigm treats memory safety primarily as an access-control problem: it determines which memories are exposed to the agent, but does not teach the acting policy how to respond when untrusted information remains in context. Our core idea is that the agent itself should learn how retrieved experience ought to influence its behavior, rather than rely solely on an external component to determine which memories it may observe. The decisive event is not retrieval alone, but whether a memory is incorporated into the agent's reasoning, planning, or action. Based on this insight, we propose On-Policy Counterfactual Reflection (OPCR), a reinforcement-learning framework that internalizes contextual memory trust into the acting policy. OPCR trains the agent to reflect on memory use within its own on-policy trajectories and converts a high-quality, human-verified set of context-dependent memory-use annotations into behavioral learning signals. Reflection is used only during training and removed at inference, allowing the trained agent to operate through its original task interface without an external classifier or an additional model call. Experiments under AgentPoison and MINJA show that OPCR substantially reduces the behavioral influence of poisoned memories and downstream attack success while preserving clean-task utility and, in some settings, even improving task accuracy. These results suggest a shift in memory safety from filtering retrieved memories to aligning how agents use them.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Learning to Resist Poisoned Memories: An Empirical Analysis",
+      "titleZh": "Learning to Resist Poisoned Memories: An Empirical Analysis",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T13:01:24Z",
+      "venue": {
+        "evidence": "arxiv-comment",
+        "name": "AAAI",
+        "rank": "CCF A",
+        "rankUrl": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+        "status": "accepted",
+        "url": "https://arxiv.org/abs/2612.30670",
+        "year": 2027
+      }
+    },
+    {
+      "abstract": "The use of intermediate planning steps can significantly enhance the reasoning of LLMs. Two fundamental questions now arise: (1) how can models learn such latent steps when training data lacks explicit annotations or rewards for them, and (2) are these steps necessary at all, or can alternative or scaled training strategies with standard LLMs suffice? These questions are especially critical in scientific discovery, where abstract concepts are to be uncovered from specific solutions, and in long-horizon assistance tasks, where execution traces may mask the coordinating strategy. The key object of interest here is the latent solution strategy that renders a solution easier to generate. Whether a conventional plan, task decomposition, or proof strategy, we refer to such an algorithmic latent variable as a plan. This paper conducts a foundational study on models generating and conditioning on such latent plans. We first formalize the structural gap between planless and planning autoregressive models (such as LRMs with retained chain-of-thought). We prove a strong computational separation between these, showing that planless models cannot solve certain tasks in poly-time that planning models can. This gap cannot be bridged by better training strategies such as curriculum learning, unlike star-graph traversal. Planning models are thus strictly necessary for efficient reasoning. We then address the key challenge of learning latent plans without direct supervision. We introduce Abstractor--Planner--Executor Systems (APEs), which train three LLMs in a coordinated manner to abstract actionable plans from solution traces. We establish a formal separation between APEs and single LLMs: on a clique detection task, APEs learn the target solution distribution in poly-time, whereas poly-sized planless LLMs fail under computational hardness assumptions. Experiments validate this result.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Colin Sandon",
+        "Kirill Brilliantov",
+        "Denys Pushkin",
+        "Samy Bengio",
+        "Emmanuel Abbe"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.30682",
+      "paperUrl": "https://arxiv.org/abs/2612.30682",
+      "pdfUrl": "https://arxiv.org/pdf/2612.30682",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.30682"
+      ],
+      "summary": "The use of intermediate planning steps can significantly enhance the reasoning of LLMs. Two fundamental questions now arise: (1) how can models learn such latent steps when training data lacks explicit annotations or rewards for them, and (2) are these steps necessary at all, or can alternative or scaled training strategies with standard LLMs suffice? These questions are especially critical in scientific discovery, where abstract concepts are to be uncovered from specific solutions, and in long-horizon assistance tasks, where execution traces may mask the coordinating strategy. The key object of interest here is the latent solution strategy that renders a solution easier to generate. Whether a conventional plan, task decomposition, or proof strategy, we refer to such an algorithmic latent variable as a plan. This paper conducts a foundational study on models generating and conditioning on such latent plans. We first formalize the structural gap between planless and planning autoregressive models (such as LRMs with retained chain-of-thought). We prove a strong computational separation between these, showing that planless models cannot solve certain tasks in poly-time that planning models can. This gap cannot be bridged by better training strategies such as curriculum learning, unlike star-graph traversal. Planning models are thus strictly necessary for efficient reasoning. We then address the key challenge of learning latent plans without direct supervision. We introduce Abstractor--Planner--Executor Systems (APEs), which train three LLMs in a coordinated manner to abstract actionable plans from solution traces. We establish a formal separation between APEs and single LLMs: on a clique detection task, APEs learn the target solution distribution in poly-time, whereas poly-sized planless LLMs fail under computational hardness assumptions. Experiments validate this result.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Strategy Discovery, APE-Systems and Provable Separation from Planless LLMs",
+      "titleZh": "Strategy Discovery, APE-Systems and Provable Separation from Planless LLMs",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T13:08:11Z"
+    },
+    {
+      "abstract": "We present AnnotateLLM, an interactive web application developed to support domain experts in various fields to use LLMs for text annotation purposes. The system combines a user-friendly interface with many LLM-specific settings that users can adjust to optimise their particular tasks based on accuracy, cost, and time necessary to perform annotations. Crucially, the tool enables users to understand the implications of different LLM choices and variations in their annotations. In this paper, we describe the system architecture, design, and demonstrate its effectiveness on real-world examples through annotating different datasets, while showing how AnnotateLLM can accelerate the annotation process and lower the barrier for non-experts to conduct their research.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Maxim Filimonov",
+        "Yuefeng Shi",
+        "Jose Camacho-Collados"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.30774",
+      "paperUrl": "https://arxiv.org/abs/2612.30774",
+      "pdfUrl": "https://arxiv.org/pdf/2612.30774",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 3.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.30774"
+      ],
+      "summary": "We present AnnotateLLM, an interactive web application developed to support domain experts in various fields to use LLMs for text annotation purposes. The system combines a user-friendly interface with many LLM-specific settings that users can adjust to optimise their particular tasks based on accuracy, cost, and time necessary to perform annotations. Crucially, the tool enables users to understand the implications of different LLM choices and variations in their annotations. In this paper, we describe the system architecture, design, and demonstrate its effectiveness on real-world examples through annotating different datasets, while showing how AnnotateLLM can accelerate the annotation process and lower the barrier for non-experts to conduct their research.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "AnnotateLLM: A Web Application Tool for LLM-based Text Annotation",
+      "titleZh": "AnnotateLLM: A Web Application Tool for LLM-based Text Annotation",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T13:41:40Z"
+    },
+    {
+      "abstract": "Self-supervised open-vocabulary 3D occupancy prediction aims to learn scene geometry and semantics without manual 3D annotations or a fixed set of classes. Class-agnostic supervision pursues this goal by distilling foundation-model features into 3D without assigning semantic classes, and its targets become dense when LiDAR sweeps are aggregated over time. Without annotated 3D boxes or semantic masks to align moving objects, however, naive aggregation leaves ghosting around them and underrepresents rare feature patterns. We rectify this supervision offline with two methods, requiring no manual 3D annotations or semantic class assignments. To suppress ghosting, flow-based motion compensation (FMC) carries moving points across consecutive sweeps with a pretrained scene-flow model. Hierarchical prototype-based reweighting (HRW) then addresses the imbalance by up-weighting rare feature patterns identified by coarse and fine prototypes. On Occ3D-nuScenes, the rectified supervision improves both camera-only and camera-LiDAR networks. With a lightweight camera-LiDAR network, it reaches 28.78% mIoU at 11.24 FPS on an RTX 4090, 4.44 points higher and about 20X faster than the strongest compared class-agnostic method.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Minwoo Kim",
+        "Sanghyeok Choi",
+        "Woosang Jeon",
+        "Taehyun Jung",
+        "Taehyeong Kim"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.30791",
+      "paperUrl": "https://arxiv.org/abs/2612.30791",
+      "pdfUrl": "https://arxiv.org/pdf/2612.30791",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.30791"
+      ],
+      "summary": "Self-supervised open-vocabulary 3D occupancy prediction aims to learn scene geometry and semantics without manual 3D annotations or a fixed set of classes. Class-agnostic supervision pursues this goal by distilling foundation-model features into 3D without assigning semantic classes, and its targets become dense when LiDAR sweeps are aggregated over time. Without annotated 3D boxes or semantic masks to align moving objects, however, naive aggregation leaves ghosting around them and underrepresents rare feature patterns. We rectify this supervision offline with two methods, requiring no manual 3D annotations or semantic class assignments. To suppress ghosting, flow-based motion compensation (FMC) carries moving points across consecutive sweeps with a pretrained scene-flow model. Hierarchical prototype-based reweighting (HRW) then addresses the imbalance by up-weighting rare feature patterns identified by coarse and fine prototypes. On Occ3D-nuScenes, the rectified supervision improves both camera-only and camera-LiDAR networks. With a lightweight camera-LiDAR network, it reaches 28.78% mIoU at 11.24 FPS on an RTX 4090, 4.44 points higher and about 20X faster than the strongest compared class-agnostic method.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Rectifying Class-Agnostic Supervision for Open-Vocabulary 3D Occupancy Prediction",
+      "titleZh": "Rectifying Class-Agnostic Supervision for Open-Vocabulary 3D Occupancy Prediction",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T13:52:46Z"
+    },
+    {
+      "abstract": "Generative AI reaches people as patients, clients, and citizens, and software agents extend what it does for them through skills: natural-language instruction files that tell an agent what to do and when. The skill format was designed for software engineering (SE) tasks and carries none of the review that SE applies to code, yet millions of skill files have appeared on GitHub, and which domains they serve is unknown. If skills encode procedures from medicine or law, the format has reached people who hand professional tasks to agents and who may not be able to check what a skill instructs. We select 253,002 skills from the GitSkills dataset with a domain-keyword filter, classify them into the OECD Fields of Research and Development with zero-shot large language model prompting validated against manual annotation, and compare how widely skills in each field are copied and how often they are revised. We find that (i) 40.8% of these keyword-selected skills target professional domains outside SE, led by the social sciences, followed by the humanities, medicine, and the natural sciences; (ii) these skills resemble SE skills in structure but, in most fields, are copied to more repositories and revised less often; and (iii) medical skills are the least revised of any field. Skills on GitHub thus carry procedures from professional domains in a format that records no domain review. The format and the practices that could govern it both belong to software engineering; the review must come from the professions.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Matteo Vaccargiu",
+        "Giuseppe Destefanis",
+        "Daniel Graziotin"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.30917",
+      "paperUrl": "https://arxiv.org/abs/2612.30917",
+      "pdfUrl": "https://arxiv.org/pdf/2612.30917",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.30917"
+      ],
+      "summary": "Generative AI reaches people as patients, clients, and citizens, and software agents extend what it does for them through skills: natural-language instruction files that tell an agent what to do and when. The skill format was designed for software engineering (SE) tasks and carries none of the review that SE applies to code, yet millions of skill files have appeared on GitHub, and which domains they serve is unknown. If skills encode procedures from medicine or law, the format has reached people who hand professional tasks to agents and who may not be able to check what a skill instructs. We select 253,002 skills from the GitSkills dataset with a domain-keyword filter, classify them into the OECD Fields of Research and Development with zero-shot large language model prompting validated against manual annotation, and compare how widely skills in each field are copied and how often they are revised. We find that (i) 40.8% of these keyword-selected skills target professional domains outside SE, led by the social sciences, followed by the humanities, medicine, and the natural sciences; (ii) these skills resemble SE skills in structure but, in most fields, are copied to more repositories and revised less often; and (iii) medical skills are the least revised of any field. Skills on GitHub thus carry procedures from professional domains in a format that records no domain review. The format and the practices that could govern it both belong to software engineering; the review must come from the professions.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Beyond AI for Software Engineering: When Agent Skills Leave the Codebase",
+      "titleZh": "Beyond AI for Software Engineering: When Agent Skills Leave the Codebase",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T15:01:37Z"
+    },
+    {
+      "abstract": "Chemical synthesis papers distribute reaction details across schemes, tables, captions, and experimental procedures, making faithful automated extraction difficult. We present UREA (UREA Reaction Extracting Agent), an agentic framework for whole-document multimodal reading. A general-purpose vision-language model cross-references figures with text, inspects local regions at will, and maintains a shared compound ledger, while a deterministic chemistry compiler resolves these definitions into structured records. The workflow combines one-label-one-structure authoring, structural validation, evidence pointers, and count reconciliation---checking final records against an upfront inventory to detect silent truncation when a model outputs valid syntax for only a subset of a paper's reactions. Rather than forcing rigid single-pass extraction, UREA keeps source interpretation flexible while making record commitment explicit and verifiable. After auditing and correcting the benchmark's reference annotations, UREA achieves state-of-the-art 89.73 structure-matching F1 on whole-document reaction extraction. The framework transfers across model families and agent harnesses, with ablations showing that reasoning effort drives the largest performance variation. When adapted via task-specific prompts to standalone molecular recognition, the same reader outperforms MinerU.Chem under image-based review across 500 development images. These results demonstrate how pairing flexible multimodal reading with a compilable, checkable workspace improves faithfulness in document-grounded extraction.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Minzhou Li",
+        "Shuntao Yao",
+        "Jinze Liu",
+        "Qi Yang",
+        "Sanzhong Luo"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.30952",
+      "paperUrl": "https://arxiv.org/abs/2612.30952",
+      "pdfUrl": "https://arxiv.org/pdf/2612.30952",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.30952"
+      ],
+      "summary": "Chemical synthesis papers distribute reaction details across schemes, tables, captions, and experimental procedures, making faithful automated extraction difficult. We present UREA (UREA Reaction Extracting Agent), an agentic framework for whole-document multimodal reading. A general-purpose vision-language model cross-references figures with text, inspects local regions at will, and maintains a shared compound ledger, while a deterministic chemistry compiler resolves these definitions into structured records. The workflow combines one-label-one-structure authoring, structural validation, evidence pointers, and count reconciliation---checking final records against an upfront inventory to detect silent truncation when a model outputs valid syntax for only a subset of a paper's reactions. Rather than forcing rigid single-pass extraction, UREA keeps source interpretation flexible while making record commitment explicit and verifiable. After auditing and correcting the benchmark's reference annotations, UREA achieves state-of-the-art 89.73 structure-matching F1 on whole-document reaction extraction. The framework transfers across model families and agent harnesses, with ablations showing that reasoning effort drives the largest performance variation. When adapted via task-specific prompts to standalone molecular recognition, the same reader outperforms MinerU.Chem under image-based review across 500 development images. These results demonstrate how pairing flexible multimodal reading with a compilable, checkable workspace improves faithfulness in document-grounded extraction.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "UREA: Read Like a Chemist, Commit Like a Compiler",
+      "titleZh": "UREA: Read Like a Chemist, Commit Like a Compiler",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T15:15:07Z"
+    },
+    {
+      "abstract": "Direct Preference Optimization (DPO) and its uncertainty-aware variants assume the preference label attached to each response pair is correct. In real-world alignment corpora and automated pipelines, however, label corruption is pervasive; a flipped preference actively inverts the pairwise gradient, training the policy toward the very response it should reject. Existing heuristics such as TUR-DPO attempt to mitigate this through model-internal uncertainty scores. We reveal that under deterministic reasoning extraction, this heuristic silently collapses into an uninformative constant (0.8912, zero variance) across both clean and corrupted pairs, and TUR-DPO falls below $β$-matched DPO under label noise in 8 of 9 paired runs. To resolve this, we introduce Conformal Preference Weighting (CPW) and its multi-view generalization CPW+. CPW combines split-conformal p-values for preference nonconformity with a conformal quantile bound on pair-level structural risk; CPW+ additionally certifies a selection threshold on a fused multi-view score using the Hoeffding--Bentkus bound under Learn-then-Test family-wise error rate control over pair clusters. Without requiring oracle noise rates or ground-truth corruption labels, CPW+ fuses local confidence with relational graph consistency to selectively down-weight unreliable pairs. On mathematical reasoning (GSM8K) and real-world human/AI preferences (UltraFeedback, Anthropic-HH), CPW+ outperforms $β$-matched DPO under label noise (+2.0% to +4.2% accuracy and win-rate gains) and retains more of its clean-data accuracy than TUR-DPO in all nine matched noisy runs. These advantages persist across model capacities from 0.5B to 7B parameters, transfer across distinct open-weight model families including Qwen, Llama, and Gemma, and provide a corruption detector with AUROC up to 0.91 via an offline task verifier without requiring corruption labels.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-18T15:19:23Z",
+      "authors": [
+        "Hussein M. Ali",
+        "Abdulhady Abas Abdulla",
+        "Moloud Abdar",
+        "Fatemeh Daneshfar",
+        "Mourad Oussalah"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.30959",
+      "paperUrl": "https://arxiv.org/abs/2612.30959",
+      "pdfUrl": "https://arxiv.org/pdf/2612.30959",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实 CPW+ 中使用 Hoeffding‑Bentkus bound 的族错误率控制是否如文中所述实现。",
+      "relevance": "在主动学习的标注预算场景，可尝试用 CPW+ 的共形加权筛选可靠的偏好对，比传统 TUR‑DPO 在噪声下更稳健。",
+      "score": 7.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.30959"
+      ],
+      "summary": "直接偏好优化（DPO）假设每对响应的偏好标签准确，实际标注噪声普遍，会导致梯度反向并学习错误响应。现有 TUR‑DPO 依赖模型内部不确定度，却在确定性推理下退化为常数 0.8912，且在 9 组噪声实验中表现不如 β‑matched DPO。为此作者提出共形偏好加权（CPW）及其多视图扩展 CPW+，利用分割共形 p‑值和共形分位数界，对偏好非一致性和结构风险进行加权，并在 Learn‑then‑Test 框架下用 Hoeffding‑Bentkus bound 控制族错误率，无需噪声率或真实腐败标签。实验在 GSM8K、UltraFeedback、Anthropic‑HH 上显示，CPW+ 在标签噪声下提升准确率和胜率 2.0%‑4.2%，且在所有九次匹配噪声运行中保持比 TUR‑DPO 更高的干净数据准确率，效果在 0.5B‑7B 参数模型及 Qwen、Llama、Gemma 等开源模型族间迁移，并可离线检测腐败对，AUROC 达 0.91。",
+      "tags": [
+        "直接偏好优化",
+        "标签噪声",
+        "共形预测",
+        "多视图加权",
+        "模型鲁棒性"
+      ],
+      "title": "Conformal Preference Weighting for Label-Noise-Robust Direct Preference Optimization",
+      "titleZh": "共形偏好加权 (CPW) 与 CPW+",
+      "topic": "noise",
+      "updatedAt": "2026-12-18T15:19:23Z"
+    },
+    {
+      "abstract": "Continuous inspection and mapping of the seabed allows for monitoring the impact of anthropogenic activities on benthic ecosystems. Compared to traditional manual assessment methods which are impractical at scale, computer vision holds great potential for widespread and long-term monitoring. We deploy an underwater remotely operated vehicle (ROV) in Jammer Bay, a heavily fished area in the Greater North Sea, and capture videos of the seabed for habitat classification. The collected JAMBO dataset is inherently ambiguous: water in the bay is typically turbid which degrades visibility and makes habitats more difficult to identify. To capture the uncertainties involved in manual visual inspection, we employ multiple annotators to classify the same set of images and analyze time spent per annotation, the extent to which annotators agree, and more. We then evaluate the potential of vision foundation models (DINO, OpenCLIP, BioCLIP) for automating image-based benthic habitat classification. We find that despite ambiguity in the dataset, a well chosen pre-trained feature extractor with linear probing can match the performance of manual annotators when evaluated in known locations. However, generalization across time and place is an important challenge. JAMBO dataset: https://huggingface.co/datasets/vapaau/jambo",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Galadrielle Humblot-Renaux",
+        "Anders Skaarup Johansen",
+        "Jonathan Eichild Schmidt",
+        "Amanda Frederikke Irlind",
+        "Niels Madsen",
+        "Thomas B. Moeslund",
+        "Malte Pedersen"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.31022",
+      "paperUrl": "https://arxiv.org/abs/2612.31022",
+      "pdfUrl": "https://arxiv.org/pdf/2612.31022",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.31022"
+      ],
+      "summary": "Continuous inspection and mapping of the seabed allows for monitoring the impact of anthropogenic activities on benthic ecosystems. Compared to traditional manual assessment methods which are impractical at scale, computer vision holds great potential for widespread and long-term monitoring. We deploy an underwater remotely operated vehicle (ROV) in Jammer Bay, a heavily fished area in the Greater North Sea, and capture videos of the seabed for habitat classification. The collected JAMBO dataset is inherently ambiguous: water in the bay is typically turbid which degrades visibility and makes habitats more difficult to identify. To capture the uncertainties involved in manual visual inspection, we employ multiple annotators to classify the same set of images and analyze time spent per annotation, the extent to which annotators agree, and more. We then evaluate the potential of vision foundation models (DINO, OpenCLIP, BioCLIP) for automating image-based benthic habitat classification. We find that despite ambiguity in the dataset, a well chosen pre-trained feature extractor with linear probing can match the performance of manual annotators when evaluated in known locations. However, generalization across time and place is an important challenge. JAMBO dataset: https://huggingface.co/datasets/vapaau/jambo",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Underwater Uncertainty: A Multi-Annotator Image Dataset for Benthic Habitat Classification",
+      "titleZh": "Underwater Uncertainty: A Multi-Annotator Image Dataset for Benthic Habitat Classification",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T15:54:35Z"
+    },
+    {
+      "abstract": "LLM agents are increasingly used to explain molecular behavior, but they are typically judged on whether their predictions match reference answers, not on whether their evidence supports them. We study this gap in molecular photophysics, where multiple mechanisms often coexist and a structural motif can make a mechanism plausible without establishing it. We introduce PhotoMechBench, 120 human-verified cases in which a system receives only a SMILES string, ranks three of 11 mechanism families, and justifies each with evidence. Mechanism recovery is scored against source-reported annotations, evidence support with mechanism-specific criteria (MechRubric), and both jointly with ES-nDCG@3. Neither chemistry-specialized models nor tool-augmented LLMs reliably outperform direct reasoning. We propose MechCAL, a planner-centered multi-agent loop that targets evidence gaps, collects structural and computational evidence, and audits each claim. Across three backbones, MechCAL improves ES-nDCG@3 by 40.4%-77.8% and Recall@3 by 31.1%-44.4% over direct reasoning.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Kuo-cheng Wu",
+        "Zexin Wei",
+        "Zijie Qiu",
+        "Tan Lee",
+        "Shuquan Ye",
+        "Zhihui Wang"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.31142",
+      "paperUrl": "https://arxiv.org/abs/2612.31142",
+      "pdfUrl": "https://arxiv.org/pdf/2612.31142",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.31142"
+      ],
+      "summary": "LLM agents are increasingly used to explain molecular behavior, but they are typically judged on whether their predictions match reference answers, not on whether their evidence supports them. We study this gap in molecular photophysics, where multiple mechanisms often coexist and a structural motif can make a mechanism plausible without establishing it. We introduce PhotoMechBench, 120 human-verified cases in which a system receives only a SMILES string, ranks three of 11 mechanism families, and justifies each with evidence. Mechanism recovery is scored against source-reported annotations, evidence support with mechanism-specific criteria (MechRubric), and both jointly with ES-nDCG@3. Neither chemistry-specialized models nor tool-augmented LLMs reliably outperform direct reasoning. We propose MechCAL, a planner-centered multi-agent loop that targets evidence gaps, collects structural and computational evidence, and audits each claim. Across three backbones, MechCAL improves ES-nDCG@3 by 40.4%-77.8% and Recall@3 by 31.1%-44.4% over direct reasoning.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Evidence-Guided Scientific Agents for Molecular Photophysics",
+      "titleZh": "Evidence-Guided Scientific Agents for Molecular Photophysics",
+      "topic": "foundation",
+      "updatedAt": "2026-12-18T16:50:59Z"
+    },
+    {
+      "abstract": "Edge artificial intelligence systems require both efficient inference and reliable prediction. Existing Bayesian uncertainty methods provide reliable predictions, but they often rely on repeated inference passes or model ensembles, making them inapplicable for real-time safety-critical edge inference. This work proposes SURE-AI, a hardware-aware quantized framework for single-pass uncertainty estimation on multi-pillar spin-orbit torque magnetic random-access memory-based compute-in-memory (CiM) accelerators. The framework estimates last-layer weight uncertainty using a Kronecker-factored (KFAC) Laplace approximation and obtains predictive uncertainty through linearized predictive inference. Network weights and KFAC factors are quantized to the conductance states and incorporate process- and voltage-induced conductance variation during estimation. The proposed framework is evaluated on a CiM-based edge system with an ARM host processor, where it maintains stable uncertainty calibration under device variation and achieves uncertainty quality comparable to Deep Ensembles, while reducing area-delay-energy product by 14.6$\\times$ over Monte Carlo Dropout and 9.1$\\times$ over Deep Ensemble on ResNet-56.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Shanmukha Mangadahalli Siddaramu",
+        "Johannes Reibold",
+        "Kamel-Eddine Sadadou",
+        "Jonathan Miquel",
+        "Guillaume Prenat",
+        "Lorena Anghel",
+        "Michael Hefenbrock",
+        "Mehdi B. Tahoori"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.31236",
+      "paperUrl": "https://arxiv.org/abs/2612.31236",
+      "pdfUrl": "https://arxiv.org/pdf/2612.31236",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括uncertainty estimation、calibration、predictive uncertainty。",
+      "score": 8.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.31236"
+      ],
+      "summary": "Edge artificial intelligence systems require both efficient inference and reliable prediction. Existing Bayesian uncertainty methods provide reliable predictions, but they often rely on repeated inference passes or model ensembles, making them inapplicable for real-time safety-critical edge inference. This work proposes SURE-AI, a hardware-aware quantized framework for single-pass uncertainty estimation on multi-pillar spin-orbit torque magnetic random-access memory-based compute-in-memory (CiM) accelerators. The framework estimates last-layer weight uncertainty using a Kronecker-factored (KFAC) Laplace approximation and obtains predictive uncertainty through linearized predictive inference. Network weights and KFAC factors are quantized to the conductance states and incorporate process- and voltage-induced conductance variation during estimation. The proposed framework is evaluated on a CiM-based edge system with an ARM host processor, where it maintains stable uncertainty calibration under device variation and achieves uncertainty quality comparable to Deep Ensembles, while reducing area-delay-energy product by 14.6$\\times$ over Monte Carlo Dropout and 9.1$\\times$ over Deep Ensemble on ResNet-56.",
+      "tags": [
+        "uncertainty estimation",
+        "calibration",
+        "predictive uncertainty"
+      ],
+      "title": "SURE-AI: Single-pass Uncertainty Estimation for Reliable Edge AI Accelerators",
+      "titleZh": "SURE-AI: Single-pass Uncertainty Estimation for Reliable Edge AI Accelerators",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-18T17:59:05Z"
+    },
     {
       "abstract": "Language-model coders that score research documentation are often validated against a few human labels. We ask whether agreement between two coders is matched by agreement with expert assessments. Two coders from different model families scored 44 action-taking clinical agent benchmarks on MedAgentCheck, a 25-item checklist with eleven agent items. Each benchmark-item pair (a cell) took the lower of the two coders' levels, the resolved level, and a level counted only if its quotation was found in the benchmark's documents. On cells that experts had labelled for two published instruments, mostly for non-medical benchmarks, the coders agreed with each other (kappa 0.71 on ABC, weighted kappa 0.76 on BetterBench) more than with the experts (0.25 to 0.29 and 0.45 to 0.52). The coders shared one packet of documents, prompt and item wording, which the experts did not, so this post hoc comparison cannot show which labels are correct. The agent items have no expert labels. On 13 static benchmarks, where any credit for six agent items is false, the resolved rule with a substitute second coder credited 13 of 78 cells (16.7 percent), and 5 of 65 (7.7 percent) without one item credited on dataset provenance, an exclusion made post hoc. Under two scoring rules, 60 to 75 percent of the cells of agent items A1 to A10 were at least partly reported and 5 to 12 percent fully. MedAgentCheck is exploratory; its screening utility is not established. Audits that use language-model coders should report agreement with an external reference.",
       "analysisModel": "@cf/openai/gpt-oss-120b",
@@ -1044,6 +2347,78 @@
       }
     },
     {
+      "abstract": "Claims about generalisation rest on splitting a benchmark into familiar and novel items, and foundation models increasingly write such splits. A model-written split is itself evaluation data: it can be audited, and conclusions may depend on it. We study one case on ARC-AGI-3, a benchmark of simulated grid games without novelty annotations. A vision-language model (VLM) labels each level as familiar (S), reconfigured (V), or new (N) from rendered first frames and auxiliary game information. We freeze the labels for a pre-registered test of whether a multimodal agent reuses its self-written tools more on familiar levels, and audit them with five human annotators who had not seen the labels, a second VLM, and fixed-prompt reruns. The agent reuses about a quarter of its tools, but whether it prefers familiar levels remains inconclusive under every model label set (77% vs. 78% with the original labels). The audit shows that the comparison depends on the labeller: Cohen's $κ$ is 0.27 to 0.67 between the VLM and a human and 0.15 to 0.52 between two humans, and the sources disagree mostly on the middle category, which the comparison excludes, so the label source decides which 90 to 147 of 179 cases are compared. We distil three lessons and three open questions for evaluations that split visual benchmarks with model-written labels.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Jingzi Guo",
+        "Ge Jin",
+        "Siyang Shao",
+        "Yiren Wang",
+        "Kefei Yan",
+        "Frank F. Yang",
+        "Ziyi Yang"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.29692",
+      "paperUrl": "https://arxiv.org/abs/2612.29692",
+      "pdfUrl": "https://arxiv.org/pdf/2612.29692",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.29692"
+      ],
+      "summary": "Claims about generalisation rest on splitting a benchmark into familiar and novel items, and foundation models increasingly write such splits. A model-written split is itself evaluation data: it can be audited, and conclusions may depend on it. We study one case on ARC-AGI-3, a benchmark of simulated grid games without novelty annotations. A vision-language model (VLM) labels each level as familiar (S), reconfigured (V), or new (N) from rendered first frames and auxiliary game information. We freeze the labels for a pre-registered test of whether a multimodal agent reuses its self-written tools more on familiar levels, and audit them with five human annotators who had not seen the labels, a second VLM, and fixed-prompt reruns. The agent reuses about a quarter of its tools, but whether it prefers familiar levels remains inconclusive under every model label set (77% vs. 78% with the original labels). The audit shows that the comparison depends on the labeller: Cohen's $κ$ is 0.27 to 0.67 between the VLM and a human and 0.15 to 0.52 between two humans, and the sources disagree mostly on the middle category, which the comparison excludes, so the label source decides which 90 to 147 of 179 cases are compared. We distil three lessons and three open questions for evaluations that split visual benchmarks with model-written labels.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Auditing VLM-Written Novelty Labels Behind an Agent's Tool-Reuse Measurement",
+      "titleZh": "Auditing VLM-Written Novelty Labels Behind an Agent's Tool-Reuse Measurement",
+      "topic": "foundation",
+      "updatedAt": "2026-12-17T21:32:44Z"
+    },
+    {
+      "abstract": "Short-term electricity load demand forecasting across multiple interconnected regions is challenging and important for effective scheduling and demand management in smart grids. Yet, it is often carried out independently for each region and ignores the shared patterns that can be useful for more accurate forecasting. Using a shared architecture raises a new problem represented by negative transfer. Existing multitask approaches address this with mixture-of-experts routing, which adds parameters and architectural complexity. This paper introduces the Recursive Multitask Network (Rec.MTR) for multi-region, multi-horizon electricity demand forecasting that is parameterised by the ensemble size N. The proposed architecture replaces expert routing with weight-tied recursive blocks (looped transformer), allowing them to capture shared patterns across regions while improving forecasting performance. Rec.MTR uses a shared two-layer LSTM encoder with a weight-tied recursion block that uses gated residual updates. Each region receives its own feature-wise linear modulation conditioning and a dedicated prediction head. At N = 1, a single model (approximately 17,500 parameters) reduces the average test error of per-region baselines by 52% on five Australian NEM regions over three months of half-hourly data. At N = 5, five independently trained copies are averaged (DE-Rec.MTR), achieving the lowest error at all four forecast horizons and in sixteen of twenty region-horizon settings. A per-region transfer analysis confirms strictly positive transfer in all twenty region-horizon cells, while standard multitask backbones show negative transfer in four cells. The full ensemble totals about 87,500 parameters, comparable to five single-region models, yet delivers both higher accuracy and calibrated uncertainty estimates.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Ammar Kamoona",
+        "Hui Song",
+        "Mahdi Jalili",
+        "Peter McTaggart",
+        "Xinghuo Yu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.29763",
+      "paperUrl": "https://arxiv.org/abs/2612.29763",
+      "pdfUrl": "https://arxiv.org/pdf/2612.29763",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括uncertainty estimate。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.29763"
+      ],
+      "summary": "Short-term electricity load demand forecasting across multiple interconnected regions is challenging and important for effective scheduling and demand management in smart grids. Yet, it is often carried out independently for each region and ignores the shared patterns that can be useful for more accurate forecasting. Using a shared architecture raises a new problem represented by negative transfer. Existing multitask approaches address this with mixture-of-experts routing, which adds parameters and architectural complexity. This paper introduces the Recursive Multitask Network (Rec.MTR) for multi-region, multi-horizon electricity demand forecasting that is parameterised by the ensemble size N. The proposed architecture replaces expert routing with weight-tied recursive blocks (looped transformer), allowing them to capture shared patterns across regions while improving forecasting performance. Rec.MTR uses a shared two-layer LSTM encoder with a weight-tied recursion block that uses gated residual updates. Each region receives its own feature-wise linear modulation conditioning and a dedicated prediction head. At N = 1, a single model (approximately 17,500 parameters) reduces the average test error of per-region baselines by 52% on five Australian NEM regions over three months of half-hourly data. At N = 5, five independently trained copies are averaged (DE-Rec.MTR), achieving the lowest error at all four forecast horizons and in sixteen of twenty region-horizon settings. A per-region transfer analysis confirms strictly positive transfer in all twenty region-horizon cells, while standard multitask backbones show negative transfer in four cells. The full ensemble totals about 87,500 parameters, comparable to five single-region models, yet delivers both higher accuracy and calibrated uncertainty estimates.",
+      "tags": [
+        "uncertainty estimate"
+      ],
+      "title": "Short-term multi-region electricity demand forecasting using multitasking weight-tied recursive networks with deep ensembling",
+      "titleZh": "Short-term multi-region electricity demand forecasting using multitasking weight-tied recursive networks with deep ensembling",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-17T23:00:24Z"
+    },
+    {
       "abstract": "Chest CT report generators are built around ever larger language models (LMs). A state-of-the-art system, NV-Reason-CT, uses a 4.2B LM that reads every image token of the scan in its own sequence. We ask whether an LM of a few hundred million parameters can match such a system, and what it gives up in report quality. We propose a compute-first design in which a small LM reads a fine-tuned 3D CT encoder through cross-attention, trained by supervised fine-tuning and then reinforcement learning (RL) with group relative policy optimization (GRPO). We evaluate four LMs from 0.1B to 0.6B parameters with RadMatch, a clinically tiered LLM judge that no model is trained on. With this recipe and an off-the-shelf SPECTRE 3D CT encoder, our models match NV-Reason-CT on the headline metric of RadMatch, the significant-error rate (sER), with a different error profile: they state a third to a half fewer false significant findings and miss slightly more, and sER counts both alike. All four score a higher CRG, a label metric weighted by finding rarity. They need 4 to 8% of the training GPU-hours, run 2 to 12 times faster, and the recipe transfers to a second encoder. A few hundred million parameters therefore suffice for chest CT report generation.",
       "analysisStatus": "metadata-only",
       "authors": [
@@ -1507,7 +2882,7 @@
       "title": "Panova 1.0: A Foundation Model for Panoramic Image Generation",
       "titleZh": "Panova 1.0: A Foundation Model for Panoramic Image Generation",
       "topic": "foundation",
-      "updatedAt": "2026-12-16T14:19:18Z"
+      "updatedAt": "2026-12-18T10:33:02Z"
     },
     {
       "abstract": "Reconstructing both how a person moves and where they look from everyday monocular video is essential for virtual reality, character animation, and embodied robotics. While 3D human mesh recovery (HMR) models now predict accurate 3D pose and shape from a single image, 3D gaze estimation still relies on visible frontal faces, large-scale head-crop weak supervision, or complex multi-modal pipelines. We revisit 3D gaze estimation from a body-centric perspective: can a pretrained 3D HMR model also serve as a foundation for gaze estimation? Our key insight is that its reconstructed body geometry provides a structural prior for gaze even when facial cues are unavailable, while its visual features supply complementary appearance cues, especially when the face is visible. We introduce 3D Body Gaze (3BG), a lightweight, backbone-agnostic dual-stream gaze decoder that extends frozen HMR models to jointly recover 3D body meshes and gaze from a single person crop in one forward pass. In the backbone's native 3D head frame, 3BG pairs a pixel-free 3D skeleton stream with a visual stream, supervises each solely with a von Mises-Fisher (vMF) negative log-likelihood, and combines their estimates via closed-form concentration-weighted spherical fusion. Using only standard single-dataset supervision, 3BG with SAM 3D Body achieves errors of 11.4, 16.6, and 18.5 degrees on GFIE, zero-shot CAD-120, and GAFA, outperforming every compared baseline, including multi-modal pipelines and head-crop models pre-trained on millions of pseudo-labelled web heads; with CameraHMR, it achieves 12.2, 15.5, and 19.3 degrees. By accurately recovering 3D gaze across frontal, occluded, and back-facing views while leaving the 3D body mesh untouched, 3BG provides a plug-and-play interface for digital human capture and for learning from third-person human videos in robotics.",
