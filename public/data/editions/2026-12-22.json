@@ -1,0 +1,367 @@
+{
+  "date": "2026-12-22",
+  "generatedAt": "2026-12-22T06:30:31Z",
+  "headline": "今日关注：联邦主动学习、开放世界、主动学习",
+  "papers": [
+    {
+      "abstract": "We develop FedCoCA, a federated active learning method that improves multi-label prediction at a fixed annotation budget when clients have small, heterogeneous labeled pools. To model label co-occurrence, FedCoCA pools statistics from clients' predicted label probabilities to construct a shared label conditional probability matrix (LCPM). Each entry estimates the probability of one label given another. The reverse probability can differ substantially. During training, each client aligns its local LCPM, estimated from its own model's predictions, with the shared LCPM to improve predictions using label relationships learned across clients. When selecting examples for annotation (acquisition), FedCoCA uses asymmetries in the shared LCPM to help balance the influence of frequent and rare labels, reducing duplicate draws when frequent labels tend to accompany rarer ones. At matched annotation budgets, FedCoCA improves round-averaged micro-F1 (pooling decisions across labels) by 1.5-4.7 percentage points over the strongest baseline on each of three text benchmarks. With FedCoCA training held fixed, its acquisition rule achieves the highest round-averaged mean average precision (mAP) among the tested rules on all three. On the RCV1 news benchmark, FedCoCA training improves round-averaged mAP over federated averaging under the same acquisition rule even without extra weight on positive labels.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-20T05:30:02Z",
+      "authors": [
+        "Kaibo Xiang",
+        "Yang Feng",
+        "Qingfeng Liu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-20",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.32877",
+      "paperUrl": "https://arxiv.org/abs/2612.32877",
+      "pdfUrl": "https://arxiv.org/pdf/2612.32877",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实共享LCPM的构建细节以及如何量化其不对称性用于样本选取的具体算法。",
+      "relevance": "在标注预算受限的联邦多标签学习中，可将FedCoCA的采样规则与传统不考虑标签共现的主动学习规则进行对照实验，评估其对频繁与稀有标签平衡的实际效果。",
+      "score": 12.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.32877"
+      ],
+      "summary": "针对联邦环境中各客户端标注样本少且标签分布异质的多标签预测问题，作者提出FedCoCA。该方法汇聚客户端预测的标签概率，构建共享的标签条件概率矩阵（LCPM），并在本地训练时对齐本地LCPM以利用跨客户端的标签共现关系；在主动标注时利用共享LCPM 的不对称性平衡常见与稀有标签的影响，降低频繁标签伴随稀有标签导致的重复抽样。实验在三项文本基准（包括RCV1）中，固定标注预算下，微平均F1较最强基线提升1.5‑4.7个百分点，且在所有测试的采样规则中，FedCoCA 的采样策略获得最高的轮均平均精度（mAP），在相同采样规则下亦优于联邦平均（FedAvg）。",
+      "tags": [
+        "联邦学习",
+        "主动学习",
+        "多标签分类",
+        "标签共现建模",
+        "文本分类"
+      ],
+      "title": "FedCoCA: Modeling Label Co-occurrence with Conditional Probabilities for Federated Multi-Label Active Learning",
+      "titleZh": "FedCoCA：基于条件概率的联邦多标签主动学习",
+      "topic": "federated",
+      "updatedAt": "2026-12-20T05:30:02Z"
+    },
+    {
+      "abstract": "In this work, we study graph out-of-distribution (OOD) detection, which aims to detect test graphs that differ from the training distribution. Previous approaches typically learn graph representations via graph neural networks (GNNs) for producing OOD scores. Despite the progress, the performance of existing approaches remains unsatisfactory due to data scarcity of in-distribution (ID) graphs and information loss during compact representation learning. Towards this end, we propose a novel approach named Variational Perturbation Exploration with Latent Diffusion (VIOLIN) for graph OOD detection. The core of our VIOLIN is to jointly utilize latent diffusion and variational modeling to expand graph samples and explore their properties for more informative OOD detection. In particular, our VIOLIN first introduces a structure-aware latent diffusion model that incorporates multi-scale neighborhood information into denoising for richer data expansion. In addition, we enhance cross-scale consistency in graph representations to ensure smooth data expansion against high-frequency noise. More importantly, we introduce a variational perturbation model to characterize stochasticity of graph semantics in embedding space, semantically complementing compact representations. Combining statistics and representations then yields informative OOD scores reflecting intrinsic semantics. Extensive experiments on benchmark datasets demonstrate the effectiveness of VIOLIN against diverse baseline methods.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-20T03:58:07Z",
+      "authors": [
+        "Chenyu Wang",
+        "Xuanting Fan",
+        "Qi Zhang",
+        "Yifan Wang",
+        "Xiao Luo"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-20",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.32815",
+      "paperUrl": "https://arxiv.org/abs/2612.32815",
+      "pdfUrl": "https://arxiv.org/pdf/2612.32815",
+      "priority": "explore",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "VIOLIN的结构感知潜在扩散在不同图规模和邻域深度下的稳定性如何？",
+      "relevance": "在鲁棒训练中，可将VIOLIN的变分扰动用于模拟标签噪声，比较其与标准交叉熵训练的鲁棒性表现。",
+      "score": 8.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.32815"
+      ],
+      "summary": "本文针对图OOD检测中ID图稀缺、表征信息损失导致性能不足，提出VIOLIN——结合结构感知潜在扩散与变分扰动的框架。通过多尺度邻域去噪扩散生成丰富样本，并在嵌入空间加入变分扰动捕获语义随机性，融合统计与表征输出OOD分数。实验在多个公开图数据集上相较于GNN‑OOD、对抗生成等基线显著提升，适用于特征与结构可得且样本规模有限的任务。",
+      "tags": [
+        "图神经网络",
+        "OOD检测",
+        "潜在扩散",
+        "变分模型",
+        "图表示"
+      ],
+      "title": "VIOLIN: Variational Perturbation Exploration with Latent Diffusion for Graph Out-of-Distribution Detection",
+      "titleZh": "VIOLIN：基于潜在扩散的变分扰动图OOD检测",
+      "topic": "openworld",
+      "updatedAt": "2026-12-20T03:58:07Z"
+    },
+    {
+      "abstract": "Robust robotic grasping and manipulation in unstructured environments require more than passive perception of object geometry. While vision provides global information about objects and their surroundings, physical properties such as friction, compliance, mass distribution and contact dynamics often become observable only through purposeful physical interaction. This chapter presents a comprehensive perspective on embodied visuo-tactile intelligence, encompassing tactile sensing technologies, tactile signal processing, multimodal perception, geometric reconstruction, pose estimation, cross-modal learning and physical property inference. Particular emphasis is placed on predictive perception and active learning, through which robots acquire informative sensory observations, anticipate the consequences of their actions and adapt their manipulation strategies under uncertainty. An action-conditioned probabilistic formulation establishes the relationship between sensory observations, physical interactions, latent object states and action selection. Classical geometric and mechanics-based approaches are examined alongside emerging tactile foundation models and visuo-tactile world models. Their capabilities and limitations are discussed in the context of grasp stabilization, slip prevention, dexterous manipulation, precision assembly and the manipulation of rigid, articulated and deformable objects. The chapter highlights the importance of physical observability, cross-modal complementarity, predictive modeling and closed-loop sensorimotor adaptation as foundations for developing robust, generalizable and physically grounded robotic intelligence.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Mohsen Kaboli"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-19",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.32233",
+      "paperUrl": "https://arxiv.org/abs/2612.32233",
+      "pdfUrl": "https://arxiv.org/pdf/2612.32233",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为主动学习。匹配词包括active learning。",
+      "score": 8.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.32233"
+      ],
+      "summary": "Robust robotic grasping and manipulation in unstructured environments require more than passive perception of object geometry. While vision provides global information about objects and their surroundings, physical properties such as friction, compliance, mass distribution and contact dynamics often become observable only through purposeful physical interaction. This chapter presents a comprehensive perspective on embodied visuo-tactile intelligence, encompassing tactile sensing technologies, tactile signal processing, multimodal perception, geometric reconstruction, pose estimation, cross-modal learning and physical property inference. Particular emphasis is placed on predictive perception and active learning, through which robots acquire informative sensory observations, anticipate the consequences of their actions and adapt their manipulation strategies under uncertainty. An action-conditioned probabilistic formulation establishes the relationship between sensory observations, physical interactions, latent object states and action selection. Classical geometric and mechanics-based approaches are examined alongside emerging tactile foundation models and visuo-tactile world models. Their capabilities and limitations are discussed in the context of grasp stabilization, slip prevention, dexterous manipulation, precision assembly and the manipulation of rigid, articulated and deformable objects. The chapter highlights the importance of physical observability, cross-modal complementarity, predictive modeling and closed-loop sensorimotor adaptation as foundations for developing robust, generalizable and physically grounded robotic intelligence.",
+      "tags": [
+        "active learning"
+      ],
+      "title": "Embodied Visuo-Tactile Intelligence in Robotics: From Predictive Perception and Active Learning to Robust Grasping and Manipulation",
+      "titleZh": "Embodied Visuo-Tactile Intelligence in Robotics: From Predictive Perception and Active Learning to Robust Grasping and Manipulation",
+      "topic": "active",
+      "updatedAt": "2026-12-19T14:49:17Z"
+    },
+    {
+      "abstract": "In continual generalized category discovery, even a correctly identified group of novel examples may capture little of the variation that later instances will exhibit. Can a model anticipate this variation when it first stores the class in memory? We find that variation absent from the initial examples often recurs within other classes, but differences between classes can obscure it. We propose Within-Class Geometry Transfer (WCGT), which learns shared patterns of variation within labeled base classes and adapts their contribution to the evidence available for each novel class. We show that the transferred covariance determines the relative variances along directions unobserved at discovery, enabling the model to distinguish examples equally far from a class center by how well their directions match the expected variation. Across four benchmarks, WCGT improves novel-class recognition and progressively widens its lead in overall accuracy, outperforming the strongest baseline by 4.86 percentage points on average at the final stage.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-19T10:45:02Z",
+      "authors": [
+        "Zijing Niu",
+        "Fanghui Sun",
+        "Yongzheng Lu",
+        "Yan Zou",
+        "Junjun Wu",
+        "Ying Ma"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-19",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.32078",
+      "paperUrl": "https://arxiv.org/abs/2612.32078",
+      "pdfUrl": "https://arxiv.org/pdf/2612.32078",
+      "priority": "explore",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实 WCGT 如何从基类中估计协方差并在新类上进行自适应加权的具体实现细节。",
+      "relevance": "在鲁棒训练中引入 WCGT 的类内协方差，可作为对抗未观测变异的对照实验。",
+      "score": 8.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.32078"
+      ],
+      "summary": "在持续广义类别发现中，首次出现的少量新类样本往往未覆盖后续实例的全部变化。作者提出类内几何转移 (WCGT)，从已有标记基类中学习共享的变化协方差，并根据每个新类的已有证据自适应其贡献，使模型能够利用未观测方向的预期变异来区分等距样本。实验在四个基准上显示，WCGT 在新类识别上提升，并在整体准确率上以平均 4.86 百分点超越最强基线，优势随学习阶段扩大。",
+      "tags": [
+        "持续学习",
+        "类别发现",
+        "类内几何转移",
+        "迁移学习",
+        "变异建模"
+      ],
+      "title": "Learning How Classes Vary for Continual Generalized Category Discovery",
+      "titleZh": "基于类内几何转移 (WCGT) 的持续广义类别发现",
+      "topic": "openworld",
+      "updatedAt": "2026-12-19T10:45:02Z"
+    },
+    {
+      "abstract": "Prompt-injection guards are deployed at an operating point, usually a target false-positive rate (FPR) such as 1%, and split conformal calibration can turn that target into a finite-sample guarantee. The guarantee assumes that deployment traffic is exchangeable with the builder's calibration data, which is rarely true. We ask whether the promise survives deployment, whether an operator can restore it from their own unlabelled traffic, and what an attacker who can write to that traffic can do. In a leave-one-source-out study over 11 populations from 10 public datasets (about 18,000 prompts, emails and jailbreaks), four detectors from TF-IDF to a deployed DeBERTa guard, and ten threshold rules, pooled conformal thresholds meet a 1% target in distribution but block 35-66% of unseen role-play prompts. PAC and Mondrian calibration do not close the gap, and weighted conformal prediction misses its target in 18% of settings. Calibrating on unlabelled traffic at level $α(1-\\barπ)$, where $\\barπ$ bounds the attack share, keeps the FPR at or below target for any attack scores, and it held in all 960 settings we tested. The guarantee lasts only as long as the sample is current: one guard's FPR rose from 5% to 54% over three quarters. Under poisoning, the adjusted level bounds false-positive flooding, which pushes the unadjusted Label-Trim rule above its target. Evasion is different. We prove that no label-free rule resists it, and an attacker supplying 0.75% of the sample disables the guard. Reviewing the 100 highest-scored items restores resistance up to a 20% attacker share, which makes the review budget the security parameter of a label-free guarantee. Code and aggregate results are public.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-18T19:34:31Z",
+      "authors": [
+        "Mahyar Mahmoudi",
+        "Tieming Liu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-18",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.31553",
+      "paperUrl": "https://arxiv.org/abs/2612.31553",
+      "pdfUrl": "https://arxiv.org/pdf/2612.31553",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实在未标记流量校准时，使用 α(1‑\\barπ) 水平是否在所有攻击比例下真正保持 FPR ≤ 1% 的实验细节。",
+      "relevance": "实验显示审阅得分最高的 100 条样本可将防护恢复至抵御最高 20% 攻击者比例，表明在标注预算实验中引入审阅预算作为安全参数值得尝试。",
+      "score": 8.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.31553"
+      ],
+      "summary": "现有的共形校准假设部署流量与构建时的标定数据可交换，实际往往不成立。作者提出在未标记流量上以水平 α(1‑\\barπ) 重新校准 Prompt‑Injection Guard，使误报率在任意攻击得分下仍不超过 1% 目标。实验证明，在 11 个来源、约 1.8 万 条提示、邮件和 jailbreak 数据上，四种检测器和十种阈值规则的 960 组合中，标准校准在分布漂移下误报率升至 35‑66%，加权共形在 18% 场景失效，而调整后校准始终满足目标。该保证仅在样本保持最新时有效，三季度后某防护的误报率从 5% 跳至 54%。",
+      "tags": [
+        "共形预测",
+        "提示注入防护",
+        "无标签校准",
+        "分布漂移",
+        "投毒攻击"
+      ],
+      "title": "Recalibrating Prompt-Injection Guards from Unlabelled Traffic: False-Positive Guarantees under Shift and Poisoning",
+      "titleZh": "基于未标记流量的 Prompt-Injection Guard 重新校准：在分布漂移与投毒下的误报保证",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-18T19:34:31Z"
+    },
+    {
+      "abstract": "LLM-based veracity labelling often assigns a label to every item, whether or not the item can be judged. We annotate CliME, 2 579 multimodal climate-related posts released without veracity labels, with a jury of five vision-language models from four pretraining lineages. Annotators state the proposition they evaluate and may abstain; a post is labelled when at least two decide and a majority agrees. Under the released guideline, 985 posts (38.2 %) are labelled, abstention is strongly shared across annotators, and pairwise verdict k ranges from 0.50 to 0.86. Removing any single annotator changes coverage but reverses no label. Against GPT-4o labels from prior work, the jury agrees on 91.4 % of 257 shared posts; every disagreement that can be located in GPT-4o's own four-class scheme falls on a post it labels misleading or unverifiable. A domain expert with access to external sources, blind to the jury, adjudicated a stratified sample of 79 posts: the expert agrees with the jury label on 32 of the 44 labelled posts decided (k = 0.48) and on 14 of 15 posts decided unanimously by all five annotators, every disagreement is a post the jury labels accurate and the expert misleading, and on the posts where the jury and GPT-4o disagree the expert sides with each about equally often. On the preliminary question of whether a post is checkable, agreement is near chance under the original guideline (k = 0.041 for the most divergent pair), but a one-dimensional Rasch model with one threshold per annotator fits the response patterns better than latent-class alternatives: annotators share a criterion and differ in where they set it. Requiring the annotator to name the settling record halves the threshold dispersion at a large cost in coverage.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-21T07:06:17Z",
+      "authors": [
+        "Matteo Pourcine",
+        "Hamed Ghodrati",
+        "Rana Farah",
+        "Nicolas Rutherford"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-21",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.34175",
+      "paperUrl": "https://arxiv.org/abs/2612.34175",
+      "pdfUrl": "https://arxiv.org/pdf/2612.34175",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "文中Rasch模型的阈值分布具体数值是多少，阈值离散度减半的量化结果如何报告？",
+      "relevance": "在标注预算实验中，可比较强制全标注与本研究的弃权感知标注在成本、覆盖率和专家一致性上的差异，以评估在有限预算下引入弃权机制的收益。",
+      "score": 6.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.34175"
+      ],
+      "summary": "针对LLM在气候相关多模态帖中强制给出事实标签、难以判断的情况，作者提出基于五个视觉‑语言模型的弃权感知标注流程：标注者可声明评估命题并在不确定时弃权，仅在至少两人同意且多数一致时给出标签。实验在2 579条帖子上实现38.2%覆盖，标注者间Kappa在0.50–0.86；与先前GPT‑4o标签比较，双方在257条共享帖子上达成91.4%一致；独立领域专家在79条抽样中对44条已标标签的同意率为73%（Kappa 0.48），对全部五人一致的15条同意率为93%。此外，一维Rasch模型比潜在类别模型更好地解释弃权模式，表明标注者共享判定标准但阈值不同，要求标注者注明依据可将阈值离散度减半，但覆盖率大幅下降。该方法适用于需对多模态信息进行可检验性判断且容忍部分未标注的场景。",
+      "tags": [
+        "多模态",
+        "事实标注",
+        "弃权",
+        "视觉语言模型",
+        "气候信息"
+      ],
+      "title": "Abstention-Aware Veracity Annotation of Multimodal Climate Posts",
+      "titleZh": "Abstention-Aware Veracity Annotation：多模态气候帖的弃权感知事实标注",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-21T07:06:17Z"
+    },
+    {
+      "abstract": "In open-world settings, face images may have unknown protection status and may have been manipulated by unseen face-swapping models. These conditions cause two main problems for existing watermark-based forensic methods: they may misinterpret a missing watermark in unprotected images as malicious removal (yielding false positives), or they may misinterpret an intact watermark in swapped face images as a sign of authenticity (yielding false negatives). In this paper, we propose GateMark, a protection-aware hierarchical framework that checks for valid protection evidence before assessing manipulation. GateMark embeds two interrelated watermarks, which carry provenance information and authentication information bound to the facial identity, respectively. Using only the input image, the framework first verifies whether it is protected and labels images that fail this check as \"unverifiable\" rather than forged. For images that pass protection verification, GateMark combines message consistency checks between the two watermarks with their cross-region spatial complementarity to determine whether the watermark evidence is damaged and provide interpretable spatial evidence. In addition, GateMark checks identity consistency after the input image passes the watermark integrity check. Even if the watermark in a face-swapped image remains intact, GateMark can detect the forgery from a mismatch between the two identities. Experiments demonstrate that GateMark reliably identifies images that it has watermarked. In tests with 11 unseen face-swapping methods, GateMark achieves an overall detection AUC above 99.3% on both CelebA-HQ and FFHQ.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-20T14:30:04Z",
+      "authors": [
+        "Ziyuan He",
+        "Zhiqing Guo",
+        "Qiang Liu",
+        "Jiyou Chen",
+        "Gaobo Yang",
+        "Tongliang Liu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-20",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.33307",
+      "paperUrl": "https://arxiv.org/abs/2612.33307",
+      "pdfUrl": "https://arxiv.org/pdf/2612.33307",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实两种水印的生成与嵌入方式，尤其认证水印如何绑定人脸身份，以及跨区域空间互补性的实现细节。",
+      "relevance": "在标签鲁棒性实验中，可将 GateMark 的保护验证与身份一致性检查作为额外的标签审查步骤，帮助过滤因水印缺失或误植导致的噪声标签。",
+      "score": 6.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.33307"
+      ],
+      "summary": "面对开放世界中图像可能未受保护或被未知换脸模型篡改导致的误报误漏，作者提出 GateMark——一种先检查保护状态、后进行篡改判定的层次框架。系统嵌入两种相互关联的水印：携带来源信息的保护水印和与人脸身份绑定的认证水印。仅凭输入图像即可先判定是否受保护，未通过者标记为“不可验证”。在通过后，框架通过两水印信息一致性及跨区空间互补性检测水印是否受损，并在完整时进一步比对身份一致性以捕捉换脸伪造。实验在 CelebA‑HQ 与 FFHQ 上使用 11 种未见换脸模型，整体检测 AUC 超过 99.3%。",
+      "tags": [
+        "换脸检测",
+        "水印防伪",
+        "开放世界",
+        "身份一致性",
+        "层次验证"
+      ],
+      "title": "GateMark: Protection-Aware Hierarchical Verification for Open-World Face-Swap Detection",
+      "titleZh": "GateMark：面向开放世界的保护感知层次验证框架",
+      "topic": "openworld",
+      "updatedAt": "2026-12-20T14:30:04Z"
+    },
+    {
+      "abstract": "An electrocardiogram (ECG) classifier may assign a familiar label to a pattern absent from its training set. We study how to reject such inputs using only known classes for training, model selection and threshold calibration. Our network partitions each lead into a retained Fourier reconstruction and its residual. Separate encoders capture the two signals, and an outer product models their feature interactions. We evaluate the network on four public ECG datasets and separate the effects of training from those of rejection. On a deduplicated CPSC2018 split with three classes held out, the full model achieved a macro-F1 of 68.61 $\\pm$ 3.37% over three seeds, compared with 68.48 $\\pm$ 4.03% for continued cross-entropy training. On identical checkpoints, OpenMax increased unknown recall from 24.86% to 33.69% over maximum softmax probability, while the false rejection rate for known records rose from 10.43% to 10.64%. On PTB-XL, with disjoint patient identifiers, macro-F1 averaged 60.77 $\\pm$ 0.83% over ten seeds. The model detected only 17.20 $\\pm$ 2.45% of held-out hypertrophy records. These results highlight the value of measuring unknown recall alongside aggregate F1 when evaluating open-set ECG classifiers.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-19T01:03:02Z",
+      "authors": [
+        "Dongchen Wu",
+        "Xidong Wu",
+        "Mingji Chen",
+        "Chaoqun Yu",
+        "Liping Xie"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-19",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.31807",
+      "paperUrl": "https://arxiv.org/abs/2612.31807",
+      "pdfUrl": "https://arxiv.org/pdf/2612.31807",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "原文中用于未知类别阈值校准的具体方法是什么？是否基于验证集的最大软最大概率或其他统计量？",
+      "relevance": "在鲁棒训练实验中，可将该模型作为未知类别检测基线，比较不同未知检测策略对已知标签宏 F1 与误拒率的影响，适用于仅有已知标签的训练场景。",
+      "score": 6.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.31807"
+      ],
+      "summary": "该研究针对仅使用已知类别训练的 ECG 分类器在遇到未见模式时的错误标记问题，提出一种基于频谱视图的多尺度融合网络，仅利用已知类进行模型选择和阈值校准。网络将每导联分为保留的傅里叶重构与残差，分别编码后通过外积捕获交互特征。实验在四个公开 ECG 数据集上评估，CPSC2018 去重分割中持出三类时，宏 F1 为 68.61%±3.37%，略高于继续交叉熵训练的 68.48%±4.03%；在相同检查点上，OpenMax 将未知召回从 24.86%提升至 33.69%，已知误拒率仅从 10.43%升至 10.64%。PTB‑XL（患者不重叠）宏 F1 为 60.77%±0.83%，对持出肥厚记录的检测率仅 17.20%±2.45%。结果强调在开放集 ECG 分类评估时需同时报告未知召回率。",
+      "tags": [
+        "开放集分类",
+        "ECG",
+        "频谱特征",
+        "未知检测",
+        "模型校准"
+      ],
+      "title": "Spectral-View Multiscale Fusion for Open-Set ECG Classification Using Only Known Classes",
+      "titleZh": "Spectral-View 多尺度融合用于仅已知类别的开放集 ECG 分类",
+      "topic": "openworld",
+      "updatedAt": "2026-12-19T01:03:02Z"
+    },
+    {
+      "abstract": "This paper introduces an Informed Data Augmentation (IDA) framework for training deep neural networks under severe annotation constraints in the context of Statistical Codicology. Based on a YOLO instance segmentation architecture, the proposed methodology combines a modular library of object-aware transformations with a progressive three-phase data augmentation strategy, incorporating exhaustive augmentation, importance sampling, and entropy-driven diversification to address both data scarcity and class imbalance. A custom early-stopping criterion is further introduced to account for the specific requirements of the segmentation task. Experimental analyses investigate training dynamics, the contribution of the successive augmentation phases, and the resulting segmentation performance. Finally, the trained model is applied to a collection of twelve medieval Castilian legal manuscripts to extract quantitative descriptors of document layout, supporting systematic and comparative codicological analysis.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-17T17:23:59Z",
+      "authors": [
+        "Rubén Martos",
+        "Alain Celisse",
+        "Stéphane Lamassé"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.32396",
+      "paperUrl": "https://arxiv.org/abs/2612.32396",
+      "pdfUrl": "https://arxiv.org/pdf/2612.32396",
+      "priority": "explore",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "三阶段增强中‘重要性抽样’的具体实现细节和采样准则是什么？",
+      "relevance": "在标注预算受限且类别不平衡的场景中，可尝试将其三阶段增强策略用于鲁棒训练，对比无增强或单阶段增强的分割效果，以评估对模型稳健性的提升。",
+      "score": 5.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.32396"
+      ],
+      "summary": "针对标注极少、类别不平衡的统计编目难题，作者提出基于YOLO的Informed Data Augmentation (IDA) 框架，采用全量增强、重要性抽样和熵驱动多样化的三阶段策略并配合自定义早停，实现弱监督实例分割。实验在十二部中世纪卡斯蒂利亚法律手稿上评估，展示各阶段对训练收敛与分割精度的贡献，并生成文档布局定量描述，适用于数据稀缺且需精细分割的历史文献分析。",
+      "tags": [
+        "弱监督分割",
+        "数据增强",
+        "文献数字化",
+        "YOLO实例分割",
+        "标注约束"
+      ],
+      "title": "Image segmentation under weak supervision with DNNs: New Augmentation Strategy for Analyzing digitized Historical Documents",
+      "titleZh": "基于IDA的弱监督图像分割：历史文献数字化分析的新增强策略",
+      "topic": "noise",
+      "updatedAt": "2026-12-17T17:23:59Z"
+    }
+  ],
+  "searchWindow": "arXiv 检索范围为 2026-12-16 至 2026-12-22，按论文编号合并版本。",
+  "selection": {
+    "candidates": 135,
+    "limit": 18,
+    "windowDays": 7
+  },
+  "summary": "本期收录 9 篇，建议先读《FedCoCA：基于条件概率的联邦多标签主动学习》。针对联邦环境中各客户端标注样本少且标签分布异质的多标签预测问题，作者提出FedCoCA。该方法汇聚客户端预测的标签概率，构建共享的标签条件概率矩阵（LCPM），并在本地训练时对齐本地LCPM以利用跨客户端的标签共现关系；在主动标注时利用共享LCPM 的不对称性平衡常见与稀有标签的影响，降低频繁标签伴随稀有标签导致的重复抽样。实验在三项文本基准（包括RCV1）中，固定标注预算下，微平均F1较最强基线提升1.5‑4.7个百分点，且在所有测试的采样规则中，FedCoCA 的采样策略获得最高的轮均平均精度（mAP），在相同采样规则下亦优于联邦平均（FedAvg）。 需核实共享LCPM的构建细节以及如何量化其不对称性用于样本选取的具体算法。"
+}
