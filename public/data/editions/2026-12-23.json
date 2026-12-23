@@ -1,0 +1,427 @@
+{
+  "date": "2026-12-23",
+  "generatedAt": "2026-12-23T05:47:27Z",
+  "headline": "今日关注：大模型辅助标注、主动学习、开放世界",
+  "papers": [
+    {
+      "abstract": "Training on translated data is widely used to improve multilingual capabilities, particularly for low-resource languages. However, translated data can contain noise, making effective data selection crucial. While data quality can help identify noisy instances, it does not indicate how informative an instance is for learning. We therefore propose selecting translated data by jointly considering data quality and example difficulty. We study this approach in extraction tasks, where predictions are made over words or phrases and must be precisely grounded in the input text. Such tasks pose a particular challenge for translation: label annotations may become invalid after translation even when sentence-level translation quality is high. We find that standard machine translation metrics fail to capture such errors, motivating the use of label transfer accuracy, which we assess using an LLM-as-a-judge. We evaluate our selection strategies by fine-tuning an LLM on English extraction tasks and their translations into 20 languages. Our results show that selection based on quality alone generally outperforms random selection, while additionally prioritizing high-quality instances within a target difficulty range yields further improvements on 8 evaluation datasets. Finally, fine-tuning on translated data remains beneficial even for LLMs with strong multilingual capabilities, outperforming few-shot prompting on 6 of 8 datasets.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-22T18:09:46Z",
+      "authors": [
+        "Duong Minh Le",
+        "Wei Xu",
+        "Alan Ritter"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-22",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.37620",
+      "paperUrl": "https://arxiv.org/abs/2612.37620",
+      "pdfUrl": "https://arxiv.org/pdf/2612.37620",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "原文中使用的 LLM‑as‑a‑judge 如何实现标签转移准确率的评估，具体的提示或评分标准是什么？",
+      "relevance": "在标注预算受限的情况下，可将质量‑难度感知的选样与仅基于翻译BLEU的选样进行对照实验，观察相同预算下抽取准确率的提升幅度。",
+      "score": 9.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.37620"
+      ],
+      "summary": "该工作指出仅靠翻译质量无法衡量实例对学习的贡献，提出在多语言抽取任务中同时考虑翻译质量和示例难度进行数据选择。利用 LLM 评估标签转移准确率，比较了仅基于质量、随机以及质量加难度范围的策略，在 20 语言的 8 个数据集上实验，结果显示质量筛选优于随机，加入难度约束进一步提升性能，并且即使是强多语言 LLM，精选翻译数据微调仍优于少样本提示。",
+      "tags": [
+        "多语言抽取",
+        "数据选择",
+        "翻译质量",
+        "示例难度",
+        "LLM微调"
+      ],
+      "title": "Quality- and Difficulty-Aware Data Selection for Multilingual Extraction",
+      "titleZh": "质量与难度感知数据选择用于多语言抽取",
+      "topic": "foundation",
+      "updatedAt": "2026-12-22T18:09:46Z"
+    },
+    {
+      "abstract": "Active learning (AL) aims to reduce labeling effort by selecting examples for annotation. AL methods are commonly compared by accuracy at the same annotation budget. However, many small acquisition batches or a few large ones can reach the same budget with different model updates and potentially different accuracies. We study this schedule dependence in Deep AL by defining the schedule gap, which measures the average accuracy difference between acquisition schedules at shared cumulative budgets. Across ten methods and five natural and medical image classification datasets, the mean schedule gap ranges from 1.42% to 4.26%, and methods with low schedule sensitivity do not necessarily achieve the strongest predictive performance. Motivated by this observation, we introduce ALPS, a scheduler that distributes each acquisition batch across representativeness, coverage, and uncertainty using the estimated learner state. ALPS achieves the highest average predictive performance while maintaining a mean schedule gap of 1.78%, with its largest gains on the medical imaging datasets. Our results show that cumulative budget reflects acquired supervision, but does not fully characterize the learner state or which acquisition strategy is most useful next.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-22T13:50:34Z",
+      "authors": [
+        "Julia Machnio",
+        "Dustin Carrión-Ojeda",
+        "Simone Schaub-Meyer",
+        "Mads Nielsen",
+        "Mostafa Mehdipour Ghazi"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-22",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.37076",
+      "paperUrl": "https://arxiv.org/abs/2612.37076",
+      "pdfUrl": "https://arxiv.org/pdf/2612.37076",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实ALPS是如何估计学习者状态并在代表性、覆盖度和不确定性三类准则间分配样本的具体实现细节。",
+      "relevance": "在选样实验中，比较不同批次大小或调度策略对同等预算下模型精度的影响，可采用ALPS的调度方式作为对照。",
+      "score": 9.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.37076"
+      ],
+      "summary": "本文指出在深度主动学习中，同等标注预算下不同获取批次调度会导致模型精度差异，提出调度差距（schedule gap）衡量共享累计预算时的平均准确率差。实验在十种主动学习方法和五个自然及医学图像分类数据集上发现，调度差距平均为1.42%–4.26%，且低调度敏感性并不保证最高预测性能。基于此，作者设计调度器ALPS，依据学习者状态在代表性、覆盖度和不确定性之间分配样本，在保持平均调度差距1.78%的同时实现最高平均精度，尤其在医学影像数据上收益显著。",
+      "tags": [
+        "主动学习",
+        "样本调度",
+        "医学影像",
+        "模型不确定性",
+        "批次大小"
+      ],
+      "title": "Same Budget, Different Learner: Schedule Gap in Active Learning",
+      "titleZh": "相同预算，不同学习者：主动学习中的调度差距与ALPS调度器",
+      "topic": "active",
+      "updatedAt": "2026-12-22T13:50:34Z"
+    },
+    {
+      "abstract": "Federated distillation enables collaborative learning across heterogeneous client models by exchanging soft labels on a shared proxy dataset. Advanced methods employ density-ratio estimators to learn each client's data distribution and filter out-of-distribution (OOD) proxy samples, adding a distribution-learning stage whose cost grows from linear to cubic with the number of samples, overloading resource-constrained edge platforms. We propose Fed-OOD, which applies post-hoc OOD detection to proxy data, removing the distribution-learning stage and reducing the filtering overhead by reusing each client's own outputs. Across model initialization regimes and extreme data and model heterogeneity, Fed-OOD achieves the highest performance in 14 of 20 settings compared to baseline methods, while on-device profiling on an NVIDIA Jetson AGX Orin shows Fed-OOD filtering consumes substantially fewer computational resources than density-ratio estimators. Overall, our results demonstrate that Fed-OOD is a lightweight framework suitable for edge platforms and maintains competitive distillation performance across heterogeneous edge environments.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-22T18:26:51Z",
+      "authors": [
+        "Ahmed Mujtaba",
+        "Gleb Radchenko",
+        "March Masana",
+        "Radu Prodan"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-22",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.37660",
+      "paperUrl": "https://arxiv.org/abs/2612.37660",
+      "pdfUrl": "https://arxiv.org/pdf/2612.37660",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "Fed‑OOD的后验OOD检测具体采用了哪种阈值策略，是否基于最大软标签概率或其他度量？",
+      "relevance": "在标签噪声鲁棒训练中，可尝试将Fed‑OOD的后验OOD过滤用于剔除噪声软标签，以降低标注噪声对模型的影响，适用于边缘设备的轻量化训练。",
+      "score": 8.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.37660"
+      ],
+      "summary": "针对联邦蒸馏在异构客户端上需通过密度比估计学习数据分布并过滤OOD代理样本，导致计算开销随样本数从线性升至立方的资源瓶颈，作者提出Fed‑OOD，采用后验OOD检测直接利用客户端自身软标签去除分布学习阶段，从而显著降低过滤成本。实验在14/20种模型初始化、数据与模型异构设置下均超越基线，并在NVIDIA Jetson AGX Orin上测得过滤时间与计算量均远低于密度比估计方法，表明该框架在资源受限边缘平台仍能保持竞争性蒸馏性能。",
+      "tags": [
+        "联邦学习",
+        "蒸馏",
+        "异常检测",
+        "边缘计算",
+        "轻量化"
+      ],
+      "title": "Towards Lightweight Federated Distillation via Post-Hoc Out-of-Distribution Detection",
+      "titleZh": "Fed-OOD：面向轻量化联邦蒸馏的后验异常检测",
+      "topic": "openworld",
+      "updatedAt": "2026-12-22T18:26:51Z"
+    },
+    {
+      "abstract": "Large language models rely heavily on high-quality data, making annotation and curation central to their development. As models become more capable, curation is increasingly shifting from labeling from scratch toward reviewing, correcting, or rejecting existing outputs. These workflows naturally produce before/after correction records, a structure largely overlooked in conventional learning from noisy labels. We formalize this setting as \\emph{Learning from Partially Corrected Labels} (PCL), where every instance has a potentially noisy label and a subset additionally reveals its correction. We show that this additional observation fundamentally changes identifiability under instance-dependent label noise: while the noise process is generally non-identifiable from noisy labels alone, partial correction pairs make the underlying correction process identifiable under mild audit conditions. Building on this result, we develop a learning framework with finite-sample guarantees, yielding an $O(1/\\sqrt{n_e})$-type correction estimation rate under an additional estimation-rate condition. We evaluate PCL across image and text settings, including human-noise benchmarks and historical curation data, and further translate the approach into a real annotation pipeline through a prospective user study. Our results show that correction histories provide reusable supervision for improving downstream learning and data curation, suggesting a promising direction for future human-AI annotation systems.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-22T18:00:21Z",
+      "authors": [
+        "Ren Yin",
+        "Katsuhiko Ishiguro",
+        "Masaharu Hirose",
+        "Keita Higuchi"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-22",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.37605",
+      "paperUrl": "https://arxiv.org/abs/2612.37605",
+      "pdfUrl": "https://arxiv.org/pdf/2612.37605",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实论文中‘轻量审计条件’的具体定义以及满足该条件的实际数据比例。",
+      "relevance": "在标注预算受限的情形下，对比仅使用噪声标签与加入部分纠正记录的学习效果，以评估纠正历史对标注成本的削减。",
+      "score": 8.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.37605"
+      ],
+      "summary": "面对大模型对高质量标注的依赖，作者提出‘部分纠正标签学习（PCL）’，利用标注后修正记录提升噪声标签的可识别性。理论证明在实例依赖噪声且满足轻量审计条件下，纠正过程可辨识，并在额外估计速率假设下获得 O(1/√n_e) 的有限样本纠正率。实验在图像、文本基准及历史 curation 数据上与传统噪声学习比较，显示使用纠正历史可显著提升下游模型性能并降低标注成本，前瞻用户研究进一步验证了流水线可行性。",
+      "tags": [
+        "人机协同标注",
+        "噪声标签学习",
+        "统计学习理论",
+        "数据纠正",
+        "标注成本"
+      ],
+      "title": "Learning from Partially Corrected Labels: A Framework for Human-in-the-Loop Data Curation with Statistical Guarantees",
+      "titleZh": "部分纠正标签学习（PCL）框架",
+      "topic": "foundation",
+      "updatedAt": "2026-12-22T18:00:21Z"
+    },
+    {
+      "abstract": "Permutation prediction sets may contain factorially many complete assignments, making explicit enumeration unusable even when statistical calibration is straightforward. We study how to represent such sets exactly while preserving the one-to-one constraint. A bottleneck score assigns a permutation the nonconformity of its worst selected edge; at every threshold, the accepted permutations then coincide exactly with the perfect matchings of a bipartite graph of admissible edges. The graph uses at most $n^2$ edges and supports membership, feasibility, representative-assignment, feasible-partner, and localization queries without enumerating its perfect matchings. Split conformal calibration selects the graph threshold and gives finite-sample marginal coverage of the complete assignment under exchangeability. We characterize the scope of this representation: every threshold set of a permutation score is exactly graph-representable if and only if the score has a bottleneck form. Across synthetic, sorting, and frozen pretrained keypoint-matching experiments, the method achieves near-nominal coverage and exposes localized and global ambiguity. In sorting, roughly 149 edges represent a median $2.99\\times10^{12}$ accepted permutations.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-21T12:56:27Z",
+      "authors": [
+        "Ran Eisenberg",
+        "Ofir Lindenbaum",
+        "Jacob Goldberger"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-21",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.34712",
+      "paperUrl": "https://arxiv.org/abs/2612.34712",
+      "pdfUrl": "https://arxiv.org/pdf/2612.34712",
+      "priority": "explore",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实“149 条边代表中位数 2.99×10^12 条接受排列”的计算方法与实验设置。",
+      "relevance": "可在鲁棒训练中对比使用瓶颈图表示的共形集合与传统共形集合，评估对模型不确定性估计和误差鲁棒性的影响。",
+      "score": 8.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.34712"
+      ],
+      "summary": "作者提出在排列共形预测中使用瓶颈得分，将接受的排列等价为二分图的完美匹配，从而用至多 n² 条边紧凑表示数目可达阶乘级的集合。通过分割共形校准选取图阈值，保证在可交换性假设下的有限样本边缘覆盖率。实验在合成、排序及预训练关键点匹配任务上显示近名义覆盖，并在排序任务中仅用约 149 条边表示中位数 2.99×10^12 条接受排列，揭示局部与全局歧义。",
+      "tags": [
+        "共形预测",
+        "排列",
+        "二分图匹配",
+        "置信集",
+        "统计校准"
+      ],
+      "title": "Conformal Prediction Sets for Permutations as Bipartite Matching Graphs",
+      "titleZh": "基于二分匹配图的排列共形预测集（bottleneck 评分）",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-21T12:56:27Z",
+      "venue": {
+        "evidence": "arxiv-comment",
+        "name": "ICLR",
+        "rank": "CCF A",
+        "rankUrl": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+        "status": "accepted",
+        "url": "https://arxiv.org/abs/2612.34712",
+        "year": 2027
+      }
+    },
+    {
+      "abstract": "Routing queries across 22 Scheduled Languages to typed Model Context Protocol (MCP) tools exposes three failure modes: small language models incur cross-script schema drift and multi-second latency; flat vector indexes suffer cross-state welfare collisions, invert statutory supersession chains, and sever Supreme Court precedent retrieval across the 2024 Indian Penal Code to Bharatiya Nyaya Sanhita transition; and uniform or shallow-tail thresholds fail under script anisotropy and sibling saturation. We present an embedded Rust property-graph framework (JanSetu-Graph on Samyama-Graph) unifying a Five-Mode Schema-Compiled NLQ and MCP Spectrum: direct clients, bi-encoder HNSW programs (Mode 1), fixed-head and dynamic decision models (Modes 2A--2C), generative MCP or Cypher models (Modes 3--4), and hybrid $G_{\\mathrm{esc}}$ cascades (Mode 5). From one embedding, Mode 1 probes HNSW indexes over tool exemplars and entity slots, resolves $1{:}N$ splits, $M{:}1$ merges, and $1{:}0$ omissions via two-way disambiguation $\\mathcal{D}(\\mathbf{z}, s_0)$ with reverse precedent chaining, and bounds false dispatch via locally-studentized and deep-quantile conformal calibration. Across 24 languages (Tier-1 Param-2), a 5,640-record national catalog (4,693 myScheme schemes in 37 jurisdictions, 358 BNS sections, 589 Supreme Court judgments), 31 biomedical tools, and 821 live-DB queries on 11 graphs (8.64M elements), we achieve 96.43--100.0% 24-language dispatch in 1.489 ms, 78.47% Hit@1 and 100.0% state validity (118M + graph beating 568M flat by +9.72 pp), 96.67% open-set F1 rescuing 40.82% tail collapse, and 67.76% live-DB accuracy in 23.29 ms (68.33% under 4-graph merging).",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-22T15:50:19Z",
+      "authors": [
+        "Madhulatha Mandarapu",
+        "Sandeep Kunkunuru"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-17",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.29724",
+      "paperUrl": "https://arxiv.org/abs/2612.29724",
+      "pdfUrl": "https://arxiv.org/pdf/2612.29724",
+      "priority": "explore",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实作者如何实现局部学生化深分位共形校准以及其对误调度上界的具体计算方式。",
+      "relevance": "可在开放集检索实验中，对比分割共形弃权与固定置信阈值的召回与误检率，以评估其在低资源语言上的鲁棒性提升。",
+      "score": 8.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.29724"
+      ],
+      "summary": "在多语言法律检索系统中，小模型跨脚本漂移、向量索引冲突以及阈值失效导致调度错误和延迟。作者提出基于 Rust 属性图的 JanSetu-Graph 框架，统一五种模式并使用双向消歧与分割共形校准。实验在24种语言、5,640 条国家目录、821 条实时查询上实现 96.43–100% 调度成功率，平均 1.489 ms 延迟，Hit@1 78.47%，开放集 F1 96.67%（恢复 40.82% 尾部崩溃），实时数据库准确率 67.76%（23.29 ms），显著优于传统平面向量索引和固定阈值方法，适用于 Tier‑1 参数2 模型、支持 11 张图并涵盖法律与生物医学工具。",
+      "tags": [
+        "跨语言",
+        "图结构",
+        "共形预测",
+        "检索调度",
+        "开放集"
+      ],
+      "title": "Zero-LLM Cross-Lingual Graph-Constrained MCP Dispatch: Non-Bijective Statutory Chaining, Split-Conformal Abstention, and the Linear-Readout Expressivity Dichotomy",
+      "titleZh": "Zero-LLM 跨语言图约束 MCP 调度",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-22T15:50:19Z"
+    },
+    {
+      "abstract": "Conformal prediction (CP) is a model-free uncertainty quantification framework that produces prediction regions with guaranteed coverage. In this work, we study CP in forecasting tasks for multivariate time series over graphs. We propose new graph-aware non-conformity scores whose ellipsoidal shape is estimated from fewer residuals than nodes via graph regularization. The shape regularization is viewed as averaging over graph-informed additive and multiplicative random perturbations of the prediction residuals. Additive perturbations, which correspond to graph filtering of the prediction residuals, shrink the shape toward a graph prior, whereas multiplicative perturbations preserve correlations between nearby nodes and attenuate those between distant ones. We use the resulting scores in two novel conformal procedures. A sliding-window scheme recomputes the prediction region from a window of the most recent residuals. We establish its finite-sample coverage under $m$-dependent residuals and show that the graph reduces the variance of the estimated shape. An online algorithm recursively updates the region with every new residual and provably yields long-run coverage for arbitrary residual sequences. We reveal the key role of the graph in maintaining a well-conditioned shape and in shortening the memory needed to track distributional drift. Experiments on synthetic and real-world graph time series show reductions of up to $45\\%$ in per-dimension volume relative to graph-agnostic baselines, at comparable empirical coverage.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-22T10:51:41Z",
+      "authors": [
+        "Sonakshi Dua",
+        "Sundeep Prabhakar Chepuri",
+        "Gonzalo Mateos"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-22",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.36762",
+      "paperUrl": "https://arxiv.org/abs/2612.36762",
+      "pdfUrl": "https://arxiv.org/pdf/2612.36762",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实图正则化的加性和乘性扰动是如何在算法中具体实现的细节。",
+      "relevance": "可在标签噪声条件下，将图感知非符合度得分与传统共形预测对比，评估其对模型鲁棒训练的提升。",
+      "score": 7.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.36762"
+      ],
+      "summary": "本文解决图上多变量时间序列预测中不确定性量化不足的问题，提出基于图正则化的非符合度得分，利用更少残差估计椭圆形状。通过加性图滤波收缩至图先验、乘性扰动保留局部相关，实现滑动窗口和递归在线两种共形预测程序。作者证明在 m‑相关残差下滑动窗口可获得有限样本覆盖，且图结构降低形状方差、改善条件数并缩短记忆需求；在线算法对任意残差序列保证长期覆盖。实验在合成及真实图时序数据上显示，与无图基线相比，单维体积降低最高45%，覆盖率相当。",
+      "tags": [
+        "共形预测",
+        "图神经网络",
+        "时间序列",
+        "不确定性量化",
+        "在线学习"
+      ],
+      "title": "Conformal Prediction for Multivariate Time Series over Graphs",
+      "titleZh": "图感知共形预测用于图上多变量时间序列预测",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-22T10:51:41Z"
+    },
+    {
+      "abstract": "Continual open-set domain adaptation requires a system to adapt across a domain shift, reject unknown objects, and learn new classes without forgetting. The standard approach of aligning target features to the source pulls unknown objects into the known region and compromises the open-set boundary; updating the network online further causes catastrophic forgetting of earlier classes. On the COSDA-HR benchmark, even a carefully tuned gradient-trained pipeline reaches only $17\\%$ known-class accuracy once $90\\%$ of unknowns must be rejected. We propose ANCHOR to resolve both conflicts without updating the network: on a frozen backbone, it decouples classification and open-set rejection into separate feature spaces, classifying in a domain-aligned space to bridge the domain gap while scoring rejection in the raw feature space so the source-calibrated boundary is never corrupted by alignment. Evaluated on COSDA-HR with a DINOv2-B backbone, ANCHOR reaches an H-Score of $63.58$, outperforming all baselines, and is the only method to achieve positive backward transfer, doing so across both self-supervised transformer and supervised CNN backbones. On a constructed CORe50 protocol it again leads on H-Score, with positive backward transfer on the same backbone. The framework requires no backpropagation on the target stream.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-21T14:10:44Z",
+      "authors": [
+        "Rishav Kumar",
+        "Darshita Jain",
+        "Anima Majumder"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-21",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.34851",
+      "paperUrl": "https://arxiv.org/abs/2612.34851",
+      "pdfUrl": "https://arxiv.org/pdf/2612.34851",
+      "priority": "explore",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实文中如何在原始特征空间计算开放集拒绝分数，以及该空间是否真的保持未受对齐影响。",
+      "relevance": "在相同冻结骨干下，对比ANCHOR与常规对齐+在线更新两种设置，评估H‑Score和后向迁移，以验证无反向传播的鲁棒性。",
+      "score": 7.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.34851"
+      ],
+      "summary": "该工作针对家庭机器人持续开放集域适应，提出在冻结骨干上将分类映射到对齐空间、未知拒绝在原始空间，从而避免对齐导致的未知混入并防止在线更新引起遗忘。实验在COSDA‑HR基准使用DINOv2‑B骨干，ANCHOR在90%未知需拒绝条件下实现H‑Score 63.58，超越所有对比并实现正向后向迁移；在CORe50协议同样最高。方法无需对目标流进行反向传播，适用于自监督Transformer及监督CNN。",
+      "tags": [
+        "开放集识别",
+        "持续学习",
+        "无后向传播",
+        "特征空间解耦",
+        "机器人视觉"
+      ],
+      "title": "ANCHOR: Adaptive Non-parametric Continual Hyperspherical Open-set Recognition for Home-Robot Object Recognition",
+      "titleZh": "ANCHOR：用于家庭机器人对象识别的自适应非参数持续超球形开放集识别",
+      "topic": "openworld",
+      "updatedAt": "2026-12-21T14:10:44Z"
+    },
+    {
+      "abstract": "From-scratch data synthesis has emerged as a promising approach for training Text-to-SQL models, yet a critical Synthesis-Execution Gap persists: existing pipelines produce structurally rich schemas and candidate queries but often lack sufficiently informative populated databases, limiting execution-grounded data curation and training. We propose BridgeSQL, a pipeline-agnostic, execution-grounded framework for data curation designed as a downstream stage of from-scratch synthesis pipelines. BridgeSQL introduces two core mechanisms: (1) Code-Driven Database Population, which transforms empty schemas into realistic, large-scale databases via LLM-generated code, and (2) Execution-Grounded Peer Review, which uses multi-model agreement over execution results to screen candidates and construct training targets. The resulting curated datasets naturally support both Supervised Fine-Tuning and Reinforcement Learning from Verifiable Rewards. Using the same SFT recipe on a 7B model, BridgeSQL-48k achieves 60.1% average execution accuracy across seven cross-domain benchmarks, surpassing the 58.2% achieved by SynSQL-2.5M; GRPO-based RLVR further raises its performance to 61.7%.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-22T07:42:00Z",
+      "authors": [
+        "Yin Zhu",
+        "Yifu Liu",
+        "Teng Cao",
+        "Bin Yang"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-22",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.36467",
+      "paperUrl": "https://arxiv.org/abs/2612.36467",
+      "pdfUrl": "https://arxiv.org/pdf/2612.36467",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "代码驱动的数据库填充具体使用了哪些 LLM 生成的代码模板，如何保证生成数据库的规模与真实分布？",
+      "relevance": "在标签复核阶段，可尝试采用执行导向的同行评审，即让多个模型对同一查询的执行结果达成一致后才接受标签，以检验其对提升标注质量的实际效益。",
+      "score": 6.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.36467"
+      ],
+      "summary": "现有从零合成的 Text-to-SQL 数据管线虽能生成结构丰富的模式和查询，却常缺乏信息充分的填充数据库，导致执行层面的训练受限。作者提出 BridgeSQL，作为管线无关的下游策划框架，采用（1）代码驱动的数据库填充，用 LLM 生成脚本将空模式转为大规模真实库；（2）执行导向的同行评审，通过多模型对执行结果的一致性筛选候选并构建标签。使用相同的 7B 模型 SFT 配方，BridgeSQL‑48k 在七个跨域基准上实现 60.1% 的平均执行准确率，优于 SynSQL‑2.5M 的 58.2%，并在基于 GRPO 的 RLVR 后提升至 61.7%。",
+      "tags": [
+        "文本到SQL",
+        "数据合成",
+        "执行验证",
+        "强化学习",
+        "大规模数据库"
+      ],
+      "title": "BridgeSQL: Bridging the Synthesis-Execution Gap in Text-to-SQL with Execution-Grounded Data Curation",
+      "titleZh": "BridgeSQL：通过执行导向数据策划弥合 Text-to-SQL 合成‑执行差距",
+      "topic": "foundation",
+      "updatedAt": "2026-12-22T07:42:00Z"
+    },
+    {
+      "abstract": "Most post-hoc out-of-distribution (OOD) detectors score final outputs or individual hidden states. Yet an OOD input can produce a familiar prediction through unusual changes between layers. A transition can be common within one in-distribution (ID) class and rare when all ID classes are pooled. We propose PERSIST, an ID-only post-hoc detector for frozen classifiers. PERSIST learns class-specific transition patterns and scores each transition against the classifier's top predicted classes. It combines this evidence with a score from the final logits, using held-out ID data for calibration. With a ViT-B/16 fine-tuned on CIFAR-100, PERSIST achieves 97.81% AUROC and 9.27% FPR95, averaged over six OOD datasets. Under full-spectrum ImageNet-1K evaluation with frozen CLIP, PERSIST outperforms the compared baselines on both near and far OOD.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-21T11:22:40Z",
+      "authors": [
+        "Chuanjie Cheng",
+        "Chenxi Liu",
+        "Ningkang Peng",
+        "Yanhui Gu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-21",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.34556",
+      "paperUrl": "https://arxiv.org/abs/2612.34556",
+      "pdfUrl": "https://arxiv.org/pdf/2612.34556",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "请核实 PERSIST 如何具体构造‘转移’特征——是相邻层的激活差异、比例还是其他统计量？",
+      "relevance": "在标签复核实验中，可将 PERSIST 与仅基于最终logits 的基线检测器对比，评估其对错误标签过滤率的提升；适用于冻结模型且拥有足够的留出ID校准数据，迁移时需确保类间转移统计可靠。",
+      "score": 5.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.34556"
+      ],
+      "summary": "现有后置OOD检测器仅对最终输出或单层特征打分，忽视层间转移的异常模式。PERSIST 通过学习每类的层间转移分布，对预测的前几层转移逐一与对应类别的统计进行匹配，并与最终logits得分融合，使用留出ID数据校准。实验在CIFAR‑100上使用ViT‑B/16得到97.81% AUROC、9.27% FPR95（六个OOD数据集），在冻结的CLIP上全谱ImageNet‑1K评估亦超越所有基线，尤其在近域和远域OOD上表现更佳。",
+      "tags": [
+        "分布外检测",
+        "层间统计",
+        "冻结分类器",
+        "ViT",
+        "CLIP"
+      ],
+      "title": "PERSIST: Per-Transition Scoring with Class-Conditional Inter-Layer Statistics for Out-of-Distribution Detection",
+      "titleZh": "PERSIST：基于类条件层间转移统计的逐层得分用于分布外检测",
+      "topic": "openworld",
+      "updatedAt": "2026-12-21T11:22:40Z",
+      "venue": {
+        "evidence": "arxiv-comment",
+        "name": "AAAI",
+        "rank": "CCF A",
+        "rankUrl": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+        "status": "accepted",
+        "url": "https://arxiv.org/abs/2612.34556",
+        "year": 2027
+      }
+    }
+  ],
+  "searchWindow": "arXiv 检索范围为 2026-12-17 至 2026-12-23，按论文编号合并版本。",
+  "selection": {
+    "candidates": 169,
+    "limit": 18,
+    "windowDays": 7
+  },
+  "summary": "本期收录 10 篇，建议先读《质量与难度感知数据选择用于多语言抽取》。该工作指出仅靠翻译质量无法衡量实例对学习的贡献，提出在多语言抽取任务中同时考虑翻译质量和示例难度进行数据选择。利用 LLM 评估标签转移准确率，比较了仅基于质量、随机以及质量加难度范围的策略，在 20 语言的 8 个数据集上实验，结果显示质量筛选优于随机，加入难度约束进一步提升性能，并且即使是强多语言 LLM，精选翻译数据微调仍优于少样本提示。 原文中使用的 LLM‑as‑a‑judge 如何实现标签转移准确率的评估，具体的提示或评分标准是什么？"
+}
