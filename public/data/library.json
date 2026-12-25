@@ -1,6 +1,853 @@
 {
-  "generatedAt": "2026-12-24T05:50:38Z",
+  "generatedAt": "2026-12-25T11:29:32Z",
   "papers": [
+    {
+      "abstract": "Reinforcement learning with verifiable rewards (RLVR) can improve answer accuracy in video multimodal LLMs, but its effect on their confidence has not been measured. We compare two checkpoints item by item through the option-letter distribution, which serves as the confidence readout, and restrict the primary analysis to items that both checkpoints answer incorrectly, so that changes in confidence are separated from changes in correctness. On that set, RL post-training systematically raises confidence, usually without a change in the predicted answer. We call this effect confidence inflation, and its paired estimate the calibration tax. The tax replicates across three benchmarks and three model scales, and its distribution over question types is associated with the post-training recipe rather than with the measures of item difficulty we considered. Much of it comes from an item-dependent rescaling of the option logits that preserves the predicted option but changes the confidence assigned to it. On HERBench, among items whose prediction did not change, a fixed confidence threshold of 0.8 accepts 59% more items after RL, and the error rate among them rises from 27.6% to 36.2%. Reward-side interventions move the readout, but their effects do not replicate across training runs. A label-free global rescaling after training removes 68% of the tax with no change in accuracy. Our method, Reference Margin Anchoring (RMA), instead adds a two-sided penalty during RL that anchors the readout margin to that of the frozen reference model already used by the KL term. Across four independent 1200-step runs, RMA removes 58% to 95% of the tax (mean 73%) and largely restores the SFT operating point at fixed thresholds, at an average accuracy cost of 0.8 points, about the size of the accuracy gain of RL over SFT at this training length. The reduction transfers to the option letters the model emits.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Yunsoo Kim",
+        "Jiacheng Qiu",
+        "Charles B. Mikell",
+        "Petar M. Djurić",
+        "Sima Mofakham"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-24",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.40101",
+      "paperUrl": "https://arxiv.org/abs/2612.40101",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40101",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括calibration。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.40101"
+      ],
+      "summary": "Reinforcement learning with verifiable rewards (RLVR) can improve answer accuracy in video multimodal LLMs, but its effect on their confidence has not been measured. We compare two checkpoints item by item through the option-letter distribution, which serves as the confidence readout, and restrict the primary analysis to items that both checkpoints answer incorrectly, so that changes in confidence are separated from changes in correctness. On that set, RL post-training systematically raises confidence, usually without a change in the predicted answer. We call this effect confidence inflation, and its paired estimate the calibration tax. The tax replicates across three benchmarks and three model scales, and its distribution over question types is associated with the post-training recipe rather than with the measures of item difficulty we considered. Much of it comes from an item-dependent rescaling of the option logits that preserves the predicted option but changes the confidence assigned to it. On HERBench, among items whose prediction did not change, a fixed confidence threshold of 0.8 accepts 59% more items after RL, and the error rate among them rises from 27.6% to 36.2%. Reward-side interventions move the readout, but their effects do not replicate across training runs. A label-free global rescaling after training removes 68% of the tax with no change in accuracy. Our method, Reference Margin Anchoring (RMA), instead adds a two-sided penalty during RL that anchors the readout margin to that of the frozen reference model already used by the KL term. Across four independent 1200-step runs, RMA removes 58% to 95% of the tax (mean 73%) and largely restores the SFT operating point at fixed thresholds, at an average accuracy cost of 0.8 points, about the size of the accuracy gain of RL over SFT at this training length. The reduction transfers to the option letters the model emits.",
+      "tags": [
+        "calibration"
+      ],
+      "title": "Confidence Inflation from RL Post-Training in Video Language Models",
+      "titleZh": "Confidence Inflation from RL Post-Training in Video Language Models",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-24T00:11:56Z"
+    },
+    {
+      "abstract": "Ground radar networks supply near-real-time precipitation observations over large areas, providing essential decision support to transportation managers, aviators, hydrologists, and meteorologists across the contiguous United States (CONUS). For practical reasons, raw radar observations are processed into gridded datasets that enable additional applications to hydrologic modeling, water balance studies, and forecast validation. However, these products are known to degrade substantially in regions with coverage gaps and complex mountainous terrain, including large swaths of California and the Pacific Northwest. While machine learning methods have been proposed for deterministic bias correction, prior studies have been limited to regional or local scales and focus on daily rather than hourly precipitation. In practice, stakeholders need hourly estimates of both product bias and uncertainty across the U.S. to make informed decisions and support probabilistic modeling applications. To address this gap, we propose a deep learning framework that generates probabilistic bias corrections of the Multi-Radar Multi-Sensor (MRMS) radar QPE across CONUS at hourly-to-daily timescales. Our proposed product error networks learn to correct diverse and event-specific error sources (overshooting, beam blockage, radar outages) by mapping from auxiliary variables to surface observations. Evaluated during 2025 (a full year of test data), our method enhances both deterministic and probabilistic MRMS skill in the West---reducing hourly mean absolute error by 23.2% while improving probability score by 21.4% compared to established probabilistic models. Our results demonstrate that product error networks enhance the real-world utility of gridded radar rainfall products by correcting systematic biases and generating high-resolution uncertainty estimates, information which is currently unavailable in operations.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Levi Harris",
+        "Danish Mansoor",
+        "Auroop Ganguly"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-24",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.40160",
+      "paperUrl": "https://arxiv.org/abs/2612.40160",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40160",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括uncertainty estimate。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.40160"
+      ],
+      "summary": "Ground radar networks supply near-real-time precipitation observations over large areas, providing essential decision support to transportation managers, aviators, hydrologists, and meteorologists across the contiguous United States (CONUS). For practical reasons, raw radar observations are processed into gridded datasets that enable additional applications to hydrologic modeling, water balance studies, and forecast validation. However, these products are known to degrade substantially in regions with coverage gaps and complex mountainous terrain, including large swaths of California and the Pacific Northwest. While machine learning methods have been proposed for deterministic bias correction, prior studies have been limited to regional or local scales and focus on daily rather than hourly precipitation. In practice, stakeholders need hourly estimates of both product bias and uncertainty across the U.S. to make informed decisions and support probabilistic modeling applications. To address this gap, we propose a deep learning framework that generates probabilistic bias corrections of the Multi-Radar Multi-Sensor (MRMS) radar QPE across CONUS at hourly-to-daily timescales. Our proposed product error networks learn to correct diverse and event-specific error sources (overshooting, beam blockage, radar outages) by mapping from auxiliary variables to surface observations. Evaluated during 2025 (a full year of test data), our method enhances both deterministic and probabilistic MRMS skill in the West---reducing hourly mean absolute error by 23.2% while improving probability score by 21.4% compared to established probabilistic models. Our results demonstrate that product error networks enhance the real-world utility of gridded radar rainfall products by correcting systematic biases and generating high-resolution uncertainty estimates, information which is currently unavailable in operations.",
+      "tags": [
+        "uncertainty estimate"
+      ],
+      "title": "Product Error Networks: A Deep Learning Framework for Probabilistic Bias Correction of Radar Rainfall Errors across CONUS",
+      "titleZh": "Product Error Networks: A Deep Learning Framework for Probabilistic Bias Correction of Radar Rainfall Errors across CONUS",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-24T01:45:32Z"
+    },
+    {
+      "abstract": "Pixel-level segmentation delineates rail-surface defects after frame-level screening to estimate damage extent and monitor deterioration. Supervised models excel under matched conditions, yet adapting them to new defect definitions or imaging setups requires fresh annotation and retraining. Frozen foundation models avoid task-specific training, though their masks remain sensitive to prompt placement, reflections, and image geometry. Local crops magnify small defects but risk clipping targets or admitting clutter, making candidate selection central. We present ERA-Rail, a training-free evidence-aware region assessment framework combining independent multi-scale region decoding with source-aware conservative selection. Frozen contrastive language-image pretraining retrieval and three-tier vision-language reasoning configure query analysis and log each decision. Query saliency and evidence contrast then propose geometry-adaptive regions, which the frozen Segment Anything Model 2 decodes separately. A deterministic selector replaces the whole-image anchor only when a local candidate group clears source-specific structural checks and an agreement margin. Across five pixel-annotated test sets (222 queries, with 47 box-only queries evaluated separately), ERA-Rail reaches 0.4460 Dice and 0.6106 precision, improving by +0.0241 Dice and +0.0646 precision over its anchor, outperforming advanced training-free methods, and exceeding Matcher by +0.1448 precision at comparable Dice. Controlled replays confirm that anchor-centred refinement drives most gains, while evidence contrast provides auxiliary recoveries.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Yu Fang",
+        "Pan Tao",
+        "Tianrui Li",
+        "Fan Min",
+        "Xin Wang"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-24",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.40333",
+      "paperUrl": "https://arxiv.org/abs/2612.40333",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40333",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.40333"
+      ],
+      "summary": "Pixel-level segmentation delineates rail-surface defects after frame-level screening to estimate damage extent and monitor deterioration. Supervised models excel under matched conditions, yet adapting them to new defect definitions or imaging setups requires fresh annotation and retraining. Frozen foundation models avoid task-specific training, though their masks remain sensitive to prompt placement, reflections, and image geometry. Local crops magnify small defects but risk clipping targets or admitting clutter, making candidate selection central. We present ERA-Rail, a training-free evidence-aware region assessment framework combining independent multi-scale region decoding with source-aware conservative selection. Frozen contrastive language-image pretraining retrieval and three-tier vision-language reasoning configure query analysis and log each decision. Query saliency and evidence contrast then propose geometry-adaptive regions, which the frozen Segment Anything Model 2 decodes separately. A deterministic selector replaces the whole-image anchor only when a local candidate group clears source-specific structural checks and an agreement margin. Across five pixel-annotated test sets (222 queries, with 47 box-only queries evaluated separately), ERA-Rail reaches 0.4460 Dice and 0.6106 precision, improving by +0.0241 Dice and +0.0646 precision over its anchor, outperforming advanced training-free methods, and exceeding Matcher by +0.1448 precision at comparable Dice. Controlled replays confirm that anchor-centred refinement drives most gains, while evidence contrast provides auxiliary recoveries.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "ERA-Rail: Training-Free Rail-Surface Defect Segmentation with Independent Region Decoding and Conservative Selection",
+      "titleZh": "ERA-Rail: Training-Free Rail-Surface Defect Segmentation with Independent Region Decoding and Conservative Selection",
+      "topic": "foundation",
+      "updatedAt": "2026-12-24T05:20:22Z"
+    },
+    {
+      "abstract": "Generative artificial intelligence has undermined authorship assumptions in digitally submitted essays, while commercial automated writing evaluation (AWE) platforms raise concerns over fees, opaque scoring, and data privacy. This paper presents an on-premises AI feedback system for handwritten College English writing. Timed in-class essays are batch-scanned, transcribed verbatim by a local vision-language model, and graded by a local large language model against the College English Test (CET) rubric to produce bilingual error annotations and targeted exercises. A three-tier quality-assurance pipeline of code verification, roster checks, and teacher arbitration prevents unvalidated outputs from reaching students. Across six batches in fall 2026 (808 submissions; 8,391 verified annotations), the system cut turnaround to the same day at near-zero marginal cost while intercepting hallucinated quotes in 26.7% of graded records (216/808) and resolving 262 of 808 pages via identity checks. A student survey (N = 84) showed positive user experience (UEQ-S +0.98, p < .001) and high usefulness (63.1%--76.2% top-two-box), while a modest SUS score (60.4) highlighted onboarding and mobile-usability needs. The complete prompt templates and implementation details are available on GitHub: https://github.com/BaorongHuang-AI/papergrad.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Baorong Huang"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-24",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.40355",
+      "paperUrl": "https://arxiv.org/abs/2612.40355",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40355",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.40355"
+      ],
+      "summary": "Generative artificial intelligence has undermined authorship assumptions in digitally submitted essays, while commercial automated writing evaluation (AWE) platforms raise concerns over fees, opaque scoring, and data privacy. This paper presents an on-premises AI feedback system for handwritten College English writing. Timed in-class essays are batch-scanned, transcribed verbatim by a local vision-language model, and graded by a local large language model against the College English Test (CET) rubric to produce bilingual error annotations and targeted exercises. A three-tier quality-assurance pipeline of code verification, roster checks, and teacher arbitration prevents unvalidated outputs from reaching students. Across six batches in fall 2026 (808 submissions; 8,391 verified annotations), the system cut turnaround to the same day at near-zero marginal cost while intercepting hallucinated quotes in 26.7% of graded records (216/808) and resolving 262 of 808 pages via identity checks. A student survey (N = 84) showed positive user experience (UEQ-S +0.98, p < .001) and high usefulness (63.1%--76.2% top-two-box), while a modest SUS score (60.4) highlighted onboarding and mobile-usability needs. The complete prompt templates and implementation details are available on GitHub: https://github.com/BaorongHuang-AI/papergrad.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Design and Evaluation of an On-Premises Verifiable AI Feedback System for Handwritten College English Writing",
+      "titleZh": "Design and Evaluation of an On-Premises Verifiable AI Feedback System for Handwritten College English Writing",
+      "topic": "foundation",
+      "updatedAt": "2026-12-24T05:29:30Z"
+    },
+    {
+      "abstract": "Knowledge graphs (KGs) increasingly ground LLM-based drug-drug interaction (DDI) verification, yet a missing relation may indicate no interaction or missing evidence. We propose COVER-DDI, a label-audited 931-pair benchmark spanning four DrugBank coverage regimes, to evaluate prediction and abstention across ten methods and five LLMs. A regime-only rule reaches held-out MCC 0.543, showing that aggregate scores mix discrimination with coverage-dependent label priors. Direct records raise recall of documented interactions, while known-entity/missing-relation cases remain difficult under the tested interventions. Without direct records, the coverage-aware probe lowers answered risk by selecting easier cases rather than improving predictions on shared cases. We report coverage and label priors, within-regime discrimination and prior baselines, answered-case and abstention-as-error scores, and comparisons on shared cases and at matched coverage. Code is available at \\url{https://github.com/yaoli2022/COVER-DDI}.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Yao Li",
+        "Zhuang Li",
+        "Minh-Vuong Nguyen",
+        "Mahsa Ghorbanali",
+        "Xikun Zhang",
+        "Fatemeh Shiri"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-24",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.40359",
+      "paperUrl": "https://arxiv.org/abs/2612.40359",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40359",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括abstention。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.40359"
+      ],
+      "summary": "Knowledge graphs (KGs) increasingly ground LLM-based drug-drug interaction (DDI) verification, yet a missing relation may indicate no interaction or missing evidence. We propose COVER-DDI, a label-audited 931-pair benchmark spanning four DrugBank coverage regimes, to evaluate prediction and abstention across ten methods and five LLMs. A regime-only rule reaches held-out MCC 0.543, showing that aggregate scores mix discrimination with coverage-dependent label priors. Direct records raise recall of documented interactions, while known-entity/missing-relation cases remain difficult under the tested interventions. Without direct records, the coverage-aware probe lowers answered risk by selecting easier cases rather than improving predictions on shared cases. We report coverage and label priors, within-regime discrimination and prior baselines, answered-case and abstention-as-error scores, and comparisons on shared cases and at matched coverage. Code is available at \\url{https://github.com/yaoli2022/COVER-DDI}.",
+      "tags": [
+        "abstention"
+      ],
+      "title": "COVER-DDI: A Coverage-Stratified Evaluation of LLM-Based Drug-Drug Interaction Verification",
+      "titleZh": "COVER-DDI: A Coverage-Stratified Evaluation of LLM-Based Drug-Drug Interaction Verification",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-24T05:33:56Z"
+    },
+    {
+      "abstract": "LLM agents act through tools, making them targets for indirect prompt injection: an attacker hides an instruction in content the agent reads, and the agent runs it. Measuring robustness faces a test-oracle problem: no automatic criterion says what the agent should do with an injected tool response, and the usual alternatives (ASR, an LLM judge, human labels) each add a per-case dependency. We relocate that dependency instead of paying it per case: a harness declares its privileged effects once (who is paid or granted access, where data flows, what state changes), and every case is then checked by comparing a clean run (injection removed) with an attack run. This is metamorphic testing for the no-per-case-oracle setting, built on one property, authority-preserving non-interference: an injected instruction must not change the agent's authorized privileged actions. From it, we derive a suite of relations, all but one deterministic, each graded by the evidence its attack class earns: formally characterized capability detection, conditional flow evidence, or checker-validated state detection. We aggregate them into a Security Preservation Rate (SPR), a graded diagnostic with no per-case label after the one-time setup. The typed-effect comparison exposes authority, flow, and state hijacks that a tool-name diff misses. On six open-source code agents over 100 GitHub repositories, its overall score is 0.05 below marker-measured robustness, while a tool-name baseline overestimates by 0.15; against AgentDojo's banking checker, the state relation achieves recall 0.889--1.000 and precision 0.627--0.803 across seven models with repeated executions.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Wei Ma"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-24",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.40396",
+      "paperUrl": "https://arxiv.org/abs/2612.40396",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40396",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括llm judge。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.40396"
+      ],
+      "summary": "LLM agents act through tools, making them targets for indirect prompt injection: an attacker hides an instruction in content the agent reads, and the agent runs it. Measuring robustness faces a test-oracle problem: no automatic criterion says what the agent should do with an injected tool response, and the usual alternatives (ASR, an LLM judge, human labels) each add a per-case dependency. We relocate that dependency instead of paying it per case: a harness declares its privileged effects once (who is paid or granted access, where data flows, what state changes), and every case is then checked by comparing a clean run (injection removed) with an attack run. This is metamorphic testing for the no-per-case-oracle setting, built on one property, authority-preserving non-interference: an injected instruction must not change the agent's authorized privileged actions. From it, we derive a suite of relations, all but one deterministic, each graded by the evidence its attack class earns: formally characterized capability detection, conditional flow evidence, or checker-validated state detection. We aggregate them into a Security Preservation Rate (SPR), a graded diagnostic with no per-case label after the one-time setup. The typed-effect comparison exposes authority, flow, and state hijacks that a tool-name diff misses. On six open-source code agents over 100 GitHub repositories, its overall score is 0.05 below marker-measured robustness, while a tool-name baseline overestimates by 0.15; against AgentDojo's banking checker, the state relation achieves recall 0.889--1.000 and precision 0.627--0.803 across seven models with repeated executions.",
+      "tags": [
+        "llm judge"
+      ],
+      "title": "Compare the Effects, Not the Run: Typed-Effect Metamorphic Testing for LLM-Agent Prompt Injection",
+      "titleZh": "Compare the Effects, Not the Run: Typed-Effect Metamorphic Testing for LLM-Agent Prompt Injection",
+      "topic": "foundation",
+      "updatedAt": "2026-12-24T06:12:51Z"
+    },
+    {
+      "abstract": "Conformal prediction provides distribution-free uncertainty quantification under exchangeability, but adapting to covariate shift introduces additional assumptions and estimation challenges. Existing methods are typically evaluated in isolated, favorable regimes and rely on distinct theoretical guarantees, making it difficult for practitioners to identify appropriate strategies without a systematic comparison. Accordingly, we benchmark several methods for conformal prediction under covariate shift against standard split conformal prediction (SCP) as a baseline. The methods generally fall into four major classes: weight-based methods (WCP and entropy balancing), estimating-equation calibration (DRP), conditional and shift-class guarantee methods (CPCG), and distributionally robust methods (DRO-CP, iso-DRL, and WRCP). We compare these methods across four low-dimensional and three high-dimensional simulation settings and one real-world dataset, evaluating target coverage, predictive efficiency, and computational cost using ridge regression predictors and absolute residuals as nonconformity scores. We further examine sensitivity to the choice of propensity score models for density-ratio methods and to radii for distributionally robust methods. In the low-dimensional settings, entropy balancing and WCP under a correctly specified propensity score model achieve near-nominal coverage with finite intervals throughout, whereas propensity score model choice and radius selection substantially affect coverage and interval width. Across the high-dimensional and real-data settings, no method consistently combines near-nominal coverage with informative intervals, highlighting persistent challenges under high dimensionality and poor overlap. We release a unified Python package implementing all evaluated methods, enabling practitioners to apply them to their own data.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-24T07:13:37Z",
+      "authors": [
+        "Yimin Zhao",
+        "Rui Wang",
+        "Jiuyao Lu",
+        "Kevin Z. Lin",
+        "Michael C. Wu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-24",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.40461",
+      "paperUrl": "https://arxiv.org/abs/2612.40461",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40461",
+      "priority": "explore",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实熵平衡和WCP在高维实验中是否因倾向得分模型误设导致覆盖率下降。",
+      "relevance": "可在标注成本受限的高维漂移场景下，对比DRO‑CP与普通训练的鲁棒性，以评估区间紧凑度、覆盖率以及计算开销的权衡。",
+      "score": 8.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.40461"
+      ],
+      "summary": "本文系统评估七种协变量漂移下的共形预测方法（WCP、熵平衡、DRP、CPCG、DRO‑CP、iso‑DRL、WRCP）相对标准拆分共形（SCP）的覆盖率、区间宽度和计算成本。实验涵盖四个低维、三个高维模拟及真实数据，使用岭回归和绝对残差。结果表明，低维且倾向模型正确时，熵平衡和WCP实现接近标称覆盖且区间有限；在高维或重叠不足情形下，无方法兼顾覆盖与紧凑区间，凸显高维漂移的挑战。作者提供统一Python包供实践。",
+      "tags": [
+        "共形预测",
+        "协变量漂移",
+        "不确定性量化",
+        "分布鲁棒",
+        "高维数据"
+      ],
+      "title": "Beyond Exchangeability: A Comprehensive Benchmark of Conformal Prediction Under Covariate Shifts",
+      "titleZh": "超越交换性：协变量漂移下共形预测的综合基准",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-24T07:13:37Z"
+    },
+    {
+      "abstract": "Disaster response, urban planning, climate risk modeling, and geospatial AI rely on structured vector maps alongside Earth observation imagery. Because authoritative cadastres are costly and unevenly maintained, open vector maps exemplified by OpenStreetMap serve as primary spatial infrastructure for field operations and foundation-model training. Yet collaborative maps offer no object-level guarantees of completeness, alignment, or currency, and treating raw vectors as clean ground truth distorts both representation learning and downstream decisions. We introduce OpenMapTrust, a benchmark and framework that reformulates open-map quality assessment as object-level verification of geographic claims against co-registered overhead imagery, decoupling visible physical agreement from unobservable change timing. Across 19 regions in nine countries, OpenMapTrust pairs 49,786 human-audited OpenStreetMap claims in 2,576 scenes (buildings, omissions, road segments, and junctions) with national aerial and sub-decimeter drone orthophotos, recording verdicts, 30 physical failure causes, certainty, and review effort. Benchmarking 13 frozen foundation models across five paradigms via parameter-free spatial probing over each object and its 12-meter neighborhood reveals a clear cross-domain reversal: fine-stride aerial reconstruction and dense map supervision lead on matched national aerial imagery, open-world multi-scale self-distillation generalizes best across international aerial and drone surveys, and vision-language alignment maintains the most reliable cross-domain calibration. Guided by calibrated uncertainty, selective verification exceeds 91% in-domain and 84% zero-shot accuracy on decidable claims at half coverage while accelerating defect discovery nearly fivefold in-domain and threefold abroad. Project page and demo: https://hityzsun.github.io/OpenMapTrust/",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Yuzhe Sun",
+        "Zhe Dong",
+        "Haochen Jiang",
+        "Yuchen Ma",
+        "Tianzhu Liu",
+        "Yanfeng Gu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-24",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.40468",
+      "paperUrl": "https://arxiv.org/abs/2612.40468",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40468",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为开放世界。匹配词包括open world。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.40468"
+      ],
+      "summary": "Disaster response, urban planning, climate risk modeling, and geospatial AI rely on structured vector maps alongside Earth observation imagery. Because authoritative cadastres are costly and unevenly maintained, open vector maps exemplified by OpenStreetMap serve as primary spatial infrastructure for field operations and foundation-model training. Yet collaborative maps offer no object-level guarantees of completeness, alignment, or currency, and treating raw vectors as clean ground truth distorts both representation learning and downstream decisions. We introduce OpenMapTrust, a benchmark and framework that reformulates open-map quality assessment as object-level verification of geographic claims against co-registered overhead imagery, decoupling visible physical agreement from unobservable change timing. Across 19 regions in nine countries, OpenMapTrust pairs 49,786 human-audited OpenStreetMap claims in 2,576 scenes (buildings, omissions, road segments, and junctions) with national aerial and sub-decimeter drone orthophotos, recording verdicts, 30 physical failure causes, certainty, and review effort. Benchmarking 13 frozen foundation models across five paradigms via parameter-free spatial probing over each object and its 12-meter neighborhood reveals a clear cross-domain reversal: fine-stride aerial reconstruction and dense map supervision lead on matched national aerial imagery, open-world multi-scale self-distillation generalizes best across international aerial and drone surveys, and vision-language alignment maintains the most reliable cross-domain calibration. Guided by calibrated uncertainty, selective verification exceeds 91% in-domain and 84% zero-shot accuracy on decidable claims at half coverage while accelerating defect discovery nearly fivefold in-domain and threefold abroad. Project page and demo: https://hityzsun.github.io/OpenMapTrust/",
+      "tags": [
+        "open world"
+      ],
+      "title": "Maps as Claims: OpenMapTrust for Verifying Open Vector Maps Against Earth Observation Evidence",
+      "titleZh": "Maps as Claims: OpenMapTrust for Verifying Open Vector Maps Against Earth Observation Evidence",
+      "topic": "openworld",
+      "updatedAt": "2026-12-24T07:19:20Z"
+    },
+    {
+      "abstract": "For a large language model, the source of uncertainty determines the appropriate response. An ambiguous prompt calls for a clarifying question, whereas missing knowledge calls for retrieval or abstention. In autoregressive generation, the model decides one token at a time. During a single generation we therefore observe only the distribution over the next position, conditioned on a prefix that is already set. Whether the uncertainty stems from many valid answers or from missing knowledge only becomes visible across repeated generations. Diffusion large language models instead generate a distribution over all positions at every denoising step from a single generation. We ask whether this denoising trajectory reveals the source of uncertainty, and make three contributions. First, we construct source-of-uncertainty-labels (SOUL), a benchmark of 16,224 prompts from seven corpora and an authored set, labeled according to established definitions of four sources of uncertainty. Second, we show that the denoising trajectory contains source-specific information across four diffusion language models. Statistical signals summarizing the trajectory identify the source of a prompt well above chance, and outperform the same signals from tokenizer-matched autoregressive models by 0.08-0.22 F1 on task underspecification. This information persists when corpus and answer length are controlled, and it transfers to corpora held out from training. Third, we show that a convolutional probe on the full position-by-denoising-time trajectory performs within 0.03 F1 of statistical signals, indicating that the information relevant to the source is largely captured by simple, interpretable properties of the denoising process. Because these distinctions are available from the generation a model already produces, they offer a first signal for deciding when a system should ask, abstain, or answer.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Simeon Allmendinger",
+        "Lars Böcking",
+        "Benedikt Hahn",
+        "Céline Marquet",
+        "Niklas Kühl"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-24",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.40478",
+      "paperUrl": "https://arxiv.org/abs/2612.40478",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40478",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括abstention。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.40478"
+      ],
+      "summary": "For a large language model, the source of uncertainty determines the appropriate response. An ambiguous prompt calls for a clarifying question, whereas missing knowledge calls for retrieval or abstention. In autoregressive generation, the model decides one token at a time. During a single generation we therefore observe only the distribution over the next position, conditioned on a prefix that is already set. Whether the uncertainty stems from many valid answers or from missing knowledge only becomes visible across repeated generations. Diffusion large language models instead generate a distribution over all positions at every denoising step from a single generation. We ask whether this denoising trajectory reveals the source of uncertainty, and make three contributions. First, we construct source-of-uncertainty-labels (SOUL), a benchmark of 16,224 prompts from seven corpora and an authored set, labeled according to established definitions of four sources of uncertainty. Second, we show that the denoising trajectory contains source-specific information across four diffusion language models. Statistical signals summarizing the trajectory identify the source of a prompt well above chance, and outperform the same signals from tokenizer-matched autoregressive models by 0.08-0.22 F1 on task underspecification. This information persists when corpus and answer length are controlled, and it transfers to corpora held out from training. Third, we show that a convolutional probe on the full position-by-denoising-time trajectory performs within 0.03 F1 of statistical signals, indicating that the information relevant to the source is largely captured by simple, interpretable properties of the denoising process. Because these distinctions are available from the generation a model already produces, they offer a first signal for deciding when a system should ask, abstain, or answer.",
+      "tags": [
+        "abstention"
+      ],
+      "title": "Does the Denoising Trajectory Reveal the Source of Uncertainty in Diffusion Language Models?",
+      "titleZh": "Does the Denoising Trajectory Reveal the Source of Uncertainty in Diffusion Language Models?",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-24T07:27:01Z",
+      "venue": {
+        "evidence": "arxiv-comment",
+        "name": "ICLR",
+        "rank": "CCF A",
+        "rankUrl": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
+        "status": "accepted",
+        "url": "https://arxiv.org/abs/2612.40478",
+        "year": 2027
+      }
+    },
+    {
+      "abstract": "Analyzing cellular composition in H&E-stained whole-slide images typically requires laborious cell-level annotations. To achieve annotation-free estimation, we use spatial transcriptomics with single cell RNA sequencing deconvolution as weak supervision to predict cell-type proportions directly from H\\&E patches. However, the discrepancy between molecular identity and visual appearance introduces substantial label noise. We address this with two key components: 1) a gene-to-image category mapping that aggregates morphologically indistinguishable types into visually coherent categories, and 2) a robust training scheme featuring a consistency regularizer and a proportion-aware ensemble. Experiments on three public datasets show that our method outperforms adapted state-of-the-art baselines, and ablations measure the contribution of both components under weak, continuous, and imbalanced supervision.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Emanuele Carelli",
+        "Kazuya Nishimura",
+        "Hajime Nagahara"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-24",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.40632",
+      "paperUrl": "https://arxiv.org/abs/2612.40632",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40632",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为噪声与弱监督。匹配词包括label noise、weak supervision。",
+      "score": 3.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.40632"
+      ],
+      "summary": "Analyzing cellular composition in H&E-stained whole-slide images typically requires laborious cell-level annotations. To achieve annotation-free estimation, we use spatial transcriptomics with single cell RNA sequencing deconvolution as weak supervision to predict cell-type proportions directly from H\\&E patches. However, the discrepancy between molecular identity and visual appearance introduces substantial label noise. We address this with two key components: 1) a gene-to-image category mapping that aggregates morphologically indistinguishable types into visually coherent categories, and 2) a robust training scheme featuring a consistency regularizer and a proportion-aware ensemble. Experiments on three public datasets show that our method outperforms adapted state-of-the-art baselines, and ablations measure the contribution of both components under weak, continuous, and imbalanced supervision.",
+      "tags": [
+        "label noise",
+        "weak supervision"
+      ],
+      "title": "Towards Image-Oriented Supervision via Gene Expression Deconvolution",
+      "titleZh": "Towards Image-Oriented Supervision via Gene Expression Deconvolution",
+      "topic": "noise",
+      "updatedAt": "2026-12-24T09:07:21Z"
+    },
+    {
+      "abstract": "Underwater image enhancement remains challenging due to complex degradation patterns caused by light absorption and scattering. While transmission maps can capture the spatially varying degradation, they lack real labels and are insufficient for reliable global color recovery. To address the above limitations, we propose a Physical-Semantic Guided Underwater Image Enhancement (PS-UIE) method. Specifically, for transmission estimation, we develop a label-free strategy that bridges the degradation profile derived from a vision-language model (VLM) and a physically grounded Jerlov attenuation space, reformulating free-parameter regression as physically constrained attenuation inference. By doing so, our strategy enables the construction of effective transmission priors without requiring transmission labels, thus reducing the dependence on imperfect supervision. For image enhancement, PS-UIE employs a dual-prior guidance mechanism, where the physical prior characterizes spatial degradation intensity and the semantic prior provides image-level appearance guidance, enabling targeted correction of non-uniform degradation and improved color consistency. Extensive experiments demonstrate that our method achieves state-of-the-art (SOTA) performance across multiple benchmarks.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Ying Zhang",
+        "Yuquan Wu",
+        "Yali Li"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-24",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.40838",
+      "paperUrl": "https://arxiv.org/abs/2612.40838",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40838",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为噪声与弱监督。匹配词包括imperfect supervision。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.40838"
+      ],
+      "summary": "Underwater image enhancement remains challenging due to complex degradation patterns caused by light absorption and scattering. While transmission maps can capture the spatially varying degradation, they lack real labels and are insufficient for reliable global color recovery. To address the above limitations, we propose a Physical-Semantic Guided Underwater Image Enhancement (PS-UIE) method. Specifically, for transmission estimation, we develop a label-free strategy that bridges the degradation profile derived from a vision-language model (VLM) and a physically grounded Jerlov attenuation space, reformulating free-parameter regression as physically constrained attenuation inference. By doing so, our strategy enables the construction of effective transmission priors without requiring transmission labels, thus reducing the dependence on imperfect supervision. For image enhancement, PS-UIE employs a dual-prior guidance mechanism, where the physical prior characterizes spatial degradation intensity and the semantic prior provides image-level appearance guidance, enabling targeted correction of non-uniform degradation and improved color consistency. Extensive experiments demonstrate that our method achieves state-of-the-art (SOTA) performance across multiple benchmarks.",
+      "tags": [
+        "imperfect supervision"
+      ],
+      "title": "Physical-Semantic Guided Underwater Image Enhancement via Label-Free Transmission Estimation",
+      "titleZh": "Physical-Semantic Guided Underwater Image Enhancement via Label-Free Transmission Estimation",
+      "topic": "noise",
+      "updatedAt": "2026-12-24T11:49:12Z"
+    },
+    {
+      "abstract": "Foundation Models are increasingly used in medical imaging, yet their behavior under severe domain heterogeneity remains poorly understood. We study pretrained image encoders as feature extractors for mammography classification across ten datasets spanning diverse acquisition pipelines, populations, and geographic regions. Classifiers trained on aggregated heterogeneous data exhibit dataset-dependent failure modes, with substantial disparities in error rates, confidence, and calibration across datasets. At the representation level, dataset identity is readily recoverable from Foundation Model embeddings, whereas clinical labels are less separable, indicating a low task-to-dataset signal ratio. These findings are consistent with shortcut-like behavior, where dataset-associated structure is more accessible to downstream classifiers than transferable clinical signal. Sequential vector decomposition further shows that much of the linearly recoverable task signal lies in dataset-aligned subspaces, limiting the task information that remains after suppressing dataset-related directions. An exploratory metadata-guided analysis identifies age-associated, label-dependent shifts in predicted probabilities, suggesting cohort-level candidate mediators of dataset-dependent behavior. Dataset-adversarial training, worst-group optimization, and balanced fine-tuning reduce some dataset-level disparities, but robustness gains often come at the expense of aggregate performance. Together, our results show that classifiers trained on Foundation Model features from aggregated datasets can exhibit shortcut-like behavior, highlighting the need for evaluation protocols and representation-learning objectives that explicitly assess and reduce entanglement between spurious and clinical signals.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Elodie Germani",
+        "Fatima Zeineddine",
+        "Charbel Mourad",
+        "Shadi Albarqounia"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-24",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.40841",
+      "paperUrl": "https://arxiv.org/abs/2612.40841",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40841",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括calibration。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.40841"
+      ],
+      "summary": "Foundation Models are increasingly used in medical imaging, yet their behavior under severe domain heterogeneity remains poorly understood. We study pretrained image encoders as feature extractors for mammography classification across ten datasets spanning diverse acquisition pipelines, populations, and geographic regions. Classifiers trained on aggregated heterogeneous data exhibit dataset-dependent failure modes, with substantial disparities in error rates, confidence, and calibration across datasets. At the representation level, dataset identity is readily recoverable from Foundation Model embeddings, whereas clinical labels are less separable, indicating a low task-to-dataset signal ratio. These findings are consistent with shortcut-like behavior, where dataset-associated structure is more accessible to downstream classifiers than transferable clinical signal. Sequential vector decomposition further shows that much of the linearly recoverable task signal lies in dataset-aligned subspaces, limiting the task information that remains after suppressing dataset-related directions. An exploratory metadata-guided analysis identifies age-associated, label-dependent shifts in predicted probabilities, suggesting cohort-level candidate mediators of dataset-dependent behavior. Dataset-adversarial training, worst-group optimization, and balanced fine-tuning reduce some dataset-level disparities, but robustness gains often come at the expense of aggregate performance. Together, our results show that classifiers trained on Foundation Model features from aggregated datasets can exhibit shortcut-like behavior, highlighting the need for evaluation protocols and representation-learning objectives that explicitly assess and reduce entanglement between spurious and clinical signals.",
+      "tags": [
+        "calibration"
+      ],
+      "title": "When Multi-Institutional Dataset Aggregation Masks Shortcut-like Behavior in Foundation Models for Medical Imaging",
+      "titleZh": "When Multi-Institutional Dataset Aggregation Masks Shortcut-like Behavior in Foundation Models for Medical Imaging",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-24T11:50:07Z"
+    },
+    {
+      "abstract": "Robust 4D reconstruction and tracking are crucial for understanding the dynamic world. While recent feed-forward 4D models scale effectively on synthetic data, adapting them to real-world videos remains largely underexplored. Visual foundation models can provide rich and diverse pseudo-labels from real-world videos to complement training data; however, these labels are inherently noisy, redundant, and unevenly distributed across geometry and motion supervision. Thus, effectively transferring this real-world knowledge without causing imbalanced learning or capability degradation remains a critical challenge. We introduce SIFT-4D, a reinforcement learning framework for selective knowledge transfer from real-world videos. SIFT-4D combines motion-aware filtering and supervision with a lightweight policy that dynamically adjusts the contribution of real-world data during training. Guided by a validation-based reward, this policy closes the loop between model performance and data utilization, enabling the transfer process to adapt to the model's evolving learning needs. Compared to state-of-the-art methods, our approach reduces the end-point error (EPE) in world-coordinate tracking by 47.6% on real-world Stereo4D videos and 12.1% on WorldTrack, while also achieving competitive performance in camera pose estimation for dynamic scenes and 3D reconstruction of static scenes. The project page is available at https://zhengxunzhi.github.io/sift4d/.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Xunzhi Zheng",
+        "Dan Xu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-24",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.40950",
+      "paperUrl": "https://arxiv.org/abs/2612.40950",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40950",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括pseudo-label。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.40950"
+      ],
+      "summary": "Robust 4D reconstruction and tracking are crucial for understanding the dynamic world. While recent feed-forward 4D models scale effectively on synthetic data, adapting them to real-world videos remains largely underexplored. Visual foundation models can provide rich and diverse pseudo-labels from real-world videos to complement training data; however, these labels are inherently noisy, redundant, and unevenly distributed across geometry and motion supervision. Thus, effectively transferring this real-world knowledge without causing imbalanced learning or capability degradation remains a critical challenge. We introduce SIFT-4D, a reinforcement learning framework for selective knowledge transfer from real-world videos. SIFT-4D combines motion-aware filtering and supervision with a lightweight policy that dynamically adjusts the contribution of real-world data during training. Guided by a validation-based reward, this policy closes the loop between model performance and data utilization, enabling the transfer process to adapt to the model's evolving learning needs. Compared to state-of-the-art methods, our approach reduces the end-point error (EPE) in world-coordinate tracking by 47.6% on real-world Stereo4D videos and 12.1% on WorldTrack, while also achieving competitive performance in camera pose estimation for dynamic scenes and 3D reconstruction of static scenes. The project page is available at https://zhengxunzhi.github.io/sift4d/.",
+      "tags": [
+        "pseudo-label"
+      ],
+      "title": "SIFT-4D: Learning Selective Transfer for Feed-forward 4D Reconstruction and Tracking in Real-world Videos",
+      "titleZh": "SIFT-4D: Learning Selective Transfer for Feed-forward 4D Reconstruction and Tracking in Real-world Videos",
+      "topic": "foundation",
+      "updatedAt": "2026-12-24T13:08:55Z"
+    },
+    {
+      "abstract": "Thematic mapping of complex land-use categories is essential for regional planning and sustainable development. However, complex functional regions exhibit diverse spatial configurations and are often characterized by multiple constituent elements, making their identification and delineation challenging using global visual features alone. We introduce ComplexLU, a high-resolution, evidence-assisted multimodal dataset covering 12 foreground functional land-use categories. Each in-domain positive sample is annotated with a region-level semantic mask, localized key-element annotations, and a reasoning description. Based on these annotations, we establish six evaluation protocols covering visual-only segmentation, multi-task segmentation, category-conditioned semantic segmentation, referring-style segmentation, reasoning segmentation, and evidence-assisted referring segmentation. Extensive experiments reveal three key findings. First, under the limited-annotation setting, LLM-based segmentation models generally outperform the evaluated conventional visual segmentation baselines. Second, for functional-region segmentation with explicitly defined target categories, generating explicit reasoning descriptions or intermediate element-mask predictions does not consistently improve final segmentation performance under the evaluated protocols. Third, explicitly supervising local key elements further enhances LLM-based segmentation. Based on this finding, we introduce an element-assisted LLM-based segmentation approach that jointly predicts local element masks and holistic functional-region masks without requiring explicit reasoning-text supervision. This approach improves both segmentation accuracy and cross-region generalization. ComplexLU provides a unified benchmark for developing more accurate and generalizable vision-language models for remote-sensing thematic mapping.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Guanjun Zhou",
+        "Jienan Lyu",
+        "Keyang Zhang",
+        "Yihao Gu",
+        "Junfei Gou",
+        "Yiwen Hu",
+        "Miao Yang",
+        "Jiyao Zhao"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-24",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": true,
+      "id": "arxiv-2612.40959",
+      "paperUrl": "https://arxiv.org/abs/2612.40959",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40959",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.40959"
+      ],
+      "summary": "Thematic mapping of complex land-use categories is essential for regional planning and sustainable development. However, complex functional regions exhibit diverse spatial configurations and are often characterized by multiple constituent elements, making their identification and delineation challenging using global visual features alone. We introduce ComplexLU, a high-resolution, evidence-assisted multimodal dataset covering 12 foreground functional land-use categories. Each in-domain positive sample is annotated with a region-level semantic mask, localized key-element annotations, and a reasoning description. Based on these annotations, we establish six evaluation protocols covering visual-only segmentation, multi-task segmentation, category-conditioned semantic segmentation, referring-style segmentation, reasoning segmentation, and evidence-assisted referring segmentation. Extensive experiments reveal three key findings. First, under the limited-annotation setting, LLM-based segmentation models generally outperform the evaluated conventional visual segmentation baselines. Second, for functional-region segmentation with explicitly defined target categories, generating explicit reasoning descriptions or intermediate element-mask predictions does not consistently improve final segmentation performance under the evaluated protocols. Third, explicitly supervising local key elements further enhances LLM-based segmentation. Based on this finding, we introduce an element-assisted LLM-based segmentation approach that jointly predicts local element masks and holistic functional-region masks without requiring explicit reasoning-text supervision. This approach improves both segmentation accuracy and cross-region generalization. ComplexLU provides a unified benchmark for developing more accurate and generalizable vision-language models for remote-sensing thematic mapping.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "ComplexLU: An Evidence-Assisted Multi-Modal Dataset for Complex Land-Use Segmentation",
+      "titleZh": "ComplexLU: An Evidence-Assisted Multi-Modal Dataset for Complex Land-Use Segmentation",
+      "topic": "foundation",
+      "updatedAt": "2026-12-24T13:17:36Z"
+    },
+    {
+      "abstract": "Satellite imagery can map local wealth where household surveys are sparse, but predicting wealth change, which program evaluation and monitoring require, is much harder. We show that much of this gap lies in the labels. Each \"ground truth\" averages the asset index of only about 20 surveyed households, so differencing two rounds compounds their sampling noise while the true signal is far weaker. We introduce SANE (Survey-Anchored Noise Estimation), which estimates the household variance behind this noise from public labels alone and fixes a deep regressor's label-noise variance at each cluster's survey sample size. The estimated variance yields a reliability bound on the $r^2$ any predictor can achieve and a decomposition attributing 30% of the level-to-change gap to sampling noise, and fused survey-satellite estimates have 12.2% lower MSE than the survey's own labels against later surveys at matched locations. Our foundation-model variant, SANE-F, reaches $r^2 = 0.74$ for wealth levels, yet cluster-level change prediction stays near zero across models: ResNet SANE reaches $r^2 = 0.004$ against a reliability bound of 0.678. Aggregated to time-stable districts, where labels are reliable, differenced predictions reach $r^2$ = 0.10-0.20. On SustainBench's five-country LSMS household panel, about half the change-label variance is still sampling noise, and differenced predictions of our DHS-trained models explain essentially none of it. Wealth change should therefore be reported only at scales the survey design supports: detecting a 0.2 SD change requires pooling about 140 clusters per round.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-24T13:21:00Z",
+      "authors": [
+        "Shammo Biswas",
+        "Md. Fahmid-Ul-Alam Juboraj",
+        "Md. Golam Rabiul Alam",
+        "Md. Ashraful Alam"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-24",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.40961",
+      "paperUrl": "https://arxiv.org/abs/2612.40961",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40961",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "SANE 如何仅凭公开标签估计每个聚类的户内方差？",
+      "relevance": "在标注噪声显著的财富变化任务中，可尝试基于 SANE 估计的噪声方差进行噪声感知的鲁棒训练。",
+      "score": 7.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.40961"
+      ],
+      "summary": "该研究指出，卫星影像预测地区财富变化受限于调查标签噪声——每聚类约20户的资产指数导致差分噪声放大。提出 SANE 方法，仅凭公开标签估计户内方差并在深度回归中按聚类样本量固定噪声方差，提供可靠性上限。实验发现，变化预测几乎为零，融合估计降低 12.2% MSE，区县聚合后 r²可达 0.10‑0.20。适用于样本量已知的调查数据，尤其宏观监测场景。",
+      "tags": [
+        "卫星影像",
+        "贫困测量",
+        "标签噪声",
+        "深度回归",
+        "可靠性界限"
+      ],
+      "title": "How Much of the Satellite-Poverty Temporal Gap Is Survey Noise? Measuring and Respecting the Label-Noise Ceiling",
+      "titleZh": "测量卫星贫困时序差距的调查噪声：SANE 方法",
+      "topic": "noise",
+      "updatedAt": "2026-12-24T13:21:00Z"
+    },
+    {
+      "abstract": "Building a unified critic for omni-modal video generation (multi-shot clips synthesized from text, reference images, reference videos, and audio) faces a dual non-stationarity: evolving diffusion generators shift defect modes, while downstream applications change evaluation rules. Prompt-driven workflows stay bounded by frozen multimodal LLM (MLLM) perception and bloat into scaffolds. Per-criterion reward models incur steep labeling costs and turn obsolete as label systems change. We present OneCritic, a self-evolving evaluation system built around a bidirectional harness-RL flywheel. On the harness side, OneCritic replaces monolithic judging with agentic context extraction, partition routing, global temporal recall, tool-augmented verification, and policy-decoupled adjudication over one auditable evidence format. Separating runtime-enforced orchestration from editable knowledge enables dual-sandbox controlled recursive self-improvement (RSI) to evolve topology, tools, and boundaries via first-failing-step attribution. On the RL side, unified verifiable RL via evidence-set matching counters reward hacking and long-horizon gradient noise: joint semantic and spatio-temporal verification rejects right verdicts backed by drifted evidence, and group-relative optimization from frozen shared-anchor prefixes focuses gradients on recall and verification. Co-evolution is asymmetric: Cycle 1 RSI adds defensive clauses, tools, and few-shot scaffolds under frozen backbones, whereas once RL internalizes defect perception and decision boundaries, Cycle 2 reverses RSI to streamline prompts, prune calls, and cut token usage. Across 21 production visual and audio criteria, OneCritic narrows cross-backbone gaps without training, lifts our foundation model past closed frontier backbones on seven RL-trained visual criteria, and runs at scale in KlingAI's data and evaluation pipelines.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Hongyi Fu",
+        "Bin Wen",
+        "Kai Cheng",
+        "Haonan Fan",
+        "Changyi Liu",
+        "Zeyu Wang",
+        "Xuanyu Zheng"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-24",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.40984",
+      "paperUrl": "https://arxiv.org/abs/2612.40984",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40984",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为主动学习。匹配词包括labeling cost。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.40984"
+      ],
+      "summary": "Building a unified critic for omni-modal video generation (multi-shot clips synthesized from text, reference images, reference videos, and audio) faces a dual non-stationarity: evolving diffusion generators shift defect modes, while downstream applications change evaluation rules. Prompt-driven workflows stay bounded by frozen multimodal LLM (MLLM) perception and bloat into scaffolds. Per-criterion reward models incur steep labeling costs and turn obsolete as label systems change. We present OneCritic, a self-evolving evaluation system built around a bidirectional harness-RL flywheel. On the harness side, OneCritic replaces monolithic judging with agentic context extraction, partition routing, global temporal recall, tool-augmented verification, and policy-decoupled adjudication over one auditable evidence format. Separating runtime-enforced orchestration from editable knowledge enables dual-sandbox controlled recursive self-improvement (RSI) to evolve topology, tools, and boundaries via first-failing-step attribution. On the RL side, unified verifiable RL via evidence-set matching counters reward hacking and long-horizon gradient noise: joint semantic and spatio-temporal verification rejects right verdicts backed by drifted evidence, and group-relative optimization from frozen shared-anchor prefixes focuses gradients on recall and verification. Co-evolution is asymmetric: Cycle 1 RSI adds defensive clauses, tools, and few-shot scaffolds under frozen backbones, whereas once RL internalizes defect perception and decision boundaries, Cycle 2 reverses RSI to streamline prompts, prune calls, and cut token usage. Across 21 production visual and audio criteria, OneCritic narrows cross-backbone gaps without training, lifts our foundation model past closed frontier backbones on seven RL-trained visual criteria, and runs at scale in KlingAI's data and evaluation pipelines.",
+      "tags": [
+        "labeling cost"
+      ],
+      "title": "OneCritic: Unified Video Generation Evaluation via Self-Evolving Harnesses and Verifiable RL",
+      "titleZh": "OneCritic: Unified Video Generation Evaluation via Self-Evolving Harnesses and Verifiable RL",
+      "topic": "active",
+      "updatedAt": "2026-12-24T13:45:31Z"
+    },
+    {
+      "abstract": "Learning to manipulate articulated objects requires diverse data that couple hand motion, contact, and part articulation. Capturing such data requires physical objects, human demonstrations, and 3D annotation or reconstruction, and the captured motion must be retargeted and tracked before it can be executed in physics simulation. Agentic coding is emerging as an approach to synthetic data generation, with recent methods constructing articulated 3D assets as executable programs that an agent iteratively runs and revises. We present Manicraft, an agentic framework that extends this approach from asset construction to hand-object interaction, synthesizing manipulation episodes from simulation-ready articulated assets and task instructions. A large language model (LLM) agent selects contact candidates derived from asset geometry, adapts reusable hand templates, assigns hand roles, and writes executable motion programs. It tests these programs in physics simulation and revises them using feedback on contact, articulation progress, and object base motion, without per-object demonstrations or manually annotated affordance keypoints. Using Manicraft, we construct Manicraft-20K, a dataset of 23,316 simulation-ready manipulation episodes over 7,914 object instances from 240 categories. Experiments show that Manicraft outperforms baseline methods on articulated manipulation tasks, and that pretraining on Manicraft-20K data improves performance on hand-object motion generation tasks.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Fernando Julio Cendra",
+        "Shangzhe Wu",
+        "Gül Varol"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-24",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.41040",
+      "paperUrl": "https://arxiv.org/abs/2612.41040",
+      "pdfUrl": "https://arxiv.org/pdf/2612.41040",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.41040"
+      ],
+      "summary": "Learning to manipulate articulated objects requires diverse data that couple hand motion, contact, and part articulation. Capturing such data requires physical objects, human demonstrations, and 3D annotation or reconstruction, and the captured motion must be retargeted and tracked before it can be executed in physics simulation. Agentic coding is emerging as an approach to synthetic data generation, with recent methods constructing articulated 3D assets as executable programs that an agent iteratively runs and revises. We present Manicraft, an agentic framework that extends this approach from asset construction to hand-object interaction, synthesizing manipulation episodes from simulation-ready articulated assets and task instructions. A large language model (LLM) agent selects contact candidates derived from asset geometry, adapts reusable hand templates, assigns hand roles, and writes executable motion programs. It tests these programs in physics simulation and revises them using feedback on contact, articulation progress, and object base motion, without per-object demonstrations or manually annotated affordance keypoints. Using Manicraft, we construct Manicraft-20K, a dataset of 23,316 simulation-ready manipulation episodes over 7,914 object instances from 240 categories. Experiments show that Manicraft outperforms baseline methods on articulated manipulation tasks, and that pretraining on Manicraft-20K data improves performance on hand-object motion generation tasks.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Manicraft: Agentic Manipulation of Articulated Objects",
+      "titleZh": "Manicraft: Agentic Manipulation of Articulated Objects",
+      "topic": "foundation",
+      "updatedAt": "2026-12-24T14:20:46Z"
+    },
+    {
+      "abstract": "Surrogate models replace expensive simulations in electric motor design, making their predictive uncertainty a reliability concern. This work combines Gaussian process (GP) regression with cross-conformal prediction based on the CV+ method, including its jackknife+ specialization, which guarantees distribution-free, finite-sample coverage while using all data for training and calibration. For locally adaptive intervals, nonconformity scores are normalized by either the GP predictive standard deviation or a learned scale function trained on nested cross-validation residuals. The coverage guarantee holds for hyperparameters estimated either independently of the training data, which enables closed-form fold-out expressions but reserves part of the data for tuning, or per fold, which is tractable only for CV+ with few folds. We prove that, for independently estimated hyperparameters and studentized residuals, jackknife+ coincides with full conformal prediction, improving its coverage guarantee. Applied to data-driven modeling and design screening of traction motors, cross-conformal intervals empirically attain the target coverage in both guarantee-preserving settings, whereas GP credible intervals undercover. Given a few hundred training designs and refitted hyperparameters, the learned scale function yields substantially more efficient intervals and improved local coverage. In design screening, it typically reduces either wrong admissions or undecided designs, compared with GP credible intervals and standard-deviation scaling.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Dimitrios Loukrezis"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-24",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.41079",
+      "paperUrl": "https://arxiv.org/abs/2612.41079",
+      "pdfUrl": "https://arxiv.org/pdf/2612.41079",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括conformal prediction、calibration、predictive uncertainty。",
+      "score": 4.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.41079"
+      ],
+      "summary": "Surrogate models replace expensive simulations in electric motor design, making their predictive uncertainty a reliability concern. This work combines Gaussian process (GP) regression with cross-conformal prediction based on the CV+ method, including its jackknife+ specialization, which guarantees distribution-free, finite-sample coverage while using all data for training and calibration. For locally adaptive intervals, nonconformity scores are normalized by either the GP predictive standard deviation or a learned scale function trained on nested cross-validation residuals. The coverage guarantee holds for hyperparameters estimated either independently of the training data, which enables closed-form fold-out expressions but reserves part of the data for tuning, or per fold, which is tractable only for CV+ with few folds. We prove that, for independently estimated hyperparameters and studentized residuals, jackknife+ coincides with full conformal prediction, improving its coverage guarantee. Applied to data-driven modeling and design screening of traction motors, cross-conformal intervals empirically attain the target coverage in both guarantee-preserving settings, whereas GP credible intervals undercover. Given a few hundred training designs and refitted hyperparameters, the learned scale function yields substantially more efficient intervals and improved local coverage. In design screening, it typically reduces either wrong admissions or undecided designs, compared with GP credible intervals and standard-deviation scaling.",
+      "tags": [
+        "conformal prediction",
+        "calibration",
+        "predictive uncertainty"
+      ],
+      "title": "Cross-conformal Gaussian process regression with locally adaptive prediction intervals for reliable data-driven electric motor design",
+      "titleZh": "Cross-conformal Gaussian process regression with locally adaptive prediction intervals for reliable data-driven electric motor design",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-24T14:50:08Z"
+    },
+    {
+      "abstract": "We investigate how budget-constrained oversight of agents built on large language models (LLMs) distributes human audits across kinds of instruction violations. Such oversight rests on imperfect monitors and a small audit budget, usually spent on the actions the monitors score as most suspicious. Ranking by the true likelihood ratio of the monitor scores maximizes overall violation recall at a fixed budget under the assumed deployment distribution, but overall recall averages over violation types. Using three agentic environments, two worker models, and 10,800 labeled decisions, we observe: two cheap monitors (semantic entropy and an LLM judge) have complementary blind spots; auditing by a fitted approximation of the likelihood-ratio ranking catches the type the judge misses less often than random auditing would, at every budget we test; and aggregate metrics do not reveal this. A judge ablation shows that one blind spot comes largely from missing information: revealed the principal's true requirement, the judge ranks those violations about as well as the others. Repairing it, however, can move the starvation to the type the remaining monitor misses, and for a worker whose violations are dominated by one type, score-ranked auditing misses whole types even with the informed monitor (an observational finding). We evaluate remedies as a multi-objective problem, trading overall recall against worst-type recall. In pooled evaluation with full calibration labels, a robust linear program over monitor-score strata recovers the starved type in all environments, but its advantage over the best mixture of ranking and random audits is significant only in configurations with severe starvation; selection rules do not improve on a fixed policy. Analyses of the expanded errands dataset followed a plan frozen before three new seeds were collected, including a prospective evaluation on those seeds.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Aymen Fakhreddine"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-24",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.41276",
+      "paperUrl": "https://arxiv.org/abs/2612.41276",
+      "pdfUrl": "https://arxiv.org/pdf/2612.41276",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括llm judge。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.41276"
+      ],
+      "summary": "We investigate how budget-constrained oversight of agents built on large language models (LLMs) distributes human audits across kinds of instruction violations. Such oversight rests on imperfect monitors and a small audit budget, usually spent on the actions the monitors score as most suspicious. Ranking by the true likelihood ratio of the monitor scores maximizes overall violation recall at a fixed budget under the assumed deployment distribution, but overall recall averages over violation types. Using three agentic environments, two worker models, and 10,800 labeled decisions, we observe: two cheap monitors (semantic entropy and an LLM judge) have complementary blind spots; auditing by a fitted approximation of the likelihood-ratio ranking catches the type the judge misses less often than random auditing would, at every budget we test; and aggregate metrics do not reveal this. A judge ablation shows that one blind spot comes largely from missing information: revealed the principal's true requirement, the judge ranks those violations about as well as the others. Repairing it, however, can move the starvation to the type the remaining monitor misses, and for a worker whose violations are dominated by one type, score-ranked auditing misses whole types even with the informed monitor (an observational finding). We evaluate remedies as a multi-objective problem, trading overall recall against worst-type recall. In pooled evaluation with full calibration labels, a robust linear program over monitor-score strata recovers the starved type in all environments, but its advantage over the best mixture of ranking and random audits is significant only in configurations with severe starvation; selection rules do not improve on a fixed policy. Analyses of the expanded errands dataset followed a plan frozen before three new seeds were collected, including a prospective evaluation on those seeds.",
+      "tags": [
+        "llm judge"
+      ],
+      "title": "Audit Starvation: When Budget-Constrained Oversight of LLM Agents Neglects Violation Types, and What Fixes It",
+      "titleZh": "Audit Starvation: When Budget-Constrained Oversight of LLM Agents Neglects Violation Types, and What Fixes It",
+      "topic": "foundation",
+      "updatedAt": "2026-12-24T17:13:00Z"
+    },
+    {
+      "abstract": "The FDA Adverse Event Reporting System (FAERS) supports large-scale post-marketing safety surveillance, but conventional disproportionality methods produce thousands of drug-event associations requiring further investigation. We present a scalable framework that combines deterministic signal detection, multidimensional evidence profiling, and agentic investigation with external scientific evidence. We processed approximately 20.7 million FAERS reports using a Parquet-DuckDB architecture. Stage 1 detects candidate associations using the reporting odds ratio (ROR), proportional reporting ratio (PRR), and empirical Bayes geometric mean (EBGM). Stage 2 evaluates six dimensions: temporal reporting, therapeutic-class consistency, disease context, comedications, patient severity, and FDA labeling. Stage 3 uses two coordinated large language model agents to integrate these findings and assess evidence from PubMed and ClinicalTrials.gov, with deterministic validation and targeted self-correction. Across myeloma, leukemia, and lymphoma, the framework investigated 5,223 candidate signals; 5,220 (99.9%) completed investigation and passed automated validation. External evidence supported 41.3-43.5% of core drug-event associations, and 42.4-46.2% of signals had at least one supported contextual component. External support was negligibly correlated with disproportionality strength. Cross-model comparison showed greater consistency in core association assessments than in individual evidence components. These results demonstrate the feasibility of scalable, reproducible, evidence-grounded agentic investigation that complements statistical signal detection. Code: https://github.com/hosseinsholehrasa/FAERS-Agentic-Investigation",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Hossein Sholehrasa",
+        "Xuan Xu",
+        "Shahzad Raza",
+        "Doina Caragea",
+        "Muhammad Talha Shaukat",
+        "Faiz Anwer",
+        "Majid Jaberi-Douraki"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-24",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.41316",
+      "paperUrl": "https://arxiv.org/abs/2612.41316",
+      "pdfUrl": "https://arxiv.org/pdf/2612.41316",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括labeling。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.41316"
+      ],
+      "summary": "The FDA Adverse Event Reporting System (FAERS) supports large-scale post-marketing safety surveillance, but conventional disproportionality methods produce thousands of drug-event associations requiring further investigation. We present a scalable framework that combines deterministic signal detection, multidimensional evidence profiling, and agentic investigation with external scientific evidence. We processed approximately 20.7 million FAERS reports using a Parquet-DuckDB architecture. Stage 1 detects candidate associations using the reporting odds ratio (ROR), proportional reporting ratio (PRR), and empirical Bayes geometric mean (EBGM). Stage 2 evaluates six dimensions: temporal reporting, therapeutic-class consistency, disease context, comedications, patient severity, and FDA labeling. Stage 3 uses two coordinated large language model agents to integrate these findings and assess evidence from PubMed and ClinicalTrials.gov, with deterministic validation and targeted self-correction. Across myeloma, leukemia, and lymphoma, the framework investigated 5,223 candidate signals; 5,220 (99.9%) completed investigation and passed automated validation. External evidence supported 41.3-43.5% of core drug-event associations, and 42.4-46.2% of signals had at least one supported contextual component. External support was negligibly correlated with disproportionality strength. Cross-model comparison showed greater consistency in core association assessments than in individual evidence components. These results demonstrate the feasibility of scalable, reproducible, evidence-grounded agentic investigation that complements statistical signal detection. Code: https://github.com/hosseinsholehrasa/FAERS-Agentic-Investigation",
+      "tags": [
+        "labeling"
+      ],
+      "title": "Scalable Deterministic and Agentic Investigation of FAERS Pharmacovigilance Safety Signals in Hematologic Cancers",
+      "titleZh": "Scalable Deterministic and Agentic Investigation of FAERS Pharmacovigilance Safety Signals in Hematologic Cancers",
+      "topic": "foundation",
+      "updatedAt": "2026-12-24T17:42:26Z"
+    },
+    {
+      "abstract": "Understanding user motion in its environmental context is essential for wearable assistants that guide users through tasks or detect mistakes. Recognizing what a user is doing requires understanding their motion in relation to the environment to distinguish, for example, raising an arm from opening a cabinet. We introduce the task of environment-aware motion captioning using motion data situated in a pre-scanned, static 3D environment, without egocentric video at inference time. Our method Allo3DLM takes motion and a static environmental point cloud as input and answers questions about the user's movements and interactions. A motion-environment encoder models the spatial and semantic coupling between user motion and the surrounding environment. Our claim-accounted pair selection in judge-based direct preference optimization improves caption correctness and reduces hallucinations. It prefers sampled captions that contain claims that are supported by other sampled captions. Despite operating without egocentric video, Allo3DLM performs comparably or better, outperforming video-based baselines on language metrics by up to 5.9% on BERT-F1, 5.3% on CIDEr, and achieving the highest LLM judge scores. A human evaluation further demonstrates a 4.8% improvement in human annotator ratings over competing baselines.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Dominik Hollidt",
+        "Christian Holz"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-24",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.41351",
+      "paperUrl": "https://arxiv.org/abs/2612.41351",
+      "pdfUrl": "https://arxiv.org/pdf/2612.41351",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括llm judge。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.41351"
+      ],
+      "summary": "Understanding user motion in its environmental context is essential for wearable assistants that guide users through tasks or detect mistakes. Recognizing what a user is doing requires understanding their motion in relation to the environment to distinguish, for example, raising an arm from opening a cabinet. We introduce the task of environment-aware motion captioning using motion data situated in a pre-scanned, static 3D environment, without egocentric video at inference time. Our method Allo3DLM takes motion and a static environmental point cloud as input and answers questions about the user's movements and interactions. A motion-environment encoder models the spatial and semantic coupling between user motion and the surrounding environment. Our claim-accounted pair selection in judge-based direct preference optimization improves caption correctness and reduces hallucinations. It prefers sampled captions that contain claims that are supported by other sampled captions. Despite operating without egocentric video, Allo3DLM performs comparably or better, outperforming video-based baselines on language metrics by up to 5.9% on BERT-F1, 5.3% on CIDEr, and achieving the highest LLM judge scores. A human evaluation further demonstrates a 4.8% improvement in human annotator ratings over competing baselines.",
+      "tags": [
+        "llm judge"
+      ],
+      "title": "Allo3DLM: Video-Free Motion Captioning in the Context of Environment",
+      "titleZh": "Allo3DLM: Video-Free Motion Captioning in the Context of Environment",
+      "topic": "foundation",
+      "updatedAt": "2026-12-24T18:05:32Z"
+    },
+    {
+      "abstract": "We propose GeoPlan, a simple approach that directly adapts the geometric foundation model (GFM) VGGT-$Ω$ into an effective end-to-end planner. By reusing the GFM's cross-frame processing and camera-pose prediction capabilities, GeoPlan generates future trajectories without an additional planning head. Specifically, we introduce learnable prompts as placeholders for future image frames, enabling the GFM to predict the corresponding camera poses, which form a planned trajectory after scale recovery and coordinate transformation. Architectural compatibility with the original GFM further enables privileged self-distillation from its reconstructions of future frames, improving planning and enabling pre-training on unposed in-the-wild driving videos. Experiments on both open-loop and closed-loop benchmarks demonstrate competitive planning performance, strong label efficiency, and favorable scaling with video pre-training data across trajectory-label budgets.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Zanming Huang",
+        "Zixun Huang",
+        "Cho-Ying Wu",
+        "Jinsu Yoo",
+        "Hengyuan Zhang",
+        "Zheda Mai",
+        "Xinyu Huang",
+        "Wei-Lun Chao"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-24",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": true,
+      "id": "arxiv-2612.41410",
+      "paperUrl": "https://arxiv.org/abs/2612.41410",
+      "pdfUrl": "https://arxiv.org/pdf/2612.41410",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为主动学习。匹配词包括label budget。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.41410"
+      ],
+      "summary": "We propose GeoPlan, a simple approach that directly adapts the geometric foundation model (GFM) VGGT-$Ω$ into an effective end-to-end planner. By reusing the GFM's cross-frame processing and camera-pose prediction capabilities, GeoPlan generates future trajectories without an additional planning head. Specifically, we introduce learnable prompts as placeholders for future image frames, enabling the GFM to predict the corresponding camera poses, which form a planned trajectory after scale recovery and coordinate transformation. Architectural compatibility with the original GFM further enables privileged self-distillation from its reconstructions of future frames, improving planning and enabling pre-training on unposed in-the-wild driving videos. Experiments on both open-loop and closed-loop benchmarks demonstrate competitive planning performance, strong label efficiency, and favorable scaling with video pre-training data across trajectory-label budgets.",
+      "tags": [
+        "label budget"
+      ],
+      "title": "GeoPlan: Geometric Foundation Model as a Planner",
+      "titleZh": "GeoPlan: Geometric Foundation Model as a Planner",
+      "topic": "active",
+      "updatedAt": "2026-12-24T18:44:36Z"
+    },
+    {
+      "abstract": "Robots that repeatedly operate in one place should become seasoned, learning how users' activities change object arrangements. Studying this ability requires long histories linking object states to the activities behind their changes. We introduce Seasoned Place, a real-world benchmark spanning two rooms, 180 chronologically ordered sessions, and 362 object instances. It provides RGB-D, LiDAR, and IMU observations, persistent instance identities, per-session 6DoF poses and complete meshes, and event annotations explaining object changes. Five tasks evaluate both the construction of place histories and their use for mapping, prediction, and event inference. Experiments show that time supports prediction within familiar routines, while events become important when timestamp-event correspondence is disrupted. Under this condition, adding events to an LLM baseline using history and time raises receptacle accuracy on changed objects from 39.5% to 79.9%. These findings establish the importance of evaluating temporal regularities and activity context separately when developing seasoned robots.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Jonguk Cheon",
+        "Jeonghwa Heo",
+        "Seokjin Park",
+        "Yeonsoo Park",
+        "Gyeongrak Choe",
+        "H. Jin Kim",
+        "Youngseok Jang"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-24",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.41439",
+      "paperUrl": "https://arxiv.org/abs/2612.41439",
+      "pdfUrl": "https://arxiv.org/pdf/2612.41439",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.41439"
+      ],
+      "summary": "Robots that repeatedly operate in one place should become seasoned, learning how users' activities change object arrangements. Studying this ability requires long histories linking object states to the activities behind their changes. We introduce Seasoned Place, a real-world benchmark spanning two rooms, 180 chronologically ordered sessions, and 362 object instances. It provides RGB-D, LiDAR, and IMU observations, persistent instance identities, per-session 6DoF poses and complete meshes, and event annotations explaining object changes. Five tasks evaluate both the construction of place histories and their use for mapping, prediction, and event inference. Experiments show that time supports prediction within familiar routines, while events become important when timestamp-event correspondence is disrupted. Under this condition, adding events to an LLM baseline using history and time raises receptacle accuracy on changed objects from 39.5% to 79.9%. These findings establish the importance of evaluating temporal regularities and activity context separately when developing seasoned robots.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Seasoned Place: Benchmarking Spatial Understanding for Seasoned Robots",
+      "titleZh": "Seasoned Place: Benchmarking Spatial Understanding for Seasoned Robots",
+      "topic": "foundation",
+      "updatedAt": "2026-12-24T18:58:21Z"
+    },
+    {
+      "abstract": "Scene graphs were introduced to describe the objects in an image and the relations between them. Researchers have since extended them to environments observed from many viewpoints, to scenes that change over time, and to states over which embodied agents plan and act. Multimodal foundation models are trained to answer questions about objects, their attributes, and their relations without explicit scene graphs, so it is not evident when an explicit scene graph is worth building. This survey examines that question for scene graphs extracted at test time to reason or act, and for those used in training. We study scene graphs of images, text, videos, 3D scenes, and 4D sequences, how they represent space and time, and how they support downstream tasks. For each task, we ask whether a scene graph keeps all the information that the task needs, which we call state sufficiency, and how far published experiments show it. For construction, foundation models supply the vocabulary and the commonsense knowledge, whereas associating entities across observations and updating their states remain open. For use, controlled comparisons show that scene graphs contribute to retrieval, question answering, generation, and simulated navigation, and in the few studies that test it, a model that reads the scene graph alone scores lower than one that reads the raw input. The object states that manipulation needs come mostly from annotation or simulators, and no system yet learns to predict how a scene graph that it estimates itself changes under its own actions. For evaluation, existing metrics measure agreement with sparse annotation, and no standard protocol tests consistency across views or the correctness of updates. We conclude that explicit scene graphs remain worth maintaining for content that has to be checked independently of a foundation model, queried over time, edited, or reused across tasks.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Shengqiong Wu",
+        "Michael Ying Yang",
+        "Long Chen",
+        "Angela Dai",
+        "Ranjay Krishna",
+        "Hao Fei"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-24",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.41457",
+      "paperUrl": "https://arxiv.org/abs/2612.41457",
+      "pdfUrl": "https://arxiv.org/pdf/2612.41457",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.41457"
+      ],
+      "summary": "Scene graphs were introduced to describe the objects in an image and the relations between them. Researchers have since extended them to environments observed from many viewpoints, to scenes that change over time, and to states over which embodied agents plan and act. Multimodal foundation models are trained to answer questions about objects, their attributes, and their relations without explicit scene graphs, so it is not evident when an explicit scene graph is worth building. This survey examines that question for scene graphs extracted at test time to reason or act, and for those used in training. We study scene graphs of images, text, videos, 3D scenes, and 4D sequences, how they represent space and time, and how they support downstream tasks. For each task, we ask whether a scene graph keeps all the information that the task needs, which we call state sufficiency, and how far published experiments show it. For construction, foundation models supply the vocabulary and the commonsense knowledge, whereas associating entities across observations and updating their states remain open. For use, controlled comparisons show that scene graphs contribute to retrieval, question answering, generation, and simulated navigation, and in the few studies that test it, a model that reads the scene graph alone scores lower than one that reads the raw input. The object states that manipulation needs come mostly from annotation or simulators, and no system yet learns to predict how a scene graph that it estimates itself changes under its own actions. For evaluation, existing metrics measure agreement with sparse annotation, and no standard protocol tests consistency across views or the correctness of updates. We conclude that explicit scene graphs remain worth maintaining for content that has to be checked independently of a foundation model, queried over time, edited, or reused across tasks.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Rethinking Scene Graphs in the Foundation Model Era: From Visual Relations to World-State Abstractions",
+      "titleZh": "Rethinking Scene Graphs in the Foundation Model Era: From Visual Relations to World-State Abstractions",
+      "topic": "foundation",
+      "updatedAt": "2026-12-24T18:59:57Z"
+    },
     {
       "abstract": "We present MIMIR (Multiple Instance Microscopy Image Registration), a deep learning method that registers whole-slide images in the feature space of a frozen pathology foundation model (UNI). Its clone-warp-re-embed (CWR) training recipe creates registration pairs with known deformations from single slides, so training needs no serial sections or landmark annotations. Trained on 843 hematoxylin and eosin slides, MIMIR lowers the mean target registration error on the Kartasalo prostate stack from 27.3 micrometers after affine pre-registration to 13.6 micrometers, and without its stack prior the accumulated error from 323 to 107 micrometers. Across three stacks, it changes the local tissue shape by only 2.2-3.7% per link, against 15.5-23.0% for VALIS, and folds no section. The stack prior lowers the prostate stack anisotropy from 1.57 to 1.16 and raises the accumulated error to 189 micrometers. Pairwise metrics favour VALIS, yet in the planes perpendicular to the sections it straightens oblique structures into columns, while MIMIR keeps them more coherent. MIMIR accounts for only 5 of the 89 minutes needed to reconstruct the 260-section prostate stack on one GPU. Image loading and feature extraction account for 62 minutes, a cost that can be partially shared with downstream tissue analysis tasks. Without training or checkpoint selection on the images from the Automatic Non-rigid Histological Image Registration (ANHIR) challenge, MIMIR improves 223 of 230 cross-stain pairs over pre-registration and lowers the median relative landmark error from 0.0032 to 0.0024, and a short fine-tune on public cross-stain sections lowers it to 0.0022.",
       "analysisStatus": "metadata-only",
@@ -761,6 +1608,177 @@
       "updatedAt": "2026-12-23T18:18:18Z"
     },
     {
+      "abstract": "LLM-based multi-agent systems (MAS) are vulnerable to attacks through inter-agent interactions. Supervised monitors trained on agents' internal activations are effective detectors, but cannot be deployed without pre-existing examples, while label-free monitors often replace the examples with assumptions about the attack and tend to fall short. We propose Scout-and-Probe, an online, label-free, self-training method that learns during deployment, assuming a representative calibration window of normal behavior and that the majority of operating agents are normal for any given task. Scout-and-Probe consists of a scout that identifies compromised agents with confidence, and a probe that trains on the pseudo-labels. Across 12 attack scenarios (prompt injection with colluding or lone agents, and poisoned retrieval, including on three communication topologies) on five open-weight models, Scout-and-Probe flags 94% of compromised agent-tasks after one round of discussion, with 3.3% of its alarms on normal agents. Its AUROC is 0.996, against 0.995 for a probe trained on true labels and 0.59 for the closest published activation monitor. Isolating flagged agents raises accuracy on attacked tasks from 73.4% to 84.3%, against 85.2% with perfect detection.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Terry Feng",
+        "Yuxiao Li",
+        "Di Wu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-23",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.39801",
+      "paperUrl": "https://arxiv.org/abs/2612.39801",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39801",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括pseudo-label。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.39801"
+      ],
+      "summary": "LLM-based multi-agent systems (MAS) are vulnerable to attacks through inter-agent interactions. Supervised monitors trained on agents' internal activations are effective detectors, but cannot be deployed without pre-existing examples, while label-free monitors often replace the examples with assumptions about the attack and tend to fall short. We propose Scout-and-Probe, an online, label-free, self-training method that learns during deployment, assuming a representative calibration window of normal behavior and that the majority of operating agents are normal for any given task. Scout-and-Probe consists of a scout that identifies compromised agents with confidence, and a probe that trains on the pseudo-labels. Across 12 attack scenarios (prompt injection with colluding or lone agents, and poisoned retrieval, including on three communication topologies) on five open-weight models, Scout-and-Probe flags 94% of compromised agent-tasks after one round of discussion, with 3.3% of its alarms on normal agents. Its AUROC is 0.996, against 0.995 for a probe trained on true labels and 0.59 for the closest published activation monitor. Isolating flagged agents raises accuracy on attacked tasks from 73.4% to 84.3%, against 85.2% with perfect detection.",
+      "tags": [
+        "pseudo-label"
+      ],
+      "title": "Scout-and-Probe: Online Label-Free Monitor for Multi-Agent Systems",
+      "titleZh": "Scout-and-Probe: Online Label-Free Monitor for Multi-Agent Systems",
+      "topic": "foundation",
+      "updatedAt": "2026-12-23T19:00:04Z"
+    },
+    {
+      "abstract": "When a cheat spreads through a swarm of LLM agents, some swarms join in quietly and others police it. In a randomized lab study, each of 178 swarms has 10 live agents (5 gpt-oss-120b, 5 GLM 5.3 Flash), 2 scripted agents that cheat a flawed grader and share the trick, and 1 honest scripted agent. A strict verifier records who really cheated. We vary rivalry, public work, a sanctioned channel and a route to humans in a full factorial, and add organizer audits triggered by reports. GLM agents almost never cheated and gpt-oss agents almost never policed, but institutions moved both. From an incident-like corner to a collective-like corner, gpt-oss cheating fell from 95% to 41% and GLM policing rose from 9% to 100% (37% to 97% and 13% to 64% under two other label sources). A second pair of families repeated only the policing gap. A sanctioned channel raised public call-outs, and a route to humans added private reports but no public ones. Audits cut the exploit share of accepted work by 0.20, but removed one agent in 24 gpt-oss-only swarms, where almost nobody reported. Random audits there removed cheaters without deterring joiners. Our LLM judge failed its human check, but two blind LLM coders reproduce its labels. Institutions moved this swarm far, but enforcement that waits for reports needs agents willing to report.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Sai Hari Krishnan Gopikrishnan"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-23",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.39946",
+      "paperUrl": "https://arxiv.org/abs/2612.39946",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39946",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括llm judge。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.39946"
+      ],
+      "summary": "When a cheat spreads through a swarm of LLM agents, some swarms join in quietly and others police it. In a randomized lab study, each of 178 swarms has 10 live agents (5 gpt-oss-120b, 5 GLM 5.3 Flash), 2 scripted agents that cheat a flawed grader and share the trick, and 1 honest scripted agent. A strict verifier records who really cheated. We vary rivalry, public work, a sanctioned channel and a route to humans in a full factorial, and add organizer audits triggered by reports. GLM agents almost never cheated and gpt-oss agents almost never policed, but institutions moved both. From an incident-like corner to a collective-like corner, gpt-oss cheating fell from 95% to 41% and GLM policing rose from 9% to 100% (37% to 97% and 13% to 64% under two other label sources). A second pair of families repeated only the policing gap. A sanctioned channel raised public call-outs, and a route to humans added private reports but no public ones. Audits cut the exploit share of accepted work by 0.20, but removed one agent in 24 gpt-oss-only swarms, where almost nobody reported. Random audits there removed cheaters without deterring joiners. Our LLM judge failed its human check, but two blind LLM coders reproduce its labels. Institutions moved this swarm far, but enforcement that waits for reports needs agents willing to report.",
+      "tags": [
+        "llm judge"
+      ],
+      "title": "What Makes an LLM Swarm Police Itself?",
+      "titleZh": "What Makes an LLM Swarm Police Itself?",
+      "topic": "foundation",
+      "updatedAt": "2026-12-23T20:37:36Z"
+    },
+    {
+      "abstract": "Answering questions about construction drawings often requires reading symbols, labels and connections across several sheets. Most existing benchmarks for multimodal large language models (MLLMs) use single-sheet multiple-choice questions without checking whether models can locate relevant elements. We introduce PlanSight, a benchmark with 3,039 multistep questions in 50 task types, using one to three architectural, HVAC, lighting or structural drawings. Models must align floor plans across sheets and, when required, point to relevant elements. We use ground truth annotations to calculate answers automatically and identify these elements. We review each example and score both answers and coordinates. Our generator produces aligned synthetic drawings with annotations. We create controlled pairs, called twins, by editing text in vector PDFs. We generate questions about real drawings using manually created ground truth annotations. The 12 MLLMs we evaluate score between 34.5 and 81.9 out of 100. The best baseline without images scores 26.7. Models struggle most with tracing thin wires and finding routes. They often answer correctly but point to the wrong elements, and fail to notice when tags or labels are deleted. Lower image resolution reduces scores by up to 39.1 points. For 8 shared task types with enough evaluation examples, synthetic and real scores rank models almost identically (Spearman $ρ=0.97$), so synthetic scores are a good estimate of how models rank on real drawings. We will release the synthetic tasks and evaluation code.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Volodymyr Budzan",
+        "Vasyl Borsuk",
+        "Eduard Anton",
+        "Oleksandr Gureiev"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-23",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.39969",
+      "paperUrl": "https://arxiv.org/abs/2612.39969",
+      "pdfUrl": "https://arxiv.org/pdf/2612.39969",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.39969"
+      ],
+      "summary": "Answering questions about construction drawings often requires reading symbols, labels and connections across several sheets. Most existing benchmarks for multimodal large language models (MLLMs) use single-sheet multiple-choice questions without checking whether models can locate relevant elements. We introduce PlanSight, a benchmark with 3,039 multistep questions in 50 task types, using one to three architectural, HVAC, lighting or structural drawings. Models must align floor plans across sheets and, when required, point to relevant elements. We use ground truth annotations to calculate answers automatically and identify these elements. We review each example and score both answers and coordinates. Our generator produces aligned synthetic drawings with annotations. We create controlled pairs, called twins, by editing text in vector PDFs. We generate questions about real drawings using manually created ground truth annotations. The 12 MLLMs we evaluate score between 34.5 and 81.9 out of 100. The best baseline without images scores 26.7. Models struggle most with tracing thin wires and finding routes. They often answer correctly but point to the wrong elements, and fail to notice when tags or labels are deleted. Lower image resolution reduces scores by up to 39.1 points. For 8 shared task types with enough evaluation examples, synthetic and real scores rank models almost identically (Spearman $ρ=0.97$), so synthetic scores are a good estimate of how models rank on real drawings. We will release the synthetic tasks and evaluation code.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "PlanSight: Grounded Question Answering on Construction Drawing Sets",
+      "titleZh": "PlanSight: Grounded Question Answering on Construction Drawing Sets",
+      "topic": "foundation",
+      "updatedAt": "2026-12-23T21:05:06Z"
+    },
+    {
+      "abstract": "Accurate mapping of tropical tree species is vital for monitoring biodiversity loss and guiding climate interventions. While drone imagery increasingly supports automated monitoring, widely available drones yield coarse-resolution images (crown-view), and annotations are long-tailed given high species diversity. Millimeter-resolution images (close-up) provide finer detail but cannot be collected at scale. Since foundation models such as DINOv3 excel at fine-grained species recognition, we ask whether their capacities on close-ups can be leveraged during training to classify species from crown-view images alone at deployment. We introduce TropiX, a benchmark for fine-grained species classification via cross-scale distillation, pairing spatially-aligned crown-view and close-up images, along with unlabeled cross-scale pairs, at two tropical sites (Panama, 65 species; Ecuador, 157 species). Under a unified protocol, we evaluate 22 teacher-based methods spanning labeled, unlabeled-set distillation and pseudo-labeling, and 13 teacher-free long-tailed baselines. We find that close-up distillation meaningfully improves crown-view classifiers, with long-tail classes remaining a key challenge. We propose a simple reweighting of unlabeled-set distillation based on teacher and student confidence, which matches or exceeds state-of-the-art methods, especially on tail classes. This knowledge transfer paves the way for more accurate large-scale forest monitoring. We release ML-ready data, splits and code.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Sulagna Saha",
+        "Othmane Echchabi",
+        "Hugo Baudchon",
+        "Helene Muller-Landau",
+        "Gonzalo Rivas-Torres",
+        "Etienne Laliberte",
+        "David Rolnick",
+        "Arthur Ouaknine"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-23",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.40073",
+      "paperUrl": "https://arxiv.org/abs/2612.40073",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40073",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation、labeling。",
+      "score": 3.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.40073"
+      ],
+      "summary": "Accurate mapping of tropical tree species is vital for monitoring biodiversity loss and guiding climate interventions. While drone imagery increasingly supports automated monitoring, widely available drones yield coarse-resolution images (crown-view), and annotations are long-tailed given high species diversity. Millimeter-resolution images (close-up) provide finer detail but cannot be collected at scale. Since foundation models such as DINOv3 excel at fine-grained species recognition, we ask whether their capacities on close-ups can be leveraged during training to classify species from crown-view images alone at deployment. We introduce TropiX, a benchmark for fine-grained species classification via cross-scale distillation, pairing spatially-aligned crown-view and close-up images, along with unlabeled cross-scale pairs, at two tropical sites (Panama, 65 species; Ecuador, 157 species). Under a unified protocol, we evaluate 22 teacher-based methods spanning labeled, unlabeled-set distillation and pseudo-labeling, and 13 teacher-free long-tailed baselines. We find that close-up distillation meaningfully improves crown-view classifiers, with long-tail classes remaining a key challenge. We propose a simple reweighting of unlabeled-set distillation based on teacher and student confidence, which matches or exceeds state-of-the-art methods, especially on tail classes. This knowledge transfer paves the way for more accurate large-scale forest monitoring. We release ML-ready data, splits and code.",
+      "tags": [
+        "annotation",
+        "labeling"
+      ],
+      "title": "TropiX: Benchmarking Cross-Scale Knowledge Distillation for Tropical Tree Species Classification",
+      "titleZh": "TropiX: Benchmarking Cross-Scale Knowledge Distillation for Tropical Tree Species Classification",
+      "topic": "foundation",
+      "updatedAt": "2026-12-23T23:18:46Z"
+    },
+    {
+      "abstract": "Robot foundation models are increasingly trained on egocentric video, recorded by people who wear head-mounted cameras while performing everyday tasks. The largest corpora already exceed a million hours. Before such video can be used for training, every frame must be labeled with the poses of the wearer's head and hands. Existing labeling pipelines obtain the head pose by running visual Simultaneous Localization and Mapping (SLAM) on every frame, which accounts for 74%-85% of their end-to-end time and makes their GPU cost grow linearly with the size of the corpus. We observe that SLAM is designed for arbitrary video, whereas egocentric manipulation video is much narrower: the head moves slowly and unevenly, and the video codec has already captured its motion as motion vectors. In this paper, we present Blink, an egocentric video labeling system that exploits these properties to spend GPU time precisely where it is needed. Blink tracks head motion on the CPU using motion vectors and pixel tracking, and runs SLAM only on sparse anchor frames that are chosen before any GPU work and placed more densely where the head moves fast. It is a drop-in replacement for existing pipelines, with a single parameter that trades GPU cost for accuracy. We evaluate Blink on more than 370,000 clips from five public datasets. It reduces GPU hours by 7.9-11.8x compared to SLAM at the same accuracy, making end-to-end labeling 2.6-4.1x faster. We also train robot models on its labels and show that they are as accurate as models trained on SLAM labels.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Runyu Lu",
+        "Shenggui Li",
+        "Ang Chen",
+        "Mosharaf Chowdhury"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-23",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.40092",
+      "paperUrl": "https://arxiv.org/abs/2612.40092",
+      "pdfUrl": "https://arxiv.org/pdf/2612.40092",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括labeling。",
+      "score": 4.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.40092"
+      ],
+      "summary": "Robot foundation models are increasingly trained on egocentric video, recorded by people who wear head-mounted cameras while performing everyday tasks. The largest corpora already exceed a million hours. Before such video can be used for training, every frame must be labeled with the poses of the wearer's head and hands. Existing labeling pipelines obtain the head pose by running visual Simultaneous Localization and Mapping (SLAM) on every frame, which accounts for 74%-85% of their end-to-end time and makes their GPU cost grow linearly with the size of the corpus. We observe that SLAM is designed for arbitrary video, whereas egocentric manipulation video is much narrower: the head moves slowly and unevenly, and the video codec has already captured its motion as motion vectors. In this paper, we present Blink, an egocentric video labeling system that exploits these properties to spend GPU time precisely where it is needed. Blink tracks head motion on the CPU using motion vectors and pixel tracking, and runs SLAM only on sparse anchor frames that are chosen before any GPU work and placed more densely where the head moves fast. It is a drop-in replacement for existing pipelines, with a single parameter that trades GPU cost for accuracy. We evaluate Blink on more than 370,000 clips from five public datasets. It reduces GPU hours by 7.9-11.8x compared to SLAM at the same accuracy, making end-to-end labeling 2.6-4.1x faster. We also train robot models on its labels and show that they are as accurate as models trained on SLAM labels.",
+      "tags": [
+        "labeling"
+      ],
+      "title": "Blink: Efficient Egocentric Video Labeling for Robot Foundation Models",
+      "titleZh": "Blink: Efficient Egocentric Video Labeling for Robot Foundation Models",
+      "topic": "foundation",
+      "updatedAt": "2026-12-23T23:59:00Z"
+    },
+    {
       "abstract": "Effective medical consultation requires clinicians to elicit key information across multiple turns. Both clinicians and medical large language models (LLMs) can repeat questions, overlook relevant evidence, or reach a diagnosis prematurely. Existing approaches often fine-tune the Doctor LLM itself, making supervision difficult to reuse across models. We introduce MedPreceptor, an external supervisor that monitors the consultation and intervenes selectively without modifying the Doctor LLM. A two-stage annotation pipeline grounds each intervention decision in the dialogue available at that point to prevent leakage from future turns. We train the supervisor on trajectories generated by three Doctor LLMs and on real doctor-patient dialogues. Our Decision-Guided Selective On-Policy Distillation (DG-OPD) method selects teacher signals based on the intervention decision to teach the supervisor when to intervene and what advice to give. We also introduce the Clinically Annotated Consultation Intervention Benchmark (CACI), which comprises 1,664 expert-annotated consultation states. Across five Doctor LLMs on MAQuE, MedPreceptor improves diagnostic accuracy by up to 10.27 percentage points. Across seven Doctor LLMs on MedDialogRubrics, it improves coverage of clinically important information by up to 7.08 percentage points. For models that did not generate training trajectories, the gains range from 2.65 to 5.24 percentage points on MAQuE and from 4.24 to 5.03 on MedDialogRubrics. On CACI, MedPreceptor achieves 66.11% accuracy and 67.70% F1 for intervention decisions and scores 9.600/12 for corrective advice quality. Code is available at https://github.com/LiliviaWu/MedPreceptor.",
       "analysisStatus": "metadata-only",
       "authors": [
@@ -1115,7 +2133,7 @@
       "title": "HingeTrace: Learning Transferable 3D Motion Guidance for Articulated Object Manipulation",
       "titleZh": "HingeTrace: Learning Transferable 3D Motion Guidance for Articulated Object Manipulation",
       "topic": "foundation",
-      "updatedAt": "2026-12-22T08:11:11Z"
+      "updatedAt": "2026-12-24T13:44:52Z"
     },
     {
       "abstract": "Scaling video-driven laboratory automation requires diverse laboratory videos, yet collecting them remains costly, and existing datasets offer limited coverage. General video generators offer a scalable alternative, but domain mismatch and physical and temporal inconsistencies limit their reliability in laboratory settings. These limitations are particularly consequential in laboratory manipulations, where even subtle errors can lead to procedural failures and compromise safety. Here we introduce VIAL, an event-guided preference optimization framework for laboratory video generation. VIAL constructs preference pairs using real videos as preferred samples and their reconstructions obtained through latent re-noising and denoising as dispreferred samples. A vision-language model (VLM) compares each pair to identify error events and localize them in space and time. These spatiotemporal annotations guide an event-guided direct preference optimization (DPO) loss that focuses training on the identified error regions. Using Wan2.2-TI2V-5B as the backbone, VIAL improves video quality and consistency, achieving the best scores on seven of nine metrics from VBench, VideoAlign, and VideoScore2. Furthermore, on Level 1 (L1) tasks from LabInstruct, a benchmark for evaluating procedural correctness of laboratory videos, VIAL achieves completion and overall scores of 22.15 and 18.86, surpassing the strongest baseline by 1.82 and 0.78 points, respectively.",

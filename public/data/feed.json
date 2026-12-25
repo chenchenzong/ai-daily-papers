@@ -1,6 +1,11 @@
 {
   "archive": [
     {
+      "date": "2026-12-25",
+      "headline": "今日关注：不确定性与校准、噪声与弱监督",
+      "paper_count": 2
+    },
+    {
       "date": "2026-12-24",
       "headline": "今日关注：联邦主动学习、开放世界、主动学习",
       "paper_count": 13
@@ -62,567 +67,99 @@
     }
   ],
   "edition": {
-    "date": "2026-12-24",
-    "generatedAt": "2026-12-24T05:50:38Z",
-    "headline": "今日关注：联邦主动学习、开放世界、主动学习",
+    "date": "2026-12-25",
+    "generatedAt": "2026-12-25T11:29:32Z",
+    "headline": "今日关注：不确定性与校准、噪声与弱监督",
     "papers": [
       {
-        "abstract": "We develop FedCoCA, a federated active learning method that improves multi-label prediction at a fixed annotation budget when clients have small, heterogeneous labeled pools. To model label co-occurrence, FedCoCA pools statistics from clients' predicted label probabilities to construct a shared label conditional probability matrix (LCPM). Each entry estimates the probability of one label given another. The reverse probability can differ substantially. During training, each client aligns its local LCPM, estimated from its own model's predictions, with the shared LCPM to improve predictions using label relationships learned across clients. When selecting examples for annotation (acquisition), FedCoCA uses asymmetries in the shared LCPM to help balance the influence of frequent and rare labels, reducing duplicate draws when frequent labels tend to accompany rarer ones. At matched annotation budgets, FedCoCA improves round-averaged micro-F1 (pooling decisions across labels) by 1.5-4.7 percentage points over the strongest baseline on each of three text benchmarks. With FedCoCA training held fixed, its acquisition rule achieves the highest round-averaged mean average precision (mAP) among the tested rules on all three. On the RCV1 news benchmark, FedCoCA training improves round-averaged mAP over federated averaging under the same acquisition rule even without extra weight on positive labels.",
+        "abstract": "Conformal prediction provides distribution-free uncertainty quantification under exchangeability, but adapting to covariate shift introduces additional assumptions and estimation challenges. Existing methods are typically evaluated in isolated, favorable regimes and rely on distinct theoretical guarantees, making it difficult for practitioners to identify appropriate strategies without a systematic comparison. Accordingly, we benchmark several methods for conformal prediction under covariate shift against standard split conformal prediction (SCP) as a baseline. The methods generally fall into four major classes: weight-based methods (WCP and entropy balancing), estimating-equation calibration (DRP), conditional and shift-class guarantee methods (CPCG), and distributionally robust methods (DRO-CP, iso-DRL, and WRCP). We compare these methods across four low-dimensional and three high-dimensional simulation settings and one real-world dataset, evaluating target coverage, predictive efficiency, and computational cost using ridge regression predictors and absolute residuals as nonconformity scores. We further examine sensitivity to the choice of propensity score models for density-ratio methods and to radii for distributionally robust methods. In the low-dimensional settings, entropy balancing and WCP under a correctly specified propensity score model achieve near-nominal coverage with finite intervals throughout, whereas propensity score model choice and radius selection substantially affect coverage and interval width. Across the high-dimensional and real-data settings, no method consistently combines near-nominal coverage with informative intervals, highlighting persistent challenges under high dimensionality and poor overlap. We release a unified Python package implementing all evaluated methods, enabling practitioners to apply them to their own data.",
         "analysisModel": "@cf/openai/gpt-oss-120b",
         "analysisStatus": "ai-enriched",
-        "analysisUpdatedAt": "2026-12-23T15:36:28Z",
+        "analysisUpdatedAt": "2026-12-24T07:13:37Z",
         "authors": [
-          "Kaibo Xiang",
-          "Yang Feng",
-          "Qingfeng Liu"
+          "Yimin Zhao",
+          "Rui Wang",
+          "Jiuyao Lu",
+          "Kevin Z. Lin",
+          "Michael C. Wu"
         ],
         "codeUrl": null,
-        "date": "2026-12-20",
+        "date": "2026-12-24",
         "dateType": "arXiv 首次提交",
         "hasMoreAuthors": false,
-        "id": "arxiv-2612.32877",
-        "paperUrl": "https://arxiv.org/abs/2612.32877",
-        "pdfUrl": "https://arxiv.org/pdf/2612.32877",
-        "priority": "focus",
-        "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
-        "readBasis": "abstract",
-        "readingHint": "需核实共享 LCPM 的构建细节以及客户端本地对齐时的具体优化目标和实现方式。",
-        "relevance": "在固定标注预算下，FedCoCA 的采样规则利用共享 LCPM 的非对称信息平衡标签频率，为联邦主动学习的样本选择提供了可直接对照的实验基线。",
-        "score": 12.0,
-        "sources": [
-          "https://arxiv.org/abs/2612.32877"
-        ],
-        "summary": "针对联邦环境中各客户端标注数据少且分布不均的多标签任务，作者提出FedCoCA，通过汇聚客户端预测概率构建共享标签条件概率矩阵（LCPM），并在训练时使本地LCPM与共享LCPM对齐，以利用跨客户端的标签共现关系。采样阶段利用共享LCPM 的非对称性平衡常见与稀有标签的影响，降低频繁标签伴随稀有标签导致的重复抽样。在三个文本基准上，固定标注预算下，FedCoCA 的轮均微F1 比最强基线提升 1.5‑4.7 个百分点，并在所有数据集上实现最高的轮均平均精度 (mAP)。在 RCV1 上，即使不额外加权正标签，FedCoCA 的训练仍优于普通联邦平均 (FedAvg) 在相同采样规则下的表现。",
-        "tags": [
-          "联邦学习",
-          "主动学习",
-          "多标签分类",
-          "标签共现",
-          "条件概率"
-        ],
-        "title": "FedCoCA: Modeling Label Co-occurrence with Conditional Probabilities for Federated Multi-Label Active Learning",
-        "titleZh": "FedCoCA：基于条件概率的标签共现建模用于联邦多标签主动学习",
-        "topic": "federated",
-        "updatedAt": "2026-12-23T15:36:28Z"
-      },
-      {
-        "abstract": "Generalized Category Discovery (GCD) aims to recognize known categories and discover novel ones from unlabeled data given limited labeled examples of known categories. A central difficulty is constructing effective training signals for unlabeled instances, especially for novel categories. Recent LLM-assisted methods primarily improve the semantic reliability of these signals, but under-emphasize positive diversity: the coverage of same-class pairs that are less similar under the current representation. An oracle study with ground-truth filtering confirms this gap: even when all positives are same-class pairs, restricting them to highly similar candidates still limits discovery. However, expanding the candidate pool also introduces false-positive relations when ground-truth labels are unavailable. To address this trade-off, we propose \\textbf{DiPo} (\\textbf{Di}verse \\textbf{Po}sitive mining), a budgeted two-path framework for neighborhood contrastive learning. For a fraction of anchors, DiPo expands the candidate pool and uses LLM same-or-different judgments to retain semantically valid, less-similar positives; for the remaining anchors, it uses the nearest cluster-consistent mutual neighbor as a reliable local positive. Extensive experiments show that DiPo attains the best average performance among strong LLM-assisted baselines and is particularly effective on novel-class discovery. Code is available at \\href{https://github.com/fhzzz/DiPo}{DiPo}.",
-        "analysisModel": "@cf/openai/gpt-oss-120b",
-        "analysisStatus": "ai-enriched",
-        "analysisUpdatedAt": "2026-12-23T09:21:29Z",
-        "authors": [
-          "Hongfan Zhao",
-          "Hongwei Du",
-          "Peibo Song",
-          "Zihao Wang",
-          "Geng Fu",
-          "Jinshuo Zhang",
-          "Xin Kang",
-          "Xinyue Zhang"
-        ],
-        "codeUrl": null,
-        "date": "2026-12-23",
-        "dateType": "arXiv 首次提交",
-        "hasMoreAuthors": true,
-        "id": "arxiv-2612.38681",
-        "paperUrl": "https://arxiv.org/abs/2612.38681",
-        "pdfUrl": "https://arxiv.org/pdf/2612.38681",
-        "priority": "focus",
-        "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
-        "readBasis": "abstract",
-        "readingHint": "需确认 DiPo 对锚点的扩展比例（budget）以及 LLM 判别的具体阈值设置。",
-        "relevance": "在正例对的选样阶段，可将 DiPo 的多样正例挖掘与传统最近邻正例做对照，评估在相同标注预算下对新类发现的提升。",
-        "score": 9.0,
-        "sources": [
-          "https://arxiv.org/abs/2612.38681"
-        ],
-        "summary": "该工作针对广义类别发现中无标签实例的训练信号不足，提出在保持语义可靠性的同时提升正例多样性。作者通过 oracle 实验发现，仅保留高度相似的同类正例会限制新类发现，而扩大候选集又易引入误正例。为此设计了 DiPo——在有限预算下对部分锚点扩展候选池并利用 LLM 判断保留语义正确的低相似正例，其余锚点采用最近的聚类一致互为邻居作为可靠正例。实验表明 DiPo 在多项 LLM 辅助基线中取得最高平均性能，尤以新类发现效果最为突出。",
-        "tags": [
-          "广义类别发现",
-          "对比学习",
-          "大语言模型",
-          "正例挖掘",
-          "无标签学习"
-        ],
-        "title": "Beyond Local Positives: LLM-Verified Diverse Positive Mining for Generalized Category Discovery",
-        "titleZh": "DiPo：LLM 验证的多样正例挖掘用于广义类别发现",
-        "topic": "openworld",
-        "updatedAt": "2026-12-23T09:21:29Z",
-        "venue": {
-          "evidence": "arxiv-comment",
-          "name": "ICLR",
-          "rank": "CCF A",
-          "rankUrl": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
-          "status": "accepted",
-          "url": "https://arxiv.org/abs/2612.38681",
-          "year": 2027
-        }
-      },
-      {
-        "abstract": "Industrial text-classification fleets are built and maintained through an active-learning loop that solicits human labels until a stopping rule declares the model converged. The deployed rule, a windowed entropy-stability rule, cannot fire until several labeling iterations have elapsed, so every session pays a fixed labeling cost even when the model is stable from the outset. We replace this rule with a learned per-iteration convergence predictor, trained offline on logged sessions with hindsight pseudo-labels, combined with a survival-style evidence accumulator and a plateau fallback. The resulting three-stage cascade can stop at any iteration, including iteration 0, and is strictly additive: in deployment it can only stop a session earlier than the existing rule, never later. Evaluated retrospectively on 351 logged sessions, the cascade cuts per-session human labeling effort by an expected 66% while keeping both false-stop risk and downstream-metric risk within tolerance, and it makes cold-start exits that no windowed rule can make. In an incremental deployment in our classifier-authoring pipeline, covering more than 100 classifiers so far, the cascade has reduced labeling effort by 79%.",
-        "analysisModel": "@cf/openai/gpt-oss-120b",
-        "analysisStatus": "ai-enriched",
-        "analysisUpdatedAt": "2026-12-22T22:14:21Z",
-        "authors": [
-          "Akshay Koul",
-          "Sugumar Murugesan",
-          "Xiaoyu Chu",
-          "Prithvi Sen"
-        ],
-        "codeUrl": null,
-        "date": "2026-12-22",
-        "dateType": "arXiv 首次提交",
-        "hasMoreAuthors": false,
-        "id": "arxiv-2612.37991",
-        "paperUrl": "https://arxiv.org/abs/2612.37991",
-        "pdfUrl": "https://arxiv.org/pdf/2612.37991",
-        "priority": "focus",
-        "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
-        "readBasis": "abstract",
-        "readingHint": "需核实作者如何定义并测量‘假停风险’及‘下游指标风险’，以及对应的容忍阈值。",
-        "relevance": "在标注预算控制实验中，可将级联停止规则与传统窗口熵‑稳定规则进行对照，比较每轮标注成本、总体标签数量以及下游分类性能的差异。",
-        "score": 9.0,
-        "sources": [
-          "https://arxiv.org/abs/2612.37991"
-        ],
-        "summary": "作者指出现有窗口熵‑稳定规则需多轮标注，即使模型已收敛仍产生固定成本。提出离线训练的每轮收敛预测器、证据累加器和平台回退的三阶段级联，可在任意迭代甚至第0轮提前停止，且只会更早停止。回顾351个会话，平均削减66%标注量，假停风险和下游指标风险均在容忍范围；在100余个分类器的增量部署中，标注成本下降至79%。",
-        "tags": [
-          "主动学习",
-          "停止规则",
-          "收敛预测",
-          "工业文本分类",
-          "标签成本"
-        ],
-        "title": "Learning When to Stop: A Convergence-Predictor Cascade with Cold-Start Exits for Industrial Active Learning",
-        "titleZh": "学习何时停止：工业主动学习的收敛预测级联与冷启动退出",
-        "topic": "active",
-        "updatedAt": "2026-12-22T22:14:21Z"
-      },
-      {
-        "abstract": "Active learning in autonomous experiments usually relies on a fixed parameter space and model, limiting discovery when important factors lie outside that space. In particular, it is often difficult to incorporate different parameters into a single space or to fuse heterogeneous parameter spaces. To address this limitation, we develop a multimodal learning framework that incorporates multiple heterogeneous parameter spaces into one active-learning loop, in which an LLM reviewer, with optional human input, identifies which parameter space is most informative and changes the model in use accordingly. In an autonomous conductive atomic force microscopy experiment, we integrate structure-based deep kernel learning with coordinate-based Gaussian process regression in the presence of a controlled hidden feature that alters the spectroscopic response without appearing in the structural image. The two models have complementary strengths: structure-based learning captures variations that correlate with surface structure, whereas coordinate-based learning is better at identifying the spatially localized hidden feature, which is unrelated to surface structure. Our results indicate that LLM-reviewed active learning combines these strengths in real time, sampling the hidden feature as well as the structure-relevant regions. The LLM reviewer switches between models as evidence accumulates, shifting toward the model that can discover more, and it records a hypothesis with every decision, so its reasoning can be inspected after the experiment, which is important for mechanistic understanding in self-driving laboratories. By hosting multiple models over different parameter spaces, with an LLM reviewer and human experts steering the strategy, this framework offers a general route to autonomous experiments that are not limited by the parameter space and model chosen at the outset.",
-        "analysisModel": "@cf/openai/gpt-oss-120b",
-        "analysisStatus": "ai-enriched",
-        "analysisUpdatedAt": "2026-12-23T04:45:13Z",
-        "authors": [
-          "Jiawei Gong",
-          "Mallory Pierce",
-          "Luke Schneider",
-          "Rama Vasudevan",
-          "Yongtao Liu"
-        ],
-        "codeUrl": null,
-        "date": "2026-12-23",
-        "dateType": "arXiv 首次提交",
-        "hasMoreAuthors": false,
-        "id": "arxiv-2612.38313",
-        "paperUrl": "https://arxiv.org/abs/2612.38313",
-        "pdfUrl": "https://arxiv.org/pdf/2612.38313",
-        "priority": "focus",
-        "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
-        "readBasis": "abstract",
-        "readingHint": "原文中LLM审阅器如何量化模型信息增益并决定切换的具体准则是什么？",
-        "relevance": "在相同的标注预算下，比较LLM审阅的模型切换主动学习与单一模型主动学习的采样效率，以评估选样策略的提升。",
-        "score": 8.0,
-        "sources": [
-          "https://arxiv.org/abs/2612.38313"
-        ],
-        "summary": "本文针对自主实验中固定参数空间限制新特征发现的难题，提出一种在主动学习回路中同时容纳多异构参数空间的框架，并加入LLM审阅器（可配合人工）实时决定使用结构基深核学习模型还是坐标基高斯过程模型。实验在导电原子力显微镜中引入不可见的隐藏特征，结果显示LLM审阅能够在证据累积时切换模型，既采样结构相关区域，又捕获隐藏特征，优于仅使用单一模型的基线。",
-        "tags": [
-          "主动学习",
-          "异构参数空间",
-          "大语言模型",
-          "显微镜实验",
-          "模型切换"
-        ],
-        "title": "Discovering Hidden Nanoscale Features with Agent-Reviewed Active Learning Across Heterogeneous Parameter Spaces in Autonomous Microscopy",
-        "titleZh": "基于LLM审阅的跨异构参数空间主动学习在自主显微镜中的应用",
-        "topic": "active",
-        "updatedAt": "2026-12-23T04:45:13Z"
-      },
-      {
-        "abstract": "Deep learning classifiers can identify the processing history of uranium ore concentrates from scanning electron microscopy (SEM) images with high accuracy, but in nuclear forensics a confident prediction is only useful if the model can recognize when a sample falls outside its experience, and morphological shifts typical of nuclear materials make this detection especially difficult. We apply Virtual-logit Matching (ViM), which combines class-specific logit information with feature-space deviations from the principal subspace of in-distribution data, to models trained to identify five $\\mathrm{U}_{3}\\mathrm{O}_{8}$ precipitation routes. Evaluated on nuclear materials specific benchmarks spanning near-, moderate, and far-OOD shifts, ViM outperforms the prior k-NN density estimation approach across all dataset groups. We also introduce AveViM, a multi-view extension that aggregates virtual logits across multiple SEM magnifications of the same sample. On the hardest near-OOD shifts, AveViM raises AUROC to 95.0, compared with 91.6 for single-view ViM and 84.9 for k-NN. These results show that pairing class-boundary awareness with subspace-based feature analysis yields more reliable OOD detection, a key step toward trustworthy machine learning in nuclear forensics.",
-        "analysisModel": "@cf/openai/gpt-oss-120b",
-        "analysisStatus": "ai-enriched",
-        "analysisUpdatedAt": "2026-12-22T23:21:45Z",
-        "authors": [
-          "Jakob Johnson",
-          "Tolga Tasdizen"
-        ],
-        "codeUrl": null,
-        "date": "2026-12-22",
-        "dateType": "arXiv 首次提交",
-        "hasMoreAuthors": false,
-        "id": "arxiv-2612.38049",
-        "paperUrl": "https://arxiv.org/abs/2612.38049",
-        "pdfUrl": "https://arxiv.org/pdf/2612.38049",
-        "priority": "focus",
-        "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
-        "readBasis": "abstract",
-        "readingHint": "需核实作者如何构建分布内特征的主子空间（如使用PCA的具体实现细节）以及多视图logit聚合的具体方式。",
-        "relevance": "在标注预算固定的实验中，可将AveViM的多视图OOD检测作为训练前置过滤，与仅使用单视图ViM的模型进行对比，评估其对模型鲁棒性和误检率的提升效果。",
-        "score": 8.0,
-        "sources": [
-          "https://arxiv.org/abs/2612.38049"
-        ],
-        "summary": "深度学习在扫描电子显微镜（SEM）图像上能高精度识别铀矿浓缩物的加工历史，但若模型无法辨别超出训练分布的样本，则预测缺乏可信度。作者提出将类别特定logit与分布内特征主子空间偏差相结合的Virtual‑logit Matching（ViM），并进一步扩展为聚合不同放大倍率图像的多视图AveViM。实验在涵盖近、中、远OOD位移的核材料基准上进行，ViM在全部数据组中均优于先前的k‑NN密度估计；在最难近OOD情形下，AveViM将AUROC提升至95.0%，单视图ViM为91.6%，k‑NN为84.9%。结果表明，结合类边界信息与子空间特征分析可显著提升OOD检测可靠性，为核取证中的机器学习可信度奠定基础。",
-        "tags": [
-          "核取证",
-          "OOD检测",
-          "深度学习",
-          "多视图",
-          "SEM图像"
-        ],
-        "title": "AveViM: Multi-View Virtual Logit Matching for Out-of-Distribution Detection in Uranium Ore Concentrate Analysis",
-        "titleZh": "AveViM：用于铀矿浓缩物分析的多视图虚拟logit匹配",
-        "topic": "openworld",
-        "updatedAt": "2026-12-22T23:21:45Z"
-      },
-      {
-        "abstract": "Federated distillation enables collaborative learning across heterogeneous client models by exchanging soft labels on a shared proxy dataset. Advanced methods employ density-ratio estimators to learn each client's data distribution and filter out-of-distribution (OOD) proxy samples, adding a distribution-learning stage whose cost grows from linear to cubic with the number of samples, overloading resource-constrained edge platforms. We propose Fed-OOD, which applies post-hoc OOD detection to proxy data, removing the distribution-learning stage and reducing the filtering overhead by reusing each client's own outputs. Across model initialization regimes and extreme data and model heterogeneity, Fed-OOD achieves the highest performance in 14 of 20 settings compared to baseline methods, while on-device profiling on an NVIDIA Jetson AGX Orin shows Fed-OOD filtering consumes substantially fewer computational resources than density-ratio estimators. Overall, our results demonstrate that Fed-OOD is a lightweight framework suitable for edge platforms and maintains competitive distillation performance across heterogeneous edge environments.",
-        "analysisModel": "@cf/openai/gpt-oss-120b",
-        "analysisStatus": "ai-enriched",
-        "analysisUpdatedAt": "2026-12-23T08:55:25Z",
-        "authors": [
-          "Ahmed Mujtaba",
-          "Gleb Radchenko",
-          "Marc Masana",
-          "Radu Prodan"
-        ],
-        "codeUrl": null,
-        "date": "2026-12-22",
-        "dateType": "arXiv 首次提交",
-        "hasMoreAuthors": false,
-        "id": "arxiv-2612.37660",
-        "paperUrl": "https://arxiv.org/abs/2612.37660",
-        "pdfUrl": "https://arxiv.org/pdf/2612.37660",
-        "priority": "focus",
-        "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
-        "readBasis": "abstract",
-        "readingHint": "需核实Fed-OOD所采用的后置OOD检测具体算法及其阈值设定，是否仅依赖客户端自身输出。",
-        "relevance": "在标签复核实验中，可将Fed-OOD的后置OOD过滤与传统密度比估计过滤对比，评估其在相同标注预算下对标签噪声的抑制效果，注意该关联为间接迁移，适用于需提升标签质量的边缘联邦场景。",
-        "score": 8.0,
-        "sources": [
-          "https://arxiv.org/abs/2612.37660"
-        ],
-        "summary": "针对联邦蒸馏在异构客户端上需通过密度比估计学习数据分布并过滤OOD代理样本，导致计算开销随样本数从线性升至立方的问题，作者提出Fed-OOD，直接利用每个客户端的软标签进行后置OOD检测，无需额外分布学习阶段。实验在14/20的异构初始化与极端数据/模型差异设置下超越所有基线，并在NVIDIA Jetson AGX Orin上展示过滤计算显著低于密度比估计，表明该框架在资源受限边缘平台上既轻量又保持竞争性能。",
-        "tags": [
-          "联邦学习",
-          "蒸馏",
-          "OOD检测",
-          "边缘计算",
-          "轻量化"
-        ],
-        "title": "Towards Lightweight Federated Distillation via Post-Hoc Out-of-Distribution Detection",
-        "titleZh": "Fed-OOD：通过后置OOD检测实现轻量联邦蒸馏",
-        "topic": "openworld",
-        "updatedAt": "2026-12-23T08:55:25Z"
-      },
-      {
-        "abstract": "Forecast errors often vary with time of day, so a learned state can improve prediction intervals simply by encoding the daily cycle. This study tests whether grouping forecasts by learned state yields lower Winkler scores than grouping them into the same number of calendar bins. Experiments compare calibrators for the Conformal Interval State-Space Network (CISSN) on identical forecast errors across six public datasets. Matched calendar bins scored lower in all 14 settings where daily error profiles stayed stable across the two calibration halves. Those settings spanned three series and included DLinear and PatchTST-lite forecasts. These findings are descriptive because the stability threshold followed inspection of the comparisons and the evaluation reused test splits. State clusters were also evaluated against flat conformal intervals of constant width for each lead and channel. At horizon H=336 and nominal coverage 0.90, relative score changes were -1.07% for Electricity Consuming Load (ECL) forecasts issued at the same hour each day and -23.1% for solar power (Solar) forecasts. Coverage fell from 0.894 to 0.890 on ECL and from 0.856 to 0.838 on Solar. For ECL forecasts issued across all hours at H=336, flat calibration over both calibration halves gave the lowest score. A quantile regret decomposition explains how encoding calendar phase alone can beat flat calibration.",
-        "analysisModel": "@cf/openai/gpt-oss-120b",
-        "analysisStatus": "ai-enriched",
-        "analysisUpdatedAt": "2026-12-23T11:19:02Z",
-        "authors": [
-          "Emanuele Nardone"
-        ],
-        "codeUrl": null,
-        "date": "2026-12-23",
-        "dateType": "arXiv 首次提交",
-        "hasMoreAuthors": false,
-        "id": "arxiv-2612.38862",
-        "paperUrl": "https://arxiv.org/abs/2612.38862",
-        "pdfUrl": "https://arxiv.org/pdf/2612.38862",
+        "id": "arxiv-2612.40461",
+        "paperUrl": "https://arxiv.org/abs/2612.40461",
+        "pdfUrl": "https://arxiv.org/pdf/2612.40461",
         "priority": "explore",
         "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
         "readBasis": "abstract",
-        "readingHint": "需核实文中“日误差分布保持稳定”的阈值是如何通过人工检查确定的，以及评估是否在同一测试划分上重复使用导致的潜在泄漏。",
-        "relevance": "在标签鲁棒训练的实验中，可对比使用状态条件共形区间与固定宽度平坦区间的损失稳健性，以评估日历相位编码对模型对异常误差的抵抗力。",
-        "score": 7.0,
+        "readingHint": "需核实熵平衡和WCP在高维实验中是否因倾向得分模型误设导致覆盖率下降。",
+        "relevance": "可在标注成本受限的高维漂移场景下，对比DRO‑CP与普通训练的鲁棒性，以评估区间紧凑度、覆盖率以及计算开销的权衡。",
+        "score": 8.0,
         "sources": [
-          "https://arxiv.org/abs/2612.38862"
+          "https://arxiv.org/abs/2612.40461"
         ],
-        "summary": "该工作针对日内误差随时间变化的周期性序列，检验将预测按学习得到的状态分组是否能比等数目的日历分箱获得更低的Winkler分数。作者在六个公开数据集上，对CISSN的校准器进行实验，发现当两段校准数据的日误差分布保持稳定时，14个设置中日历分箱的分数均优于状态聚类。具体在H=336、覆盖率0.90时，电力负荷（ECL）相对得分下降1.07%，太阳能（Solar）下降23.1%；覆盖率分别从0.894降至0.890和从0.856降至0.838。对全时段ECL，平坦校准仍最优。作者用分位数遗憾分解说明仅编码日历相位即可胜过平坦校准。",
+        "summary": "本文系统评估七种协变量漂移下的共形预测方法（WCP、熵平衡、DRP、CPCG、DRO‑CP、iso‑DRL、WRCP）相对标准拆分共形（SCP）的覆盖率、区间宽度和计算成本。实验涵盖四个低维、三个高维模拟及真实数据，使用岭回归和绝对残差。结果表明，低维且倾向模型正确时，熵平衡和WCP实现接近标称覆盖且区间有限；在高维或重叠不足情形下，无方法兼顾覆盖与紧凑区间，凸显高维漂移的挑战。作者提供统一Python包供实践。",
         "tags": [
           "共形预测",
-          "时间序列",
-          "预测区间",
-          "日历效应",
-          "状态编码"
+          "协变量漂移",
+          "不确定性量化",
+          "分布鲁棒",
+          "高维数据"
         ],
-        "title": "Matched Calendar Controls for State-Conditional Conformal Prediction in Periodic Time Series",
-        "titleZh": "匹配日历控制的状态条件共形预测（CISSN）",
+        "title": "Beyond Exchangeability: A Comprehensive Benchmark of Conformal Prediction Under Covariate Shifts",
+        "titleZh": "超越交换性：协变量漂移下共形预测的综合基准",
         "topic": "uncertainty",
-        "updatedAt": "2026-12-23T11:19:02Z"
+        "updatedAt": "2026-12-24T07:13:37Z"
       },
       {
-        "abstract": "Enhancing dataset diversity on top of quality-based data selection has long been a critical challenge in pre-training Large Language Models (LLMs). Existing joint data selection approaches either rely on clustering for coarse-grained diversity modeling, or achieve finer sample-level granularity at the cost of training an auxiliary learning algorithm to recompute sampling weights across the entire dataset. To address these issues, we propose LevUCB, a simple, learning-free, sample-level joint data selection method that incorporates quality with statistical leverage score in an Upper Confidence Bound (UCB) formulation to iteratively select top-scoring samples, simultaneously optimizing for subset quality and diversity. Under a 100B-token training budget with a 1.1B-parameter model, applying LevUCB built upon the DCLM-fastText quality score consistently outperforms existing joint selection and the pure-quality baselines across three distinct evaluation domains. Specifically, compared to DCLM-fastText, LevUCB improves accuracies on general language tasks by 0.62\\% and reduces bits-per-byte ($\\times 10^{-2}$) by 0.30 and 0.11 on code and math tasks, respectively. Furthermore, our algorithm yields a more scalable diversity-only selection paradigm, FastLev, which accelerates over the existing method Lev by $10.28\\times$ while achieving stronger diversification performance. These findings establish LevUCB as an efficient, scalable, and principled solution for data selection in large-scale LLM pre-training.",
+        "abstract": "Satellite imagery can map local wealth where household surveys are sparse, but predicting wealth change, which program evaluation and monitoring require, is much harder. We show that much of this gap lies in the labels. Each \"ground truth\" averages the asset index of only about 20 surveyed households, so differencing two rounds compounds their sampling noise while the true signal is far weaker. We introduce SANE (Survey-Anchored Noise Estimation), which estimates the household variance behind this noise from public labels alone and fixes a deep regressor's label-noise variance at each cluster's survey sample size. The estimated variance yields a reliability bound on the $r^2$ any predictor can achieve and a decomposition attributing 30% of the level-to-change gap to sampling noise, and fused survey-satellite estimates have 12.2% lower MSE than the survey's own labels against later surveys at matched locations. Our foundation-model variant, SANE-F, reaches $r^2 = 0.74$ for wealth levels, yet cluster-level change prediction stays near zero across models: ResNet SANE reaches $r^2 = 0.004$ against a reliability bound of 0.678. Aggregated to time-stable districts, where labels are reliable, differenced predictions reach $r^2$ = 0.10-0.20. On SustainBench's five-country LSMS household panel, about half the change-label variance is still sampling noise, and differenced predictions of our DHS-trained models explain essentially none of it. Wealth change should therefore be reported only at scales the survey design supports: detecting a 0.2 SD change requires pooling about 140 clusters per round.",
         "analysisModel": "@cf/openai/gpt-oss-120b",
         "analysisStatus": "ai-enriched",
-        "analysisUpdatedAt": "2026-12-23T10:17:27Z",
+        "analysisUpdatedAt": "2026-12-24T13:21:00Z",
         "authors": [
-          "Zailin Ma",
-          "Quzhe Huang",
-          "Yujun Li",
-          "Yaodong Yang"
+          "Shammo Biswas",
+          "Md. Fahmid-Ul-Alam Juboraj",
+          "Md. Golam Rabiul Alam",
+          "Md. Ashraful Alam"
         ],
         "codeUrl": null,
-        "date": "2026-12-23",
+        "date": "2026-12-24",
         "dateType": "arXiv 首次提交",
         "hasMoreAuthors": false,
-        "id": "arxiv-2612.38774",
-        "paperUrl": "https://arxiv.org/abs/2612.38774",
-        "pdfUrl": "https://arxiv.org/pdf/2612.38774",
+        "id": "arxiv-2612.40961",
+        "paperUrl": "https://arxiv.org/abs/2612.40961",
+        "pdfUrl": "https://arxiv.org/pdf/2612.40961",
         "priority": "focus",
         "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
         "readBasis": "abstract",
-        "readingHint": "论文中统计杠杆分数是如何基于文本特征矩阵计算的？是否使用稀疏近似或降维？",
-        "relevance": "在相同 100 B‑token 预算下，比较 LevUCB 与仅基于 DCLM‑fastText 质量分数的抽样策略，对比模型在通用、代码和数学基准上的准确率和 bits‑per‑byte，以评估多样性加权的增益。",
+        "readingHint": "SANE 如何仅凭公开标签估计每个聚类的户内方差？",
+        "relevance": "在标注噪声显著的财富变化任务中，可尝试基于 SANE 估计的噪声方差进行噪声感知的鲁棒训练。",
         "score": 7.0,
         "sources": [
-          "https://arxiv.org/abs/2612.38774"
+          "https://arxiv.org/abs/2612.40961"
         ],
-        "summary": "该工作针对大规模语言模型预训练中仅依据质量进行数据筛选导致多样性不足的问题，提出 LevUCB——一种无需额外学习、在上置信界框架下结合质量得分与统计杠杆分数的样本级联合选择方法。实验在 1000 亿 token、1.1 B 参数模型的预算下，以 DCLM‑fastText 质量分数为基准，LevUCB 在通用语言任务上提升 0.62 %，在代码和数学任务的 bits‑per‑byte 上分别降低 0.30×10⁻² 与 0.11×10⁻²，且其简化版 FastLev 在速度上比 Lev 快 10.28 倍且多样化效果更佳。",
+        "summary": "该研究指出，卫星影像预测地区财富变化受限于调查标签噪声——每聚类约20户的资产指数导致差分噪声放大。提出 SANE 方法，仅凭公开标签估计户内方差并在深度回归中按聚类样本量固定噪声方差，提供可靠性上限。实验发现，变化预测几乎为零，融合估计降低 12.2% MSE，区县聚合后 r²可达 0.10‑0.20。适用于样本量已知的调查数据，尤其宏观监测场景。",
         "tags": [
-          "数据选择",
-          "大语言模型",
-          "多样性",
-          "无监督学习",
-          "上置信界"
+          "卫星影像",
+          "贫困测量",
+          "标签噪声",
+          "深度回归",
+          "可靠性界限"
         ],
-        "title": "LevUCB: Data Selection with Sample-Level Semantic Exploration for Language Model Pretraining",
-        "titleZh": "LevUCB：用于语言模型预训练的数据选择方法",
-        "topic": "foundation",
-        "updatedAt": "2026-12-23T10:17:27Z"
-      },
-      {
-        "abstract": "$\\textit{Conformal prediction on multivariate time series forecasting}$ provides intervals that cover true values with high probability, supporting reliable decision-making under uncertainty. Existing conformal methods typically target marginal coverage across all components and rely on the assumption that calibration and future forecast data have a joint distribution invariant under reordering. However, distribution shifts are common in time series, violating this invariance assumption, and can furthermore be heterogeneous across components in multivariate settings, leading to component-specific coverage failures. In this paper, we propose $\\textit{Boundary-aware Conformal Recalibration}$ (BaCR), which combines two complementary mechanisms: $\\textit{a unified recalibrator}$ that periodically adapts the quantile estimates used to construct prediction intervals, and $\\textit{component-wise trackers}$ that provide immediate online interval correction within the finite range supported by these quantile estimates and report a signal when additional expansion is needed. Theoretically, we derive an exact decomposition of component-wise empirical coverage error that characterizes tracker correction and the boundary limitations from the conditional quantile estimates. Experiments on a synthetic benchmark and four real-world datasets show that BaCR substantially reduces component-wise undercoverage, especially on large-shift components, and produces more efficient intervals compared to baselines. Here is the github link: https://github.com/sdu1998/BaCR.",
-        "analysisModel": "@cf/openai/gpt-oss-120b",
-        "analysisStatus": "ai-enriched",
-        "analysisUpdatedAt": "2026-12-23T08:55:12Z",
-        "authors": [
-          "Songlin Du",
-          "Zhijian Zhou",
-          "Xinyu Su",
-          "Ling Luo",
-          "Uwe Aickelin"
-        ],
-        "codeUrl": null,
-        "date": "2026-12-23",
-        "dateType": "arXiv 首次提交",
-        "hasMoreAuthors": false,
-        "id": "arxiv-2612.38617",
-        "paperUrl": "https://arxiv.org/abs/2612.38617",
-        "pdfUrl": "https://arxiv.org/pdf/2612.38617",
-        "priority": "explore",
-        "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
-        "readBasis": "abstract",
-        "readingHint": "需核实作者给出的组件经验覆盖误差的分解式以及追踪器何时触发额外区间扩展的具体判定条件。",
-        "relevance": "在鲁棒训练实验中，可将 BaCR 作为对比方法，评估其在存在组件异构漂移的多变量时间序列上相较于传统共形预测的覆盖提升和区间宽度变化。",
-        "score": 7.0,
-        "sources": [
-          "https://arxiv.org/abs/2612.38617"
-        ],
-        "summary": "针对多变量时间序列在异构分布漂移下共形预测的覆盖不足问题，本文提出 BaCR，通过统一再校准器定期更新分位数估计并配合组件级追踪器实现即时区间修正。理论上给出组件经验覆盖误差的精确分解，解释追踪器校正与条件分位数边界的关系。实验在合成基准及四个真实数据集上与常规共形基线比较，显著降低了大漂移组件的欠覆盖率，并在保持区间宽度效率的前提下提升整体覆盖。适用于需要在线适应分布变化的多变量预测场景。",
-        "tags": [
-          "共形预测",
-          "时间序列",
-          "分布漂移",
-          "多变量",
-          "在线校准"
-        ],
-        "title": "Conformal Prediction for Multivariate Time Series Forecasting Under Heterogeneous Distribution Shifts",
-        "titleZh": "面向异构分布漂移的多变量时间序列预测的共形预测：Boundary-aware Conformal Recalibration (BaCR)",
-        "topic": "uncertainty",
-        "updatedAt": "2026-12-23T08:55:12Z",
-        "venue": {
-          "evidence": "arxiv-comment",
-          "name": "ICLR",
-          "rank": "CCF A",
-          "rankUrl": "https://www.ccf.org.cn/Academic_Evaluation/By_category/",
-          "status": "accepted",
-          "url": "https://arxiv.org/abs/2612.38617",
-          "year": 2027
-        }
-      },
-      {
-        "abstract": "LLM judges label preference data and rank models across languages, and may favor English. Earlier comparisons often let language vary with correctness or content, so they cannot tell English preference from prompt agreement. We separate the two with content-matched responses and a prompt-only intervention in 22 judge configurations and 23 language subsets. Translating only the prompt into English, with both responses fixed, raises selection of a fully English response from 1.5-3.9% to 71.0-76.4% in five judges. The choice follows the prompt's language. The reversal replicates on further benchmarks, dedicated judge and reward models, and Chatbot Arena, where the intervention lowers three judges' agreement with original-prompt human votes on mixed-language pairs from 0.70-0.79 to chance. The prompt's language acts as a tie-breaker. It decides content-matched comparisons, where a response with 40% English sentences wins a median 1.7% of order-consistent comparisons, partly through a mixing penalty, and on voter ties it favors the prompt-language response in 63-79%. An English prompt also raises accuracy by 6-13 points in four judges when the better response contains English. Judge-labeled preference data can therefore reward answering in the prompt's language over answering better, and our released protocol measures this criterion apart from quality.",
-        "analysisModel": "@cf/openai/gpt-oss-120b",
-        "analysisStatus": "ai-enriched",
-        "analysisUpdatedAt": "2026-12-23T13:52:42Z",
-        "authors": [
-          "Hyunjung Byun",
-          "Minkyoung Kim",
-          "Yoonhyuk Choi",
-          "Beakcheol Jang"
-        ],
-        "codeUrl": null,
-        "date": "2026-12-23",
-        "dateType": "arXiv 首次提交",
-        "hasMoreAuthors": false,
-        "id": "arxiv-2612.39126",
-        "paperUrl": "https://arxiv.org/abs/2612.39126",
-        "pdfUrl": "https://arxiv.org/pdf/2612.39126",
-        "priority": "explore",
-        "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
-        "readBasis": "abstract",
-        "readingHint": "需确认在内容匹配的实验中，仅翻译提示而固定回复的设置是否导致了71%‑76% 的英文回复被选中。",
-        "relevance": "在标签复核阶段，可对比原始评审与去除提示语言信息后的复核结果，检验语言偏差对标注一致性的影响。",
-        "score": 6.0,
-        "sources": [
-          "https://arxiv.org/abs/2612.39126"
-        ],
-        "summary": "该研究揭示多语言LLM评审模型在内容相同的比较中倾向于选择与提示语言相同的回答，且该偏好可通过仅翻译提示为英语而显著放大。实验在22种评审配置和23个语言子集上进行，固定两段回复，仅将提示翻译成英语后，英文回复的被选率从1.5‑3.9%跃升至71.0‑76.4%。该效应在多个基准、专用评审模型及Chatbot Arena中复现，并在混合语言对上将三位评审与原始提示人类投票的一致性从0.70‑0.79降至随机水平。结果表明提示语言在评审对等情况下充当决定因素，导致即使回答质量更高的非提示语言答案也被忽视。作者提供的评审协议可在不混淆质量的前提下量化此语言偏差。",
-        "tags": [
-          "多语言模型",
-          "评审偏差",
-          "提示语言",
-          "偏差评估",
-          "LLM评审"
-        ],
-        "title": "Multilingual LLM Judges Reward Agreement with the Prompt's Language",
-        "titleZh": "多语言LLM评审者奖励提示语言一致性",
-        "topic": "foundation",
-        "updatedAt": "2026-12-23T13:52:42Z"
-      },
-      {
-        "abstract": "Open-vocabulary segmentation (OVS) aims to recognize and segment arbitrary categories beyond a predefined label set by leveraging large-scale vision-language models (VLMs). However, existing OVS frameworks suffer from severe performance degradation on tail and unseen categories due to the inherent class imbalance in training data and the boundary ambiguity of novel objects. To address these challenges, we propose TailorSeg, a framework that enhances zero-shot generalization through frequency, scale, and geometry calibration. Specifically, we first introduce the frequency-aware temperature scaler, which dynamically calibrates logit and loss scales based on class rarity to mitigate the confidence collapse of tail classes. Second, we propose the scale-aware temperature scaler, which adaptively rescales semantic confidence conditioned on object scale to balance the recognition of multi-scale instances. Third, we design the boundary-aware attention constraint module, which leverages geometric priors and VLMs to provide class-agnostic boundary cues, thereby sharpening object boundaries. Extensive experiments on multiple benchmarks show that TailorSeg exhibits strong performance, particularly on tail and unseen classes, while maintaining robust zero-shot generalization ability.",
-        "analysisModel": "@cf/openai/gpt-oss-120b",
-        "analysisStatus": "ai-enriched",
-        "analysisUpdatedAt": "2026-12-23T07:59:58Z",
-        "authors": [
-          "Sicen Guo",
-          "Kuan-Hsun Chen",
-          "Ruiheng Wang",
-          "Jiahang Li",
-          "Yukki Hong",
-          "Xiaoyu Tang",
-          "Wei Ye",
-          "Hanli Wang"
-        ],
-        "codeUrl": null,
-        "date": "2026-12-23",
-        "dateType": "arXiv 首次提交",
-        "hasMoreAuthors": true,
-        "id": "arxiv-2612.38521",
-        "paperUrl": "https://arxiv.org/abs/2612.38521",
-        "pdfUrl": "https://arxiv.org/pdf/2612.38521",
-        "priority": "explore",
-        "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
-        "readBasis": "abstract",
-        "readingHint": "频率感知温度标定器的缩放系数是如何依据类的出现频率计算的？",
-        "relevance": "在鲁棒训练中，可将TailorSeg的边界感知注意力约束与普通交叉熵损失进行对比，评估在不同标注噪声水平下的分割精度提升。",
-        "score": 6.0,
-        "sources": [
-          "https://arxiv.org/abs/2612.38521"
-        ],
-        "summary": "针对开放词汇分割中因训练数据类别不平衡和新颖目标边界模糊导致的尾部和未见类性能下降，作者提出TailorSeg框架。该框架包括频率感知温度标定器，根据类稀有度动态调节logits和损失尺度；尺度感知温度标定器，依据目标尺寸自适应重标语义置信度；以及利用几何先验的边界感知注意力约束模块，提供类别无关的边界提示。多套基准实验表明，TailorSeg在尾部和未见类别上显著提升，同时保持零样本分割的鲁棒性。",
-        "tags": [
-          "开放词汇分割",
-          "零样本学习",
-          "温度标定",
-          "多尺度",
-          "边界约束"
-        ],
-        "title": "TailorSeg: Frequency, Scale, and Geometry Calibration for Open-Vocabulary Segmentation",
-        "titleZh": "TailorSeg：频率、尺度和几何校准用于开放词汇分割",
-        "topic": "uncertainty",
-        "updatedAt": "2026-12-23T07:59:58Z"
-      },
-      {
-        "abstract": "In partial label learning (PLL), each instance is associated with a candidate label set containing the unknown ground-truth label. A key challenge is ambiguity-aware control of posterior sharpness, since instances with different ambiguity levels should not be assigned posteriors with the same degree of concentration. Existing methods mainly rely on label refinement and confidence updating, but lack an explicit mechanism to regulate prediction sharpness according to candidate structure. In this work, we propose a hyperspherical prototype-based PLL framework that models candidate ambiguity from prototype geometry. We normalize features and class prototypes onto the unit hypersphere and build a von Mises-Fisher-inspired classifier with an instance-wise concentration parameter to adaptively control posterior sharpness. We further characterize candidate ambiguity through the coherence of candidate prototype directions and derive a geometry-induced concentration signal to supervise its learning. By explicitly coupling prediction sharpness with candidate geometry, the proposed method enables geometry-aware disambiguation beyond conventional label-space refinement. Experiments on real-world and synthesized benchmark datasets demonstrate stable and competitive performance, including the best results in 14 out of 15 synthesized ambiguity settings.",
-        "analysisModel": "@cf/openai/gpt-oss-120b",
-        "analysisStatus": "ai-enriched",
-        "analysisUpdatedAt": "2026-12-23T04:31:26Z",
-        "authors": [
-          "Xiaowen Yan",
-          "Xiaohui Zhong",
-          "Kangrui Ren",
-          "Jiangnan Li",
-          "Linqing Huang",
-          "Jinfu Fan",
-          "Min Gan",
-          "C. L. Philip Chen"
-        ],
-        "codeUrl": null,
-        "date": "2026-12-23",
-        "dateType": "arXiv 首次提交",
-        "hasMoreAuthors": false,
-        "id": "arxiv-2612.38300",
-        "paperUrl": "https://arxiv.org/abs/2612.38300",
-        "pdfUrl": "https://arxiv.org/pdf/2612.38300",
-        "priority": "focus",
-        "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
-        "readBasis": "abstract",
-        "readingHint": "需核实实例级浓度参数的具体计算方式及其在训练过程中的更新机制。",
-        "relevance": "在标签鲁棒训练实验中，可将 HP-PLL 与传统标签精炼型 PLL 方法在逐步增大候选标签集合大小的条件下进行对比，评估其对后验尖锐度调节的影响及整体准确率提升。",
-        "score": 6.0,
-        "sources": [
-          "https://arxiv.org/abs/2612.38300"
-        ],
-        "summary": "该工作针对部分标签学习中候选标签集合的歧义程度不同，却常被赋予相同后验集中度的问题，提出将特征与类原型归一化到单位超球面，并构建受 von Mises‑Fisher 启发的分类器，引入实例级浓度参数以自适应调节后验尖锐度。通过候选原型方向的一致性度量生成几何诱导的浓度信号，对浓度参数进行监督，从而实现几何感知的消歧。实验在真实数据及 15 组合成歧义设置上进行，对比多种已有 PLL 方法，在 14 组设置中取得最佳性能，显示出在不同歧义水平下的稳定优势。",
-        "tags": [
-          "部分标签学习",
-          "几何建模",
-          "超球体原型",
-          "von Mises-Fisher",
-          "标签鲁棒性"
-        ],
-        "title": "HP-PLL: Hyperspherical Prototype-Based Partial-Label Learning with Geometry-Induced Concentration Supervision",
-        "titleZh": "HP-PLL：基于超球体原型的部分标签学习与几何诱导浓度监督",
+        "title": "How Much of the Satellite-Poverty Temporal Gap Is Survey Noise? Measuring and Respecting the Label-Noise Ceiling",
+        "titleZh": "测量卫星贫困时序差距的调查噪声：SANE 方法",
         "topic": "noise",
-        "updatedAt": "2026-12-23T04:31:26Z"
-      },
-      {
-        "abstract": "Out-of-distribution (OOD) detection is crucial for the reliable deployment of machine learning models. Traditional methods typically rely on fixed knowledge acquired during training, which limits their ability to generalize across diverse and unpredictable OOD scenarios encountered in real-world deployment. To address this limitation, we propose a novel framework that enables OOD detectors to continuously evolve and learn from test environments after deployment. Our approach represents OOD knowledge through textual descriptions and leverages large language models (LLMs) to dynamically optimize these descriptions during testing. We introduce a semantic-induced optimization algorithm that combines cosine similarity scores with OOD descriptions to prompt LLMs to generate refined descriptions through in-context learning. This effectively optimizes the OOD description set while maintaining interpretability and mitigating the risk of catastrophic forgetting. Extensive experiments demonstrate that our framework achieves competitive performance across multiple large-scale benchmarks.",
-        "analysisModel": "@cf/openai/gpt-oss-120b",
-        "analysisStatus": "ai-enriched",
-        "analysisUpdatedAt": "2026-12-23T14:59:28Z",
-        "authors": [
-          "Haiyun Yao",
-          "Tingting Yu",
-          "Rui Chen",
-          "Hang Zhang",
-          "Tao Luo",
-          "Changqing Zhang",
-          "Zongbo Han"
-        ],
-        "codeUrl": null,
-        "date": "2026-12-23",
-        "dateType": "arXiv 首次提交",
-        "hasMoreAuthors": false,
-        "id": "arxiv-2612.39268",
-        "paperUrl": "https://arxiv.org/abs/2612.39268",
-        "pdfUrl": "https://arxiv.org/pdf/2612.39268",
-        "priority": "focus",
-        "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
-        "readBasis": "abstract",
-        "readingHint": "需核实语义诱导优化算法中余弦相似度是如何与文本描述结合并用于提示LLM生成新描述的具体实现细节。",
-        "relevance": "可在鲁棒训练实验中，对比使用动态文本描述优化的OOD检测器与采用固定描述的传统检测器，评估在不同OOD场景下的检测准确率和忘记程度。",
-        "score": 5.0,
-        "sources": [
-          "https://arxiv.org/abs/2612.39268"
-        ],
-        "summary": "该工作指出传统分布外（OOD）检测依赖训练期间固定的知识，难以适应部署后出现的多样化未知场景。作者提出一种框架，将OOD知识以文本描述形式表示，并利用大语言模型在测试阶段动态优化这些描述。通过将余弦相似度与描述结合的语义诱导优化算法，使用上下文学习让LLM生成更精炼的描述，从而在保持可解释性的同时避免灾难性遗忘。实验在多个大规模基准上显示其性能可与现有方法竞争，适用于能够调用LLM并提供文本描述接口的部署环境。",
-        "tags": [
-          "分布外检测",
-          "大语言模型",
-          "语义优化",
-          "可解释性",
-          "持续学习"
-        ],
-        "title": "Evolvable Out-Of-Distribution Detection",
-        "titleZh": "可演化的分布外检测",
-        "topic": "openworld",
-        "updatedAt": "2026-12-23T14:59:28Z"
+        "updatedAt": "2026-12-24T13:21:00Z"
       }
     ],
-    "searchWindow": "arXiv 检索范围为 2026-12-18 至 2026-12-24，按论文编号合并版本。",
+    "searchWindow": "arXiv 检索范围为 2026-12-19 至 2026-12-25，按论文编号合并版本。",
     "selection": {
-      "candidates": 162,
+      "candidates": 148,
       "limit": 18,
       "windowDays": 7
     },
-    "summary": "本期收录 13 篇，建议先读《FedCoCA：基于条件概率的标签共现建模用于联邦多标签主动学习》。针对联邦环境中各客户端标注数据少且分布不均的多标签任务，作者提出FedCoCA，通过汇聚客户端预测概率构建共享标签条件概率矩阵（LCPM），并在训练时使本地LCPM与共享LCPM对齐，以利用跨客户端的标签共现关系。采样阶段利用共享LCPM 的非对称性平衡常见与稀有标签的影响，降低频繁标签伴随稀有标签导致的重复抽样。在三个文本基准上，固定标注预算下，FedCoCA 的轮均微F1 比最强基线提升 1.5‑4.7 个百分点，并在所有数据集上实现最高的轮均平均精度 (mAP)。在 RCV1 上，即使不额外加权正标签，FedCoCA 的训练仍优于普通联邦平均 (FedAvg) 在相同采样规则下的表现。 需核实共享 LCPM 的构建细节以及客户端本地对齐时的具体优化目标和实现方式。"
+    "summary": "本期收录 2 篇，建议先读《测量卫星贫困时序差距的调查噪声：SANE 方法》。该研究指出，卫星影像预测地区财富变化受限于调查标签噪声——每聚类约20户的资产指数导致差分噪声放大。提出 SANE 方法，仅凭公开标签估计户内方差并在深度回归中按聚类样本量固定噪声方差，提供可靠性上限。实验发现，变化预测几乎为零，融合估计降低 12.2% MSE，区县聚合后 r²可达 0.10‑0.20。适用于样本量已知的调查数据，尤其宏观监测场景。 SANE 如何仅凭公开标签估计每个聚类的户内方差？"
   },
   "persisted": true,
   "schedule": {
