@@ -1,6 +1,11 @@
 {
   "archive": [
     {
+      "date": "2026-12-26",
+      "headline": "今日未发现新增的高相关论文",
+      "paper_count": 0
+    },
+    {
       "date": "2026-12-25",
       "headline": "今日关注：不确定性与校准、噪声与弱监督",
       "paper_count": 2
@@ -67,99 +72,17 @@
     }
   ],
   "edition": {
-    "date": "2026-12-25",
-    "generatedAt": "2026-12-25T11:29:32Z",
-    "headline": "今日关注：不确定性与校准、噪声与弱监督",
-    "papers": [
-      {
-        "abstract": "Conformal prediction provides distribution-free uncertainty quantification under exchangeability, but adapting to covariate shift introduces additional assumptions and estimation challenges. Existing methods are typically evaluated in isolated, favorable regimes and rely on distinct theoretical guarantees, making it difficult for practitioners to identify appropriate strategies without a systematic comparison. Accordingly, we benchmark several methods for conformal prediction under covariate shift against standard split conformal prediction (SCP) as a baseline. The methods generally fall into four major classes: weight-based methods (WCP and entropy balancing), estimating-equation calibration (DRP), conditional and shift-class guarantee methods (CPCG), and distributionally robust methods (DRO-CP, iso-DRL, and WRCP). We compare these methods across four low-dimensional and three high-dimensional simulation settings and one real-world dataset, evaluating target coverage, predictive efficiency, and computational cost using ridge regression predictors and absolute residuals as nonconformity scores. We further examine sensitivity to the choice of propensity score models for density-ratio methods and to radii for distributionally robust methods. In the low-dimensional settings, entropy balancing and WCP under a correctly specified propensity score model achieve near-nominal coverage with finite intervals throughout, whereas propensity score model choice and radius selection substantially affect coverage and interval width. Across the high-dimensional and real-data settings, no method consistently combines near-nominal coverage with informative intervals, highlighting persistent challenges under high dimensionality and poor overlap. We release a unified Python package implementing all evaluated methods, enabling practitioners to apply them to their own data.",
-        "analysisModel": "@cf/openai/gpt-oss-120b",
-        "analysisStatus": "ai-enriched",
-        "analysisUpdatedAt": "2026-12-24T07:13:37Z",
-        "authors": [
-          "Yimin Zhao",
-          "Rui Wang",
-          "Jiuyao Lu",
-          "Kevin Z. Lin",
-          "Michael C. Wu"
-        ],
-        "codeUrl": null,
-        "date": "2026-12-24",
-        "dateType": "arXiv 首次提交",
-        "hasMoreAuthors": false,
-        "id": "arxiv-2612.40461",
-        "paperUrl": "https://arxiv.org/abs/2612.40461",
-        "pdfUrl": "https://arxiv.org/pdf/2612.40461",
-        "priority": "explore",
-        "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
-        "readBasis": "abstract",
-        "readingHint": "需核实熵平衡和WCP在高维实验中是否因倾向得分模型误设导致覆盖率下降。",
-        "relevance": "可在标注成本受限的高维漂移场景下，对比DRO‑CP与普通训练的鲁棒性，以评估区间紧凑度、覆盖率以及计算开销的权衡。",
-        "score": 8.0,
-        "sources": [
-          "https://arxiv.org/abs/2612.40461"
-        ],
-        "summary": "本文系统评估七种协变量漂移下的共形预测方法（WCP、熵平衡、DRP、CPCG、DRO‑CP、iso‑DRL、WRCP）相对标准拆分共形（SCP）的覆盖率、区间宽度和计算成本。实验涵盖四个低维、三个高维模拟及真实数据，使用岭回归和绝对残差。结果表明，低维且倾向模型正确时，熵平衡和WCP实现接近标称覆盖且区间有限；在高维或重叠不足情形下，无方法兼顾覆盖与紧凑区间，凸显高维漂移的挑战。作者提供统一Python包供实践。",
-        "tags": [
-          "共形预测",
-          "协变量漂移",
-          "不确定性量化",
-          "分布鲁棒",
-          "高维数据"
-        ],
-        "title": "Beyond Exchangeability: A Comprehensive Benchmark of Conformal Prediction Under Covariate Shifts",
-        "titleZh": "超越交换性：协变量漂移下共形预测的综合基准",
-        "topic": "uncertainty",
-        "updatedAt": "2026-12-24T07:13:37Z"
-      },
-      {
-        "abstract": "Satellite imagery can map local wealth where household surveys are sparse, but predicting wealth change, which program evaluation and monitoring require, is much harder. We show that much of this gap lies in the labels. Each \"ground truth\" averages the asset index of only about 20 surveyed households, so differencing two rounds compounds their sampling noise while the true signal is far weaker. We introduce SANE (Survey-Anchored Noise Estimation), which estimates the household variance behind this noise from public labels alone and fixes a deep regressor's label-noise variance at each cluster's survey sample size. The estimated variance yields a reliability bound on the $r^2$ any predictor can achieve and a decomposition attributing 30% of the level-to-change gap to sampling noise, and fused survey-satellite estimates have 12.2% lower MSE than the survey's own labels against later surveys at matched locations. Our foundation-model variant, SANE-F, reaches $r^2 = 0.74$ for wealth levels, yet cluster-level change prediction stays near zero across models: ResNet SANE reaches $r^2 = 0.004$ against a reliability bound of 0.678. Aggregated to time-stable districts, where labels are reliable, differenced predictions reach $r^2$ = 0.10-0.20. On SustainBench's five-country LSMS household panel, about half the change-label variance is still sampling noise, and differenced predictions of our DHS-trained models explain essentially none of it. Wealth change should therefore be reported only at scales the survey design supports: detecting a 0.2 SD change requires pooling about 140 clusters per round.",
-        "analysisModel": "@cf/openai/gpt-oss-120b",
-        "analysisStatus": "ai-enriched",
-        "analysisUpdatedAt": "2026-12-24T13:21:00Z",
-        "authors": [
-          "Shammo Biswas",
-          "Md. Fahmid-Ul-Alam Juboraj",
-          "Md. Golam Rabiul Alam",
-          "Md. Ashraful Alam"
-        ],
-        "codeUrl": null,
-        "date": "2026-12-24",
-        "dateType": "arXiv 首次提交",
-        "hasMoreAuthors": false,
-        "id": "arxiv-2612.40961",
-        "paperUrl": "https://arxiv.org/abs/2612.40961",
-        "pdfUrl": "https://arxiv.org/pdf/2612.40961",
-        "priority": "focus",
-        "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
-        "readBasis": "abstract",
-        "readingHint": "SANE 如何仅凭公开标签估计每个聚类的户内方差？",
-        "relevance": "在标注噪声显著的财富变化任务中，可尝试基于 SANE 估计的噪声方差进行噪声感知的鲁棒训练。",
-        "score": 7.0,
-        "sources": [
-          "https://arxiv.org/abs/2612.40961"
-        ],
-        "summary": "该研究指出，卫星影像预测地区财富变化受限于调查标签噪声——每聚类约20户的资产指数导致差分噪声放大。提出 SANE 方法，仅凭公开标签估计户内方差并在深度回归中按聚类样本量固定噪声方差，提供可靠性上限。实验发现，变化预测几乎为零，融合估计降低 12.2% MSE，区县聚合后 r²可达 0.10‑0.20。适用于样本量已知的调查数据，尤其宏观监测场景。",
-        "tags": [
-          "卫星影像",
-          "贫困测量",
-          "标签噪声",
-          "深度回归",
-          "可靠性界限"
-        ],
-        "title": "How Much of the Satellite-Poverty Temporal Gap Is Survey Noise? Measuring and Respecting the Label-Noise Ceiling",
-        "titleZh": "测量卫星贫困时序差距的调查噪声：SANE 方法",
-        "topic": "noise",
-        "updatedAt": "2026-12-24T13:21:00Z"
-      }
-    ],
-    "searchWindow": "arXiv 检索范围为 2026-12-19 至 2026-12-25，按论文编号合并版本。",
+    "date": "2026-12-26",
+    "generatedAt": "2026-12-26T05:37:08Z",
+    "headline": "今日未发现新增的高相关论文",
+    "papers": [],
+    "searchWindow": "arXiv 检索范围为 2026-12-20 至 2026-12-26，按论文编号合并版本。",
     "selection": {
-      "candidates": 148,
+      "candidates": 134,
       "limit": 18,
       "windowDays": 7
     },
-    "summary": "本期收录 2 篇，建议先读《测量卫星贫困时序差距的调查噪声：SANE 方法》。该研究指出，卫星影像预测地区财富变化受限于调查标签噪声——每聚类约20户的资产指数导致差分噪声放大。提出 SANE 方法，仅凭公开标签估计户内方差并在深度回归中按聚类样本量固定噪声方差，提供可靠性上限。实验发现，变化预测几乎为零，融合估计降低 12.2% MSE，区县聚合后 r²可达 0.10‑0.20。适用于样本量已知的调查数据，尤其宏观监测场景。 SANE 如何仅凭公开标签估计每个聚类的户内方差？"
+    "summary": "已完成检索，本期没有达到推荐标准的新论文。可以到全部论文库按研究方向查找。"
   },
   "persisted": true,
   "schedule": {
