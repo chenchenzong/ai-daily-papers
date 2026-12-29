@@ -1,6 +1,11 @@
 {
   "archive": [
     {
+      "date": "2026-12-29",
+      "headline": "今日关注：不确定性与校准、大模型辅助标注、开放世界",
+      "paper_count": 5
+    },
+    {
       "date": "2026-12-28",
       "headline": "今日未发现新增的高相关论文",
       "paper_count": 0
@@ -82,17 +87,210 @@
     }
   ],
   "edition": {
-    "date": "2026-12-28",
-    "generatedAt": "2026-12-28T05:56:51Z",
-    "headline": "今日未发现新增的高相关论文",
-    "papers": [],
-    "searchWindow": "arXiv 检索范围为 2026-12-22 至 2026-12-28，按论文编号合并版本。",
+    "date": "2026-12-29",
+    "generatedAt": "2026-12-29T08:49:29Z",
+    "headline": "今日关注：不确定性与校准、大模型辅助标注、开放世界",
+    "papers": [
+      {
+        "abstract": "Prediction intervals for very extreme quantiles often rely on only a few tail observations, leading to unstable upper bounds. To address this, recent work on extreme conformal prediction fits a generalized Pareto distribution (GPD) to the right tail of the calibration scores. It then builds the upper bound using the profile likelihood or the bootstrap, based on maximum likelihood estimation. These bounds keep the target coverage, but they are often overconservative, that is, much wider than needed. To overcome this problem, we propose a table-lookup bound based on L-moment estimation of the GPD. The bound adjusts the estimated extreme quantile upward by a multiple of its standard error. The multiplier depends on the estimated shape, the number of tail observations and the target level. By extensive computation, we obtain these multipliers for many settings and store them in a table. A user only needs to look up the multiplier in the table, so the bound is computed very quickly. In simulations with six score distributions and a heteroscedastic regression experiment, the proposed bound met the target coverage level without being overconservative. Its prediction intervals were the shortest among the methods that met the target. An application to the King County housing data illustrates the practical use and advantages of the proposed method.",
+        "analysisModel": "@cf/openai/gpt-oss-120b",
+        "analysisStatus": "ai-enriched",
+        "analysisUpdatedAt": "2026-12-28T10:42:05Z",
+        "authors": [
+          "Jihong Park",
+          "Yire Shin",
+          "Jeong-Soo Park"
+        ],
+        "codeUrl": null,
+        "date": "2026-12-28",
+        "dateType": "arXiv 首次提交",
+        "hasMoreAuthors": false,
+        "id": "arxiv-2612.44624",
+        "paperUrl": "https://arxiv.org/abs/2612.44624",
+        "pdfUrl": "https://arxiv.org/pdf/2612.44624",
+        "priority": "explore",
+        "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+        "readBasis": "abstract",
+        "readingHint": "需核实表格乘子是如何基于形状参数、尾部样本数和目标水平推导的，以及其在实际数据中是否需要外推。",
+        "relevance": "在鲁棒训练中需要可靠且紧凑的预测区间，本文提供的快速表查乘子方案可直接用于评估模型在极端风险下的置信区间，值得在现有鲁棒训练流水线中进行对照实验。",
+        "score": 7.0,
+        "sources": [
+          "https://arxiv.org/abs/2612.44624"
+        ],
+        "summary": "针对极端分位数预测区间因尾部样本稀少导致上界不稳的问题，作者提出一种基于L矩估计的广义帕累托分布（GPD）上界方法。通过预先计算并存储不同形状参数、尾部样本量和目标覆盖水平下的乘子，用户仅需查表即可快速得到上界，该上界在目标覆盖率下不出现过度保守。实验在六种得分分布、异方差回归以及King County房价数据上验证，所提方法在满足覆盖率的前提下实现最短区间。作者指出该方法适用于极端分位数的快速共形预测，但仍受限于表中乘子覆盖的参数范围。",
+        "tags": [
+          "共形预测",
+          "极端分位数",
+          "L矩估计",
+          "置信区间",
+          "回归"
+        ],
+        "title": "Learning from Few Extremes: Conformal Prediction Using L-Moments",
+        "titleZh": "极少极端样本学习：基于L矩的共形预测",
+        "topic": "uncertainty",
+        "updatedAt": "2026-12-28T10:42:05Z"
+      },
+      {
+        "abstract": "Enabling large language models (LLMs) to accurately express confidence in their answers is essential for reliable decision-making, yet current LLMs often verbalize high confidence in incorrect answers. Confidence calibration aims to address this mismatch, but a practical calibrator should also be (1) efficient, adding negligible cost to every query, and (2) broadly applicable to both white-box and black-box LLMs, since many of the most capable models are accessible only through APIs. Existing calibration methods do not jointly satisfy these properties: they either probe or fine-tune the LLM, which requires white-box access, or rely on multiple inference passes per query. We propose EffConf, an efficient calibration framework that leverages signals extracted when the LLM generates its verbalized confidence token: the confidence logit vector or hidden state for white-box LLMs, and the confidence log-probability vector returned by APIs for black-box LLMs. These signals come from standard generation, allowing EffConf to operate without fine-tuning or additional inference passes. Experiments across five LLMs and five question-answering benchmarks show that EffConf generally outperforms strong baselines, remains effective with limited training data, and generalizes well to out-of-distribution datasets.",
+        "analysisModel": "@cf/openai/gpt-oss-120b",
+        "analysisStatus": "ai-enriched",
+        "analysisUpdatedAt": "2026-12-27T09:02:12Z",
+        "authors": [
+          "Zihan Zhu",
+          "Qiongkai Xu"
+        ],
+        "codeUrl": null,
+        "date": "2026-12-27",
+        "dateType": "arXiv 首次提交",
+        "hasMoreAuthors": false,
+        "id": "arxiv-2612.43378",
+        "paperUrl": "https://arxiv.org/abs/2612.43378",
+        "pdfUrl": "https://arxiv.org/pdf/2612.43378",
+        "priority": "explore",
+        "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+        "readBasis": "abstract",
+        "readingHint": "需核实 EffConf 在黑盒模型中使用的置信对数概率向量是否真实现了‘无需额外推理次数’的承诺。",
+        "relevance": "在标注预算受限的主动学习选样环节，可将 EffConf 提供的校准置信度替代原始概率进行样本筛选，预计提升选样效率并降低噪声标签比例。",
+        "score": 7.0,
+        "sources": [
+          "https://arxiv.org/abs/2612.43378"
+        ],
+        "summary": "当前大型语言模型在错误答案上常表现出过高的自信，导致决策可靠性受损。EffConf 通过利用模型在生成置信度标记时输出的置信对数向量（白盒）或对数概率向量（黑盒），在不进行微调或额外推理的前提下实现高效校准。实验在五种 LLM 与五个问答基准上对比了多种强基线，显示在训练数据有限且面对分布外数据时，EffConf 能显著提升校准误差并保持低查询开销。",
+        "tags": [
+          "置信校准",
+          "大语言模型",
+          "黑盒模型",
+          "高效方法",
+          "主动学习"
+        ],
+        "title": "EffConf: Efficient Confidence Calibration for Large Language Models",
+        "titleZh": "EffConf：高效置信校准",
+        "topic": "uncertainty",
+        "updatedAt": "2026-12-27T09:02:12Z"
+      },
+      {
+        "abstract": "LLM judges are often validated using aggregate agreement with human ratings and then used to make preference or pass/fail decisions. We ask whether aggregate agreement characterizes performance near the decision boundary. Across six judges and two public datasets, MT-Bench and HelpSteer2, agreement is consistently lower on close calls defined before judge execution: by 47-51 percentage points on MT-Bench and 12-15 points on HelpSteer2. Much of the MT-Bench gap reflects tie handling. Explicit judge ties have 83-93% precision but only 9-14% recall against aggregated human tie labels. Among items with at least three human votes, the agreement gap remains 12-18 points when both human and judge ties are excluded. On HelpSteer2, judges assign lower scores than humans, yet a gap of 11-17 points remains after held-out threshold calibration. AUC is 0.58-0.62 for adjacent human scores 2 versus 3, compared with 0.83-0.87 for clear cases. These findings show that aggregate agreement should be accompanied by boundary-specific diagnostics and error analysis when validating LLM judges for preference or pass/fail decisions.",
+        "analysisModel": "@cf/openai/gpt-oss-120b",
+        "analysisStatus": "ai-enriched",
+        "analysisUpdatedAt": "2026-12-27T06:38:06Z",
+        "authors": [
+          "Vignesh Balaji",
+          "Melvin Smith Sam Bruce"
+        ],
+        "codeUrl": null,
+        "date": "2026-12-27",
+        "dateType": "arXiv 首次提交",
+        "hasMoreAuthors": false,
+        "id": "arxiv-2612.43286",
+        "paperUrl": "https://arxiv.org/abs/2612.43286",
+        "pdfUrl": "https://arxiv.org/pdf/2612.43286",
+        "priority": "focus",
+        "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+        "readBasis": "abstract",
+        "readingHint": "原文中‘close calls’的具体定义和划分标准是什么？是否在评审执行前就已确定？",
+        "relevance": "在标签复核实验中，可将LLM评审的近决策样本与人工标注的平局标签进行对照，评估其召回率与精确率，以检验边界一致性。",
+        "score": 7.0,
+        "sources": [
+          "https://arxiv.org/abs/2612.43286"
+        ],
+        "summary": "本文指出，仅凭聚合的人类评分一致性来验证LLM评审的可靠性不足，尤其在决策边界附近表现不佳。作者在六种LLM评审和两个公开数据集（MT‑Bench、HelpSteer2）上比较，发现对“接近决策”的样本，一致性比整体低47‑51百分点（MT‑Bench）和12‑15百分点（HelpSteer2）。其中大部分差距来源于平局处理：评审平局的精确率达83‑93%，但召回率仅9‑14%。在排除人类和平局后，仍有12‑18百分点的差距。HelpSteer2 中评审得分整体低于人类，但校准阈值后差距仍为11‑17百分点。相邻人类评分（2 vs 3）的AUC仅0.58‑0.62，而明确案例达0.83‑0.87。结果表明，验证LLM评审时应加入决策边界的诊断与错误分析。",
+        "tags": [
+          "LLM评审",
+          "决策边界",
+          "一致性评估",
+          "标签鲁棒性",
+          "评估方法"
+        ],
+        "title": "Agreement Where It Counts: LLM Judge Validity at the Decision Boundary",
+        "titleZh": "LLM Judge 在决策边界的有效性：一致性分析",
+        "topic": "foundation",
+        "updatedAt": "2026-12-27T06:38:06Z"
+      },
+      {
+        "abstract": "Open-world object detection requires a detector to localize un- familiar objects before their class names become available and to recognize them by name as its vocabulary expands. Although open-vocabulary detectors can recognize new categories from text prompts, an unfamiliar object and a background region can both match every known prompt weakly, making them difficult to distinguish by class scores alone. We propose SAE-OVOW, a framework that estimates objectness from sparse visual factors in the region embeddings of a frozen open-vocabulary detector. A sparse autoencoder learns a dictionary from proposals matched to annotated objects, but reconstruction alone cannot distinguish factors specific to known classes from those that also respond to unfamiliar objects. We use the full dictionary, known-class uncer- tainty, and spatial constraints to mine potential unknown objects, then select complementary factors that activate reliably and ex- hibit similar response distributions on matched and mined regions. At inference, we pool the selected activations into a score termed sparse factor objectness and combine it with known-class uncer- tainty to distinguish unfamiliar objects from both background and known instances. SAE-OVOW achieves the highest unknown recall among the evaluated methods in all six discovery tasks on M-OWODB and S-OWODB, and the gains over uncertainty alone persist across four additional frozen detectors on M-OWODB.",
+        "analysisModel": "@cf/openai/gpt-oss-120b",
+        "analysisStatus": "ai-enriched",
+        "analysisUpdatedAt": "2026-12-26T09:21:57Z",
+        "authors": [
+          "Wu Chongyang",
+          "Ying Wei"
+        ],
+        "codeUrl": null,
+        "date": "2026-12-26",
+        "dateType": "arXiv 首次提交",
+        "hasMoreAuthors": false,
+        "id": "arxiv-2612.42671",
+        "paperUrl": "https://arxiv.org/abs/2612.42671",
+        "pdfUrl": "https://arxiv.org/pdf/2612.42671",
+        "priority": "focus",
+        "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+        "readBasis": "abstract",
+        "readingHint": "稀疏自编码器的字典规模、训练迭代次数及其对未知对象发现的影响细节？",
+        "relevance": "在固定标注预算下，将 SAE‑OVOW 的稀疏因子目标性与仅使用不确定性进行未知提案选样进行对比，评估召回率提升。",
+        "score": 7.0,
+        "sources": [
+          "https://arxiv.org/abs/2612.42671"
+        ],
+        "summary": "该工作针对开放世界目标检测中仅凭已知类提示难以区分未知物体和背景的问题，提出 SAE‑OVOW 框架，通过稀疏自编码器在冻结的开放词汇检测器的区域嵌入中学习字典，并结合已知类不确定性和空间约束，挖掘并筛选在已匹配和潜在未知区域上激活分布相似的稀疏因子，形成稀疏因子目标性分数。实验在 M‑OWODB 与 S‑OWODB 的六个发现任务上实现最高的未知召回率，并在四种额外的冻结检测器上保持相对不确定性方法的提升。",
+        "tags": [
+          "开放世界目标检测",
+          "稀疏因子",
+          "未知对象发现",
+          "冻结检测器",
+          "不确定性"
+        ],
+        "title": "Beyond Known-Class Prompts: Sparse Factor Objectness for Open-World Object Detection",
+        "titleZh": "超越已知类提示：稀疏因子目标性用于开放世界目标检测",
+        "topic": "openworld",
+        "updatedAt": "2026-12-26T09:21:57Z"
+      },
+      {
+        "abstract": "When the sample size of the calibration data is limited within a subgroup, its corresponding conformal prediction intervals can be wide. Borrowing information from other subgroups can be useful. However, if the source subgroups are not consistent with the target subgroup, these improvements may disappear or even reverse. In this paper, we propose a novel robust empirical Bayes conformal procedure (Subgroup-REB), with ordinary empirical Bayes (Subgroup-EB) as the baseline. We estimate prior parameters based on source subgroups, and reduce the borrowing weight if the source conflicts with the target. Finite-sample coverage is guaranteed within the target subgroup if the calibration and test observations are exchangeable given the training and source data. Furthermore, we establish sufficient conditions for finite-sample reductions in expected prediction-set length when source means are sufficiently accurate. Under regularity conditions, Subgroup-REB also attains the oracle prediction-set length asymptotically, even when sources differ from the target. Simulations show that our method yields gains with compatible sources and provides protection against severe source-target conflicts. We evaluate both methods using 2024 inpatient discharge records from 25 hospitals in New York State. Subgroup-REB performs comparably to Subgroup-EB statewide and yields shorter sets when borrowing information from nearby hospitals.",
+        "analysisModel": "@cf/openai/gpt-oss-120b",
+        "analysisStatus": "ai-enriched",
+        "analysisUpdatedAt": "2026-12-25T03:58:27Z",
+        "authors": [
+          "Juan Shen",
+          "Zhihang Pan",
+          "Yin Xia"
+        ],
+        "codeUrl": null,
+        "date": "2026-12-25",
+        "dateType": "arXiv 首次提交",
+        "hasMoreAuthors": false,
+        "id": "arxiv-2612.41729",
+        "paperUrl": "https://arxiv.org/abs/2612.41729",
+        "pdfUrl": "https://arxiv.org/pdf/2612.41729",
+        "priority": "focus",
+        "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+        "readBasis": "abstract",
+        "readingHint": "作者如何量化源子群与目标子群的冲突程度并决定借用权重？",
+        "relevance": "在标注预算受限的跨医院子群实验中，可将 Subgroup-REB 与标准共形预测（不借信息）对比，评估预测区间宽度与覆盖率。",
+        "score": 7.0,
+        "sources": [
+          "https://arxiv.org/abs/2612.41729"
+        ],
+        "summary": "当子群的校准样本量有限时，共形预测区间会过宽，直接借用其他子群信息虽能缩窄区间，但若源子群与目标子群不一致，改进可能消失甚至逆转。作者提出鲁棒经验贝叶斯子群共形方法 Subgroup-REB，在基线 Subgroup-EB 上加入冲突检测并降低借用权重，保证在校准与测试观测在给定训练和源数据条件下可交换时的有限样本覆盖率，并在源均值足够准确时提供期望区间长度的有限样本改进；在正则条件下即使源子群与目标不同，也能渐近达到oracle长度。仿真验证了兼容源的收益以及对严重冲突的保护；在2024年纽约州25家医院的出院记录上，Subgroup-REB 在全州范围内表现与 Subgroup-EB 相当，并在从邻近医院借信息时产生更短的预测集。",
+        "tags": [
+          "共形预测",
+          "经验贝叶斯",
+          "子群迁移",
+          "不确定性估计",
+          "医疗数据"
+        ],
+        "title": "Robust Empirical Bayes for Subgroup Conformal Prediction",
+        "titleZh": "鲁棒经验贝叶斯子群共形预测（Subgroup-REB）",
+        "topic": "uncertainty",
+        "updatedAt": "2026-12-25T03:58:27Z"
+      }
+    ],
+    "searchWindow": "arXiv 检索范围为 2026-12-23 至 2026-12-29，按论文编号合并版本。",
     "selection": {
-      "candidates": 84,
+      "candidates": 98,
       "limit": 18,
       "windowDays": 7
     },
-    "summary": "已完成检索，本期没有达到推荐标准的新论文。可以到全部论文库按研究方向查找。"
+    "summary": "本期收录 5 篇，建议先读《LLM Judge 在决策边界的有效性：一致性分析》。本文指出，仅凭聚合的人类评分一致性来验证LLM评审的可靠性不足，尤其在决策边界附近表现不佳。作者在六种LLM评审和两个公开数据集（MT‑Bench、HelpSteer2）上比较，发现对“接近决策”的样本，一致性比整体低47‑51百分点（MT‑Bench）和12‑15百分点（HelpSteer2）。其中大部分差距来源于平局处理：评审平局的精确率达83‑93%，但召回率仅9‑14%。在排除人类和平局后，仍有12‑18百分点的差距。HelpSteer2 中评审得分整体低于人类，但校准阈值后差距仍为11‑17百分点。相邻人类评分（2 vs 3）的AUC仅0.58‑0.62，而明确案例达0.83‑0.87。结果表明，验证LLM评审时应加入决策边界的诊断与错误分析。 原文中‘close calls’的具体定义和划分标准是什么？是否在评审执行前就已确定？"
   },
   "persisted": true,
   "schedule": {
