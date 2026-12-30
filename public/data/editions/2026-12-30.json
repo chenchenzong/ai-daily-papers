@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-30",
+  "generatedAt": "2026-12-30T05:58:03Z",
+  "headline": "今日关注：不确定性与校准、大模型辅助标注",
+  "papers": [
+    {
+      "abstract": "Time series with regime switches pose a coupled inference problem: abrupt changes degrade forecasting performance, destabilize predictive uncertainty, and make regime boundaries uncertain. We introduce a unified regime-aware framework addressing forecasting, latent regime discovery, predictive uncertainty quantification, and switch-localization uncertainty. The framework uses a deep switching state-space model (DS$^3$M) as its forecasting backbone, whose discrete latent states jointly support nonlinear prediction and regime identification without a separate change-point detector. Its forecasts are combined with Aggregated Adaptive Conformal Inference (AgACI), which adapts to changes in the residual distribution while aggregating multiple adaptation rates to avoid manual tuning. To quantify uncertainty in regime boundaries, we introduce a switch-localization uncertainty layer that constructs candidate sets using Bayesian, conformal, bootstrap, and block-permutation procedures. We evaluate the framework on six datasets and through controlled synthetic experiments covering forecasting accuracy, regime recovery, predictive-interval calibration, and switch localization. DS$^3$M provides competitive forecasts and interpretable latent regime structure, while AgACI yields narrow intervals among well-calibrated methods without manual rate selection. The localization procedures reveal when regime boundaries are precisely identified and when heterogeneous changes lead to substantial localization uncertainty. These results highlight the importance of jointly assessing predictive and switch-localization uncertainty in nonlinear regime-switching time series.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-28T22:33:55Z",
+      "authors": [
+        "Echo Diyun Lu",
+        "Charles Findling",
+        "Marianne Clausel",
+        "Alessandro Leite",
+        "Wei Gong",
+        "Pierric Kersaudy"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-28",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.45630",
+      "paperUrl": "https://arxiv.org/abs/2612.45630",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45630",
+      "priority": "explore",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实 AgACI 如何聚合多个适应率以及其在不同残差分布变化速率下的实际区间宽度表现。",
+      "relevance": "在鲁棒训练实验中，可将 AgACI 的自适应区间与常规固定‑率共形预测对照，评估其对异常突变下模型稳健性的提升，适用于预算有限的实时预测场景。",
+      "score": 8.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.45630"
+      ],
+      "summary": "针对存在突变的时间序列，作者提出统一的 Regime‑Aware 框架，利用深度切换状态空间模型 (DS³M) 同时实现非线性预测和离散潜在状态识别，并结合聚合自适应共形推断 (AgACI) 自动适配残差分布变化，无需手动调节适应率。实验在六个真实数据集及合成场景中比较了预测误差、状态恢复率、预测区间校准度和切换定位精度，显示 DS³M 预测竞争且提供可解释的状态结构，AgACI 在保持良好校准的前提下实现最窄区间，且切换定位层能够辨识边界确定性与异质变化导致的不确定性。",
+      "tags": [
+        "时间序列",
+        "共形预测",
+        "状态空间模型",
+        "切换点检测",
+        "不确定性量化"
+      ],
+      "title": "Regime-Aware Forecasting with Adaptive Conformal Prediction and Switch-Localization Uncertainty",
+      "titleZh": "Regime-Aware 预测：DS³M 与 AgACI 的自适应共形预测与切换定位不确定性",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-28T22:33:55Z"
+    },
+    {
+      "abstract": "In online data selection, estimating training utility from per-example gradients requires costly backward passes through large language models. We therefore examine representations already available from the forward pass. Examples with similar prediction losses can exhibit markedly different representation trajectories across layers. We investigate whether these trajectories can help determine which examples to train on next. We propose Label-Anchored Geodesic Discrepancy (LAGD), a forward-efficient framework for online data selection. To construct a reference, LAGD projects each layer's token states onto a low-rank Grassmannian subspace and defines a label-anchored target subspace; the geodesic from the initial state to this target yields a minimum-energy reference trajectory. For scoring, we compare the observed layer-wise trajectory against this reference, detrend the endpoint-induced shift, and decompose the discrepancy into endpoint mismatch and low-frequency interior deviation. We sum the two standardized components to obtain the selection score without computing model-parameter gradients. Our experimental results demonstrate that training on only the top $10\\%$ of data selected by LAGD can outperform full-data training while requiring substantially less selection time than gradient-based baselines. These results suggest that label-anchored trajectory discrepancies can serve as a useful signal for efficient data selection in instruction tuning.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-29T05:44:42Z",
+      "authors": [
+        "Jingwen Zhang",
+        "Lixin Zhan",
+        "Ke Qi",
+        "Xiaonan Lu",
+        "Zheng Wang",
+        "Yaping Wang",
+        "Kaixuan Zhang"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-29",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.45975",
+      "paperUrl": "https://arxiv.org/abs/2612.45975",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45975",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "LAGD 中低秩 Grassmann 子空间的具体构造方式及所用秩是多少？",
+      "relevance": "在相同标注预算（选取前10%样本）下，将 LAGD 与基于梯度的选样方法进行对比，评估其在指令微调任务上的性能提升。",
+      "score": 7.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.45975"
+      ],
+      "summary": "该工作针对指令微调的在线数据选样，提出无需梯度的前向高效框架 LAGD。作者在每层投射到低秩子空间，构造标签锚定目标并以最小能量测地线作为参考轨迹；通过比较实际轨迹与参考轨迹的端点偏差和内部偏差，得到标准化选择分数。实验表明，仅使用 LAGD 选出的前 10% 样本即可超越全量训练，且选样时间显著低于梯度基线。",
+      "tags": [
+        "数据选择",
+        "前向表示",
+        "标签锚定",
+        "大语言模型",
+        "指令微调"
+      ],
+      "title": "Train on the Detour: Forward-Efficient Data Selection from Label-Anchored Flows",
+      "titleZh": "基于标签锚定流的前向高效数据选择（LAGD）",
+      "topic": "foundation",
+      "updatedAt": "2026-12-29T05:44:42Z"
+    },
+    {
+      "abstract": "Long-context modeling is a core capability of large language models. Continued pretraining on long-context data is a standard approach for extending model context windows. Effective long-context extension requires data with strong long-range dependencies, but simply increasing the length of training sequences does not reliably improve long-context capabilities. In this work, we introduce the Frequency-band Selection Gain (FSG), a distance-resolved measure that quantifies how individual RoPE frequency bands contribute to distinguishing attended keys from other keys at the same relative distance. Across multiple LLMs, we find that low-frequency bands consistently exhibit dominant FSG at long distances, and that the boundary separating the active low-frequency and high-frequency regions can be approximately predicted from the RoPE configuration and the distance scale. Based on this observation, we propose RoPE-Filter, which exploits this frequency-dependent long-range behavior for long-context data selection. Specifically, RoPE-Filter weakens the low-frequency contributions to attention logits only in long-range interactions and uses the resulting prediction damage relative to the original model to identify documents with stronger long-range dependencies. Experiments across widely used long-context benchmarks show that models trained on data selected by RoPE-Filter achieve better performance than those trained on data selected by existing open-source methods.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-28T18:43:22Z",
+      "authors": [
+        "Suyu Zhang",
+        "Pengtao Ma",
+        "Jinlin Yu",
+        "Junhao Feng",
+        "Yakun Hu",
+        "Wanru Zhang",
+        "Runlong Li",
+        "Yi Liu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-28",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": true,
+      "id": "arxiv-2612.45342",
+      "paperUrl": "https://arxiv.org/abs/2612.45342",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45342",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实作者如何从 RoPE 参数和距离尺度推导低频‑高频分界的具体公式及其适用假设。",
+      "relevance": "在标注预算有限的长上下文预训练场景，可对比 RoPE-Filter 与传统随机或基于序列长度的筛选方法，评估其对模型长程推理能力的提升。",
+      "score": 7.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.45342"
+      ],
+      "summary": "该工作指出，仅延长训练序列长度并不能可靠提升大语言模型的长上下文能力，关键在于数据中是否包含强长程依赖。作者提出频段选择增益（FSG）指标，量化不同 RoPE 频率带在相同相对距离上区分注意键的贡献，发现低频带在远距离上始终占主导，并可依据 RoPE 配置和距离尺度近似预测低‑高频分界。基于此，RoPE-Filter 在长程交互中削弱低频对注意 logits 的贡献，以预测损伤衡量文档长程依赖强度，并据此筛选训练数据。实验在多项长上下文基准上表明，使用 RoPE-Filter 选取的数据进行继续预训练的模型，性能优于使用现有开源数据选择方法的模型。",
+      "tags": [
+        "长上下文",
+        "RoPE",
+        "数据选择",
+        "频域分析",
+        "预训练"
+      ],
+      "title": "RoPE-Filter: Identifying Long-Range Dependencies for Long-Context Data Selection",
+      "titleZh": "RoPE-Filter：长程依赖识别用于长上下文数据选择",
+      "topic": "foundation",
+      "updatedAt": "2026-12-28T18:43:22Z"
+    },
+    {
+      "abstract": "Reliable LLM judges are potential building blocks for the audit and update-release layers of evolving enterprise agents. We study whether these judges can distinguish successful outcomes from compliance with standard operating procedures (SOPs). One judge serves many agents across business domains, so the SOP is the only business knowledge it has. A run therefore counts as a success only if it followed the SOP. Yet judges are usually validated by how often they agree with benchmark labels, and for procedure benchmarks those labels check only the end state or the final output. In order to close this gap, in this paper we make three contributions. First, we introduce a family of SOP-grounded judges that combine the full SOP with light guidance, a domain-independent seven-rule rubric, and worked examples. Second, we build human-annotated labels for every test run of four public benchmarks, and show that the benchmark label disagrees with them on 23% of our sampled runs. Judges tuned on benchmark labels therefore look best against those labels (81%) but fall to 76% against the human-annotated labels. Third, we map which judge design works for which kind of SOP. For policy SOPs, the SOP with light guidance is enough (90% on $τ^2$-bench), and a generic rubric adds little. For decision-procedure SOPs, neither the SOP alone (71%) nor a rubric (68%) suffices. The judge needs worked examples (84%), and when the same examples carry checked instead of benchmark labels, accuracy rises from 87% to 89%. Planted defects confirm that the rubric makes judges stricter. Disagreements with benchmark labels should be reviewed, not counted as judge errors.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-28T20:07:18Z",
+      "authors": [
+        "Ankur Tomar"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-28",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.45506",
+      "paperUrl": "https://arxiv.org/abs/2612.45506",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45506",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "作者如何确保人工标注的可靠性？标注流程、标注者数量及一致性指标是什么？",
+      "relevance": "在标签复核实验中，可将同一运行的基准标签与人工标注对照，比较评审者在两种标签下的准确率差异，以验证标签质量对评审表现的影响。",
+      "score": 6.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.45506"
+      ],
+      "summary": "该研究指出，仅凭基准标签评估LLM评审者无法真实衡量其对SOP合规性的判断，提出结合完整SOP、轻指导、通用七规则评分和示例的SOP‑grounded评审框架。人工标注四个公开基准的每次运行发现基准标签与人工标注冲突率为23%；在基准标签上调优的评审者准确率81%，在人工标注上降至76%。实验表明，政策类SOP仅需SOP+轻指导即可达90%准确率；决策程序类SOP需加入示例，准确率提升至84%，使用检查标签进一步至89%。",
+      "tags": [
+        "LLM评审",
+        "SOP合规",
+        "标签质量",
+        "基准评估",
+        "示例驱动"
+      ],
+      "title": "The Label Is Not the Truth: Rethinking How We Evaluate LLM Judges for Enterprise Agents",
+      "titleZh": "标签非真相：基于SOP的LLM评审者评估再思考",
+      "topic": "foundation",
+      "updatedAt": "2026-12-28T20:07:18Z"
+    }
+  ],
+  "searchWindow": "arXiv 检索范围为 2026-12-24 至 2026-12-30，按论文编号合并版本。",
+  "selection": {
+    "candidates": 91,
+    "limit": 18,
+    "windowDays": 7
+  },
+  "summary": "本期收录 4 篇，建议先读《基于标签锚定流的前向高效数据选择（LAGD）》。该工作针对指令微调的在线数据选样，提出无需梯度的前向高效框架 LAGD。作者在每层投射到低秩子空间，构造标签锚定目标并以最小能量测地线作为参考轨迹；通过比较实际轨迹与参考轨迹的端点偏差和内部偏差，得到标准化选择分数。实验表明，仅使用 LAGD 选出的前 10% 样本即可超越全量训练，且选样时间显著低于梯度基线。 LAGD 中低秩 Grassmann 子空间的具体构造方式及所用秩是多少？"
+}

@@ -1,6 +1,387 @@
 {
-  "generatedAt": "2026-12-29T08:49:29Z",
+  "generatedAt": "2026-12-30T05:58:03Z",
   "papers": [
+    {
+      "abstract": "Post-hoc explanation metrics are a common strategy for explaining the outputs of black-box models. While many works have studied the robustness of model predictions to input perturbations through the lens of predictive multiplicity, the robustness of the explanations behind model predictions to the observed label noise inherent in the problem has received considerably less attention. In this work, we develop a framework for explanation multiplicity based on the range of possible explanations for the classification of an individual across models, trained on labels drawn from an approximation of the underlying data distribution. We consider SHAP and gradient-based approaches to evaluate the feature importance under each trained model, and we derive asymptotic bounds for the explanation multiplicity across models. In particular, this analysis highlights theoretical limitations when applied to linear classification models. We then validate our theory on synthetic experiments and demonstrate the unique properties of explanation multiplicity compared to existing metrics for predictive multiplicity, and conclude with real-world experiments, where we observe that different protected groups achieve different levels of explanation multiplicity.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Vincent Guan",
+        "Jingyi Liu",
+        "Fatoumata Sanogo",
+        "Alexander Sietsema",
+        "Laura Weidensager",
+        "Deanna Needell"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-29",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.45706",
+      "paperUrl": "https://arxiv.org/abs/2612.45706",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45706",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为噪声与弱监督。匹配词包括label noise。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.45706"
+      ],
+      "summary": "Post-hoc explanation metrics are a common strategy for explaining the outputs of black-box models. While many works have studied the robustness of model predictions to input perturbations through the lens of predictive multiplicity, the robustness of the explanations behind model predictions to the observed label noise inherent in the problem has received considerably less attention. In this work, we develop a framework for explanation multiplicity based on the range of possible explanations for the classification of an individual across models, trained on labels drawn from an approximation of the underlying data distribution. We consider SHAP and gradient-based approaches to evaluate the feature importance under each trained model, and we derive asymptotic bounds for the explanation multiplicity across models. In particular, this analysis highlights theoretical limitations when applied to linear classification models. We then validate our theory on synthetic experiments and demonstrate the unique properties of explanation multiplicity compared to existing metrics for predictive multiplicity, and conclude with real-world experiments, where we observe that different protected groups achieve different levels of explanation multiplicity.",
+      "tags": [
+        "label noise"
+      ],
+      "title": "Explanation Multiplicity",
+      "titleZh": "Explanation Multiplicity",
+      "topic": "noise",
+      "updatedAt": "2026-12-29T00:29:48Z"
+    },
+    {
+      "abstract": "The application of large language models (LLMs) to network management requires additional fine-tuning because general-purpose models lack domain-specific knowledge. For this application, LLM-generated network configuration scripts must be error-free to ensure successful execution on real network equipment. However, the stochastic nature of LLMs, combined with the incompleteness of their training data, often leads to inconsistent responses containing invalid or non-executable commands. To improve the correctness of LLMs for network configuration tasks, we propose NetTune, a framework that enhances supervised fine-tuning (SFT) through a high-quality training corpus and an automated prompt-partitioning strategy. NetTune is designed for commercial network hardware and supports configuration categories, including IP addressing, routing, access control lists (ACLs), and virtual local area networks (VLANs). We construct a comprehensive training corpus of network configuration samples and fine-tune the Meta Llama-3.1-8B model. We evaluate NetTune under SFT and the proposed strategies using a strict pass/fail evaluation methodology based in the GNS3 network emulation environment, and Bayesian classification and conformal prediction to estimate configuration correctness of NetTune responses. Experimental results show that NetTune achieves configuration correctness of 95% and outperforms popular general-purpose LLMs. Furthermore, we demonstrate that the proposed framework can be effectively applied to other small LLMs.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Vishnu Komanduri",
+        "Geovanny Palomino Roldan",
+        "Yao Sun",
+        "Cong Wang",
+        "Ziqian Dong",
+        "Roberto Rojas-Cessa"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-29",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.45822",
+      "paperUrl": "https://arxiv.org/abs/2612.45822",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45822",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括conformal prediction。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.45822"
+      ],
+      "summary": "The application of large language models (LLMs) to network management requires additional fine-tuning because general-purpose models lack domain-specific knowledge. For this application, LLM-generated network configuration scripts must be error-free to ensure successful execution on real network equipment. However, the stochastic nature of LLMs, combined with the incompleteness of their training data, often leads to inconsistent responses containing invalid or non-executable commands. To improve the correctness of LLMs for network configuration tasks, we propose NetTune, a framework that enhances supervised fine-tuning (SFT) through a high-quality training corpus and an automated prompt-partitioning strategy. NetTune is designed for commercial network hardware and supports configuration categories, including IP addressing, routing, access control lists (ACLs), and virtual local area networks (VLANs). We construct a comprehensive training corpus of network configuration samples and fine-tune the Meta Llama-3.1-8B model. We evaluate NetTune under SFT and the proposed strategies using a strict pass/fail evaluation methodology based in the GNS3 network emulation environment, and Bayesian classification and conformal prediction to estimate configuration correctness of NetTune responses. Experimental results show that NetTune achieves configuration correctness of 95% and outperforms popular general-purpose LLMs. Furthermore, we demonstrate that the proposed framework can be effectively applied to other small LLMs.",
+      "tags": [
+        "conformal prediction"
+      ],
+      "title": "NetTune: Fine-Tuning Large Language Models for Autonomous Network Configuration",
+      "titleZh": "NetTune: Fine-Tuning Large Language Models for Autonomous Network Configuration",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-29T02:51:48Z"
+    },
+    {
+      "abstract": "Existing wireless semantic communication (SemCom) frameworks are largely reconstruction-oriented, often requiring full source representations for task execution at the receiver. This creates unnecessary overhead under stringent latency, power, and reliability constraints, and underutilizes AI-native receivers equipped with pre-trained foundation models (FMs) capable of inference from partial observations. We propose INFERCOM, an inference-centric SemCom framework that transmits the task-relevant residual information needed by an FM-assisted receiver. The transmitter encodes each source--prompt pair into a compact Semantic--Rationale--Confidence (SRC) payload that aligns with FM reasoning by exposing decision-critical semantic cues, prompt-specific rationale, and transmitter-side uncertainty. We show the FM prior enlarges the receiver's decoding class in a Wyner--Ziv-style sense, reducing the operational transmission rate required to reach a target task distortion. INFERCOM is formulated as a bilevel optimization problem: the upper level learns compact SRC representations for FM-driven inference, while the lower level optimizes coding rate, modulation, and transmit power under block-error-rate (BLER), latency, and power constraints. As an output-level reliability layer, we apply split conformal prediction to quantify inference uncertainty beyond physical-layer BLER. Experiments on visual question answering, vehicular perception, and industrial fault diagnosis demonstrate higher task utility per transmitted bit than conventional baselines while satisfying reliability requirements.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Long Tan Le",
+        "Phuong Tran",
+        "Tran Ngoc Thinh",
+        "Nguyen H. Tran"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-29",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.45920",
+      "paperUrl": "https://arxiv.org/abs/2612.45920",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45920",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括conformal prediction。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.45920"
+      ],
+      "summary": "Existing wireless semantic communication (SemCom) frameworks are largely reconstruction-oriented, often requiring full source representations for task execution at the receiver. This creates unnecessary overhead under stringent latency, power, and reliability constraints, and underutilizes AI-native receivers equipped with pre-trained foundation models (FMs) capable of inference from partial observations. We propose INFERCOM, an inference-centric SemCom framework that transmits the task-relevant residual information needed by an FM-assisted receiver. The transmitter encodes each source--prompt pair into a compact Semantic--Rationale--Confidence (SRC) payload that aligns with FM reasoning by exposing decision-critical semantic cues, prompt-specific rationale, and transmitter-side uncertainty. We show the FM prior enlarges the receiver's decoding class in a Wyner--Ziv-style sense, reducing the operational transmission rate required to reach a target task distortion. INFERCOM is formulated as a bilevel optimization problem: the upper level learns compact SRC representations for FM-driven inference, while the lower level optimizes coding rate, modulation, and transmit power under block-error-rate (BLER), latency, and power constraints. As an output-level reliability layer, we apply split conformal prediction to quantify inference uncertainty beyond physical-layer BLER. Experiments on visual question answering, vehicular perception, and industrial fault diagnosis demonstrate higher task utility per transmitted bit than conventional baselines while satisfying reliability requirements.",
+      "tags": [
+        "conformal prediction"
+      ],
+      "title": "Inference-Centric Semantic Communication for Foundation-Model-Assisted Wireless Inference",
+      "titleZh": "Inference-Centric Semantic Communication for Foundation-Model-Assisted Wireless Inference",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-29T04:36:09Z"
+    },
+    {
+      "abstract": "Hand detection and tracking in egocentric video are crucial for medical applications such as surgery and emergency care. However, challenges such as noisy labels, occlusions, and rapid hand movements can hinder model performance. This study proposes God-Hand, an efficient hand-tracking framework using a glove classifier, real-time object detection, and multi-object tracking. A uniform video downsampling method reduces computation, while a Box Trimmer handles noisy annotations. Our method ranked first in the hand-tracking task of the MICCAI Trauma THOMPSON Challenge 2025 (MOTA 0.5088 on the hidden test set) and consistently improves detection accuracy and tracking stability. For instance, applying the Box Trimmer increased mAP@50 by 4.3%, and glove use improved tracking performance, with MOTA rising from 0.715 to 0.869. Our approach provides an effective solution for hand tracking in medical settings. The code is available at https://github.com/dablro12/GodHand.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Dae Hyeon Choe",
+        "Eunji Lim",
+        "Woojin Lee",
+        "Taejoon Park"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-29",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.45971",
+      "paperUrl": "https://arxiv.org/abs/2612.45971",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45971",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为噪声与弱监督。匹配词包括noisy label。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.45971"
+      ],
+      "summary": "Hand detection and tracking in egocentric video are crucial for medical applications such as surgery and emergency care. However, challenges such as noisy labels, occlusions, and rapid hand movements can hinder model performance. This study proposes God-Hand, an efficient hand-tracking framework using a glove classifier, real-time object detection, and multi-object tracking. A uniform video downsampling method reduces computation, while a Box Trimmer handles noisy annotations. Our method ranked first in the hand-tracking task of the MICCAI Trauma THOMPSON Challenge 2025 (MOTA 0.5088 on the hidden test set) and consistently improves detection accuracy and tracking stability. For instance, applying the Box Trimmer increased mAP@50 by 4.3%, and glove use improved tracking performance, with MOTA rising from 0.715 to 0.869. Our approach provides an effective solution for hand tracking in medical settings. The code is available at https://github.com/dablro12/GodHand.",
+      "tags": [
+        "noisy label"
+      ],
+      "title": "God-Hand: An Egocentric Hand Tracking Framework for Inaccurate Bounding-Box Labels",
+      "titleZh": "God-Hand: An Egocentric Hand Tracking Framework for Inaccurate Bounding-Box Labels",
+      "topic": "noise",
+      "updatedAt": "2026-12-29T05:34:29Z"
+    },
+    {
+      "abstract": "In online data selection, estimating training utility from per-example gradients requires costly backward passes through large language models. We therefore examine representations already available from the forward pass. Examples with similar prediction losses can exhibit markedly different representation trajectories across layers. We investigate whether these trajectories can help determine which examples to train on next. We propose Label-Anchored Geodesic Discrepancy (LAGD), a forward-efficient framework for online data selection. To construct a reference, LAGD projects each layer's token states onto a low-rank Grassmannian subspace and defines a label-anchored target subspace; the geodesic from the initial state to this target yields a minimum-energy reference trajectory. For scoring, we compare the observed layer-wise trajectory against this reference, detrend the endpoint-induced shift, and decompose the discrepancy into endpoint mismatch and low-frequency interior deviation. We sum the two standardized components to obtain the selection score without computing model-parameter gradients. Our experimental results demonstrate that training on only the top $10\\%$ of data selected by LAGD can outperform full-data training while requiring substantially less selection time than gradient-based baselines. These results suggest that label-anchored trajectory discrepancies can serve as a useful signal for efficient data selection in instruction tuning.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-29T05:44:42Z",
+      "authors": [
+        "Jingwen Zhang",
+        "Lixin Zhan",
+        "Ke Qi",
+        "Xiaonan Lu",
+        "Zheng Wang",
+        "Yaping Wang",
+        "Kaixuan Zhang"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-29",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.45975",
+      "paperUrl": "https://arxiv.org/abs/2612.45975",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45975",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "LAGD 中低秩 Grassmann 子空间的具体构造方式及所用秩是多少？",
+      "relevance": "在相同标注预算（选取前10%样本）下，将 LAGD 与基于梯度的选样方法进行对比，评估其在指令微调任务上的性能提升。",
+      "score": 7.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.45975"
+      ],
+      "summary": "该工作针对指令微调的在线数据选样，提出无需梯度的前向高效框架 LAGD。作者在每层投射到低秩子空间，构造标签锚定目标并以最小能量测地线作为参考轨迹；通过比较实际轨迹与参考轨迹的端点偏差和内部偏差，得到标准化选择分数。实验表明，仅使用 LAGD 选出的前 10% 样本即可超越全量训练，且选样时间显著低于梯度基线。",
+      "tags": [
+        "数据选择",
+        "前向表示",
+        "标签锚定",
+        "大语言模型",
+        "指令微调"
+      ],
+      "title": "Train on the Detour: Forward-Efficient Data Selection from Label-Anchored Flows",
+      "titleZh": "基于标签锚定流的前向高效数据选择（LAGD）",
+      "topic": "foundation",
+      "updatedAt": "2026-12-29T05:44:42Z"
+    },
+    {
+      "abstract": "Fine-tuning tabular foundation models typically optimizes performance in a single representation of a downstream table, even though feature scales, category codes, class-label IDs, and target units can be arbitrary coordinates of the same prediction task. We propose OrbitTune, an input-output task-orbit objective that fine-tunes models across equivalent task views. OrbitTune consistently reparameterizes query features, context features, context labels, and query targets, and evaluates predictions after decoding to the original output coordinates. This preserves the semantic supervision while encouraging consistent predictions across task representations. We establish fixed-task semantic preservation and characterize Bayes equivariance under a task-orbit symmetric prior. On controlled structural causal model classification tasks, standard fine-tuning exhibits confidence saturation and loss concentration, whereas OrbitTune changes sample-level training dynamics and improves negative log-likelihood and calibration error. Ablations of query removal and task-view replacement over entire updates support the usefulness of samples that become more variable under OrbitTune. On TabZilla, OrbitTune improves mean accuracy, AUC, and macro-F1 over full-parameter fine-tuning and the evaluated augmentation baselines for both LimiX-16M and TabPFN-2.5. On TabArena, its two backbone variants attain the highest classification Elo point estimates among the compared methods. These results support task-level input-output reparameterization as a practical strategy for adapting tabular foundation models.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Jiansheng Li",
+        "Xingxuan Zhang",
+        "Peng cui"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-29",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.46040",
+      "paperUrl": "https://arxiv.org/abs/2612.46040",
+      "pdfUrl": "https://arxiv.org/pdf/2612.46040",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括calibration。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.46040"
+      ],
+      "summary": "Fine-tuning tabular foundation models typically optimizes performance in a single representation of a downstream table, even though feature scales, category codes, class-label IDs, and target units can be arbitrary coordinates of the same prediction task. We propose OrbitTune, an input-output task-orbit objective that fine-tunes models across equivalent task views. OrbitTune consistently reparameterizes query features, context features, context labels, and query targets, and evaluates predictions after decoding to the original output coordinates. This preserves the semantic supervision while encouraging consistent predictions across task representations. We establish fixed-task semantic preservation and characterize Bayes equivariance under a task-orbit symmetric prior. On controlled structural causal model classification tasks, standard fine-tuning exhibits confidence saturation and loss concentration, whereas OrbitTune changes sample-level training dynamics and improves negative log-likelihood and calibration error. Ablations of query removal and task-view replacement over entire updates support the usefulness of samples that become more variable under OrbitTune. On TabZilla, OrbitTune improves mean accuracy, AUC, and macro-F1 over full-parameter fine-tuning and the evaluated augmentation baselines for both LimiX-16M and TabPFN-2.5. On TabArena, its two backbone variants attain the highest classification Elo point estimates among the compared methods. These results support task-level input-output reparameterization as a practical strategy for adapting tabular foundation models.",
+      "tags": [
+        "calibration"
+      ],
+      "title": "OrbitTune: Input-Output Task-Orbit Symmetrization for Reliable Fine-Tuning of Tabular Foundation Models",
+      "titleZh": "OrbitTune: Input-Output Task-Orbit Symmetrization for Reliable Fine-Tuning of Tabular Foundation Models",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-29T06:40:11Z"
+    },
+    {
+      "abstract": "Electromagnetics asks undergraduates to reason about three-dimensional, time-varying vector fields that they cannot see. Interactive visualization and active learning are known to help, and a flipped classroom makes room for both, but the videos and readings that students often study before class cannot be manipulated and give no feedback. We address this gap with the HTML page as the unit of study: one file that opens in a browser and holds the theory, typeset equations, live simulations, worked examples, and a self-assessment quiz that explains every answer. Following this idea, we built an open portal of 45 interactive HTML modules aligned with a widely adopted textbook and used it to run an electromagnetics course as a flipped classroom, with the same pages serving self-study, class demonstration, and revision. In a quasi-experimental comparison with an earlier cohort taught by traditional lectures, midterm and final examination results showed no detectable difference (mean difference 0.8 points on a 100-point scale, 95% confidence interval -7.7 to 9.1). With cohorts this small, a moderate effect in either direction remains possible. The work shows how HTML lets an instructor give students a single place to see a field, change it, and test their understanding of it, at their own pace and without licences or installation. The modules are freely available at https://xdao85.github.io/EM/en/index.html.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Xuan-Quy Dao",
+        "Ngoc-Bich Le"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-29",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.46487",
+      "paperUrl": "https://arxiv.org/abs/2612.46487",
+      "pdfUrl": "https://arxiv.org/pdf/2612.46487",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为主动学习。匹配词包括active learning。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.46487"
+      ],
+      "summary": "Electromagnetics asks undergraduates to reason about three-dimensional, time-varying vector fields that they cannot see. Interactive visualization and active learning are known to help, and a flipped classroom makes room for both, but the videos and readings that students often study before class cannot be manipulated and give no feedback. We address this gap with the HTML page as the unit of study: one file that opens in a browser and holds the theory, typeset equations, live simulations, worked examples, and a self-assessment quiz that explains every answer. Following this idea, we built an open portal of 45 interactive HTML modules aligned with a widely adopted textbook and used it to run an electromagnetics course as a flipped classroom, with the same pages serving self-study, class demonstration, and revision. In a quasi-experimental comparison with an earlier cohort taught by traditional lectures, midterm and final examination results showed no detectable difference (mean difference 0.8 points on a 100-point scale, 95% confidence interval -7.7 to 9.1). With cohorts this small, a moderate effect in either direction remains possible. The work shows how HTML lets an instructor give students a single place to see a field, change it, and test their understanding of it, at their own pace and without licences or installation. The modules are freely available at https://xdao85.github.io/EM/en/index.html.",
+      "tags": [
+        "active learning"
+      ],
+      "title": "Seeing the Fields: Interactive HTML Modules for Self-Study and a Flipped Electromagnetics Course",
+      "titleZh": "Seeing the Fields: Interactive HTML Modules for Self-Study and a Flipped Electromagnetics Course",
+      "topic": "active",
+      "updatedAt": "2026-12-29T12:16:55Z"
+    },
+    {
+      "abstract": "Researchers increasingly use large language models (LLMs) to code text. However, validating the resulting data remains expensive and reintroduces the bottleneck of human attention. One solution to this scaling problem is to look for validation signals that do not require human annotation, such as consistency across coding runs and models. We test how informative these signals are in corpora that span medicine, law, and social sciences. We find that differences across documents and corpora account for considerably more variation in coding accuracy than differences across the five models we test. The corpora differ in features such as document length, technical vocabulary, and the judgment required to apply the coding scheme. How consistently a model extracts a label helps researchers identify labels that merit review. However, consistency is much less informative about the accuracy of a new dataset. We demonstrate the implications of LLM coding variability on a corpus of records of public investment in critical materials. By varying models and rules for evaluating consistency and stability, we produce 114 versions of a potential critical materials investment dataset. The resulting datasets differ in the estimated distribution of activities across the critical materials value chain and in the uncertainty around those estimates.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Margaret J. Foster"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-29",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.46497",
+      "paperUrl": "https://arxiv.org/abs/2612.46497",
+      "pdfUrl": "https://arxiv.org/pdf/2612.46497",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.46497"
+      ],
+      "summary": "Researchers increasingly use large language models (LLMs) to code text. However, validating the resulting data remains expensive and reintroduces the bottleneck of human attention. One solution to this scaling problem is to look for validation signals that do not require human annotation, such as consistency across coding runs and models. We test how informative these signals are in corpora that span medicine, law, and social sciences. We find that differences across documents and corpora account for considerably more variation in coding accuracy than differences across the five models we test. The corpora differ in features such as document length, technical vocabulary, and the judgment required to apply the coding scheme. How consistently a model extracts a label helps researchers identify labels that merit review. However, consistency is much less informative about the accuracy of a new dataset. We demonstrate the implications of LLM coding variability on a corpus of records of public investment in critical materials. By varying models and rules for evaluating consistency and stability, we produce 114 versions of a potential critical materials investment dataset. The resulting datasets differ in the estimated distribution of activities across the critical materials value chain and in the uncertainty around those estimates.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Large Language Measurement: Stability and Validity in LLM-Assisted Text Coding",
+      "titleZh": "Large Language Measurement: Stability and Validity in LLM-Assisted Text Coding",
+      "topic": "foundation",
+      "updatedAt": "2026-12-29T12:28:23Z"
+    },
+    {
+      "abstract": "Large language model (LLM) agents need accurate value estimates for effective and sample-efficient reinforcement learning (RL) on long-horizon tasks. Proximal Policy Optimization (PPO) relies on a critic to estimate expected returns and guide policy updates. With only a terminal reward, the critic must assess progress across interdependent decisions, yet interaction histories alone may not reveal how tasks are evaluated. Many training environments encode evaluation criteria in grading rubrics, functional tests, and verification scripts used to compute terminal rewards. Reference answers can improve policy learning when used as privileged critic inputs, but the benefits of evaluation criteria are less clear. We systematically investigate whether giving critics these criteria improves policy performance and sample efficiency. Across Work General, Code, and Terminal, Privileged PPO simply adds each task's existing evaluation criteria to the critic's input. The actor sees only its interaction history, and no additional annotations, rollouts, or inference costs are required. Privileged PPO outperforms Standard PPO by 0.76-3.37 points across five benchmarks and reaches the same training reward targets with 10.4%-18.7% fewer rollouts. The privileged critic more accurately ranks trajectories from the same task by final reward. Controlled replay shows that shifts in each trajectory's mean advantage explain most of the change in raw advantages. Zero-reward trajectories also account for a larger share of the batch gradient projection. These findings suggest that privileged critics may improve policy learning by placing greater relative weight on negative feedback from failed attempts, discouraging ineffective behaviors. Our results highlight the potential of existing evaluation criteria as a readily available source of privileged information for long-horizon agent RL.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Xintong Zhang",
+        "Yingqi Peng",
+        "Zicheng Liu",
+        "Wenhui Chen",
+        "Shuyi Ouyang",
+        "Zijian Zou",
+        "Guannan Zhang",
+        "Yuwei Wu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-29",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": true,
+      "id": "arxiv-2612.46772",
+      "paperUrl": "https://arxiv.org/abs/2612.46772",
+      "pdfUrl": "https://arxiv.org/pdf/2612.46772",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.46772"
+      ],
+      "summary": "Large language model (LLM) agents need accurate value estimates for effective and sample-efficient reinforcement learning (RL) on long-horizon tasks. Proximal Policy Optimization (PPO) relies on a critic to estimate expected returns and guide policy updates. With only a terminal reward, the critic must assess progress across interdependent decisions, yet interaction histories alone may not reveal how tasks are evaluated. Many training environments encode evaluation criteria in grading rubrics, functional tests, and verification scripts used to compute terminal rewards. Reference answers can improve policy learning when used as privileged critic inputs, but the benefits of evaluation criteria are less clear. We systematically investigate whether giving critics these criteria improves policy performance and sample efficiency. Across Work General, Code, and Terminal, Privileged PPO simply adds each task's existing evaluation criteria to the critic's input. The actor sees only its interaction history, and no additional annotations, rollouts, or inference costs are required. Privileged PPO outperforms Standard PPO by 0.76-3.37 points across five benchmarks and reaches the same training reward targets with 10.4%-18.7% fewer rollouts. The privileged critic more accurately ranks trajectories from the same task by final reward. Controlled replay shows that shifts in each trajectory's mean advantage explain most of the change in raw advantages. Zero-reward trajectories also account for a larger share of the batch gradient projection. These findings suggest that privileged critics may improve policy learning by placing greater relative weight on negative feedback from failed attempts, discouraging ineffective behaviors. Our results highlight the potential of existing evaluation criteria as a readily available source of privileged information for long-horizon agent RL.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "A Deep Dive into Privileged Critics for Agentic RL",
+      "titleZh": "A Deep Dive into Privileged Critics for Agentic RL",
+      "topic": "foundation",
+      "updatedAt": "2026-12-29T15:11:17Z"
+    },
+    {
+      "abstract": "Monitoring models are trained on some patients or machines and deployed on others. A detector should generalize to unseen subjects while still flagging classes that were absent from training. This paper evaluates whether representations from time-series foundation models support both requirements. A paired 2x2 protocol crosses subject shift (an unseen patient, person or machine) with class shift (an unknown class) for the same trained classifier, on six public datasets of electrocardiograms, human activity and bearing vibration. With a nearest-neighbor score and a threshold calibrated on seen subjects at a nominal false-alarm rate of 5%, frozen MantisV2 embeddings yield false-alarm rates on unseen subjects of 38% on one electrocardiogram dataset and up to 92% on bearings, but the effect is small on a second electrocardiogram dataset. Calibrating on held-out subjects lowers the mean false-alarm rates to between 3% and 9%, but no method then detects more than 26% of unknown-class samples on average. Compared with randomly initialized counterparts, pretraining leads to a significantly larger rise in false alarms in 8 of 18 comparisons and a significantly smaller one in none. Subtracting a short normal reference recording of each subject from its features yields no significant gain in the area under the ROC curve (AUROC) in any of 16 cases. Adding it to the training neighbors significantly improves AUROC in 7 of 16 cases, but not detection at the calibrated threshold. Detectors of unknown classes should therefore be evaluated on unseen subjects, with false-alarm and detection rates reported together.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Diyari Mohammed Salih"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-29",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.46883",
+      "paperUrl": "https://arxiv.org/abs/2612.46883",
+      "pdfUrl": "https://arxiv.org/pdf/2612.46883",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为开放世界。匹配词包括unknown class。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.46883"
+      ],
+      "summary": "Monitoring models are trained on some patients or machines and deployed on others. A detector should generalize to unseen subjects while still flagging classes that were absent from training. This paper evaluates whether representations from time-series foundation models support both requirements. A paired 2x2 protocol crosses subject shift (an unseen patient, person or machine) with class shift (an unknown class) for the same trained classifier, on six public datasets of electrocardiograms, human activity and bearing vibration. With a nearest-neighbor score and a threshold calibrated on seen subjects at a nominal false-alarm rate of 5%, frozen MantisV2 embeddings yield false-alarm rates on unseen subjects of 38% on one electrocardiogram dataset and up to 92% on bearings, but the effect is small on a second electrocardiogram dataset. Calibrating on held-out subjects lowers the mean false-alarm rates to between 3% and 9%, but no method then detects more than 26% of unknown-class samples on average. Compared with randomly initialized counterparts, pretraining leads to a significantly larger rise in false alarms in 8 of 18 comparisons and a significantly smaller one in none. Subtracting a short normal reference recording of each subject from its features yields no significant gain in the area under the ROC curve (AUROC) in any of 16 cases. Adding it to the training neighbors significantly improves AUROC in 7 of 16 cases, but not detection at the calibrated threshold. Detectors of unknown classes should therefore be evaluated on unseen subjects, with false-alarm and detection rates reported together.",
+      "tags": [
+        "unknown class"
+      ],
+      "title": "A Paired Evaluation of Time-Series Foundation Models Under Subject and Class Shift",
+      "titleZh": "A Paired Evaluation of Time-Series Foundation Models Under Subject and Class Shift",
+      "topic": "openworld",
+      "updatedAt": "2026-12-29T16:20:06Z"
+    },
+    {
+      "abstract": "For a finite training set, the exact field of conditional flow matching, which networks approximate, memorises: its deterministic flow returns training examples almost surely. Which modifications of this field, by label noise, classifier-free guidance or compositional generation, move its endpoints off the training set? If every combined field gives all training examples positive weight, as under Gaussian label noise, then fixed positive mixtures and fixed affine combinations of two fields, guidance included, only change how often each example is returned; if a trained sampler copies less under them, the endpoint law of the exact flow does not account for it. Leaving the training set at constant coefficients then takes three or more fields, some subtracted. The conjunction of two conditions averages their fields and subtracts the unconditional one. If they favour one example each with log-odds $2B$, and no third example is as near to the midpoint of the two, it ends at this midpoint, a blend, with positive probability exactly when the guidance weight exceeds $1/\\sinh^2B$. Without label noise, two classes that share no example can blend at every nonnegative weight; for guidance at one class this is open. Our standard velocity networks trained in at most two dimensions with label noise do not reproduce the threshold, and whether deployed compositional samplers reach blends is open.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Khoi Tran",
+        "Minh-Khang Tran",
+        "Minh-Hieu Duong"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-29",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.47173",
+      "paperUrl": "https://arxiv.org/abs/2612.47173",
+      "pdfUrl": "https://arxiv.org/pdf/2612.47173",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为噪声与弱监督。匹配词包括label noise。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.47173"
+      ],
+      "summary": "For a finite training set, the exact field of conditional flow matching, which networks approximate, memorises: its deterministic flow returns training examples almost surely. Which modifications of this field, by label noise, classifier-free guidance or compositional generation, move its endpoints off the training set? If every combined field gives all training examples positive weight, as under Gaussian label noise, then fixed positive mixtures and fixed affine combinations of two fields, guidance included, only change how often each example is returned; if a trained sampler copies less under them, the endpoint law of the exact flow does not account for it. Leaving the training set at constant coefficients then takes three or more fields, some subtracted. The conjunction of two conditions averages their fields and subtracts the unconditional one. If they favour one example each with log-odds $2B$, and no third example is as near to the midpoint of the two, it ends at this midpoint, a blend, with positive probability exactly when the guidance weight exceeds $1/\\sinh^2B$. Without label noise, two classes that share no example can blend at every nonnegative weight; for guidance at one class this is open. Our standard velocity networks trained in at most two dimensions with label noise do not reproduce the threshold, and whether deployed compositional samplers reach blends is open.",
+      "tags": [
+        "label noise"
+      ],
+      "title": "Which Interventions Leave the Training Set? Guidance and Composition in Exact Conditional Flow Matching",
+      "titleZh": "Which Interventions Leave the Training Set? Guidance and Composition in Exact Conditional Flow Matching",
+      "topic": "noise",
+      "updatedAt": "2026-12-29T18:54:34Z"
+    },
     {
       "abstract": "Scaling bimanual robotic manipulation requires large-scale action trajectories, yet collecting such data is costly. Existing simulation pipelines rely on labor-intensive asset annotation lacking manipulation semantics, while LLM-generated task programs frequently fail during physical execution, incurring substantial iterative simulation-debugging overhead. To address these issues, we present SimFoundry, a closed-loop simulation generation framework that integrates automated manipulation-semantic asset construction with embodied program validation. Starting from RGB observations, SimFoundry reconstructs simulation-ready 3D assets and predicts manipulation semantics, including contact regions and functional, approach, and lateral axes to provide structured geometric context for program synthesis. A Generator-Reviewer-Executor loop then iteratively refines a single program through pre-execution static review and simulator-grounded failure diagnosis, generating validated trajectories under environment variation and robot-aware grasp adaptation. Experiments show that our method improves program reliability, cross-embodiment execution success, and refinement efficiency across 52 bimanual tasks and five embodiments, while effectively facilitating real-robot policy learning.",
       "analysisStatus": "metadata-only",
@@ -609,6 +990,262 @@
       "updatedAt": "2026-12-28T16:42:19Z"
     },
     {
+      "abstract": "Achieving Norway's 20 Mt CO2/year offshore storage target by 2035 demands tools for navigating the high-dimensional, non-convex parameter spaces of saline aquifer storage under geological uncertainty. Gradient-based methods become intractable at scale; in the benchmark reported here they need about 1,840 compute hours. This paper presents RACO-DAM, a three-tier hybrid framework coupling: (i) a biased Random Walk (RW) with a Gaussian Process Regression (GPR) proxy for geological scenario sampling; (ii) Ant Colony Optimisation (ACO) for combinatorial well placement; and (iii) Discouraged Arrival Markov (DAM) scheduling for injection rate control. Building on surrogate-based CO2 storage optimisation in Norwegian saline aquifers by Amiri et al. (2024), RACO-DAM replaces their DNN surrogate with a GPR proxy, adds structured stochastic uncertainty sampling and pheromone-guided well placement with regulatory audit provenance, and introduces, to the author's knowledge, the first application of DAM injection scheduling in a CO2 storage context. On a synthetic Johansen Formation analogue, RACO-DAM achieves 37.6 Mt CO2 storage at 41.8 EUR/t levelised cost of storage (LCOS) in 48 compute hours, outperforming manual engineering, gradient-based and genetic algorithm baselines on all four benchmarked metrics. Results are benchmarking indicators, not field-development forecasts.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "John O. \"Femi\" Abe"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-28",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.45243",
+      "paperUrl": "https://arxiv.org/abs/2612.45243",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45243",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为主动学习。匹配词包括uncertainty sampling。",
+      "score": 4.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.45243"
+      ],
+      "summary": "Achieving Norway's 20 Mt CO2/year offshore storage target by 2035 demands tools for navigating the high-dimensional, non-convex parameter spaces of saline aquifer storage under geological uncertainty. Gradient-based methods become intractable at scale; in the benchmark reported here they need about 1,840 compute hours. This paper presents RACO-DAM, a three-tier hybrid framework coupling: (i) a biased Random Walk (RW) with a Gaussian Process Regression (GPR) proxy for geological scenario sampling; (ii) Ant Colony Optimisation (ACO) for combinatorial well placement; and (iii) Discouraged Arrival Markov (DAM) scheduling for injection rate control. Building on surrogate-based CO2 storage optimisation in Norwegian saline aquifers by Amiri et al. (2024), RACO-DAM replaces their DNN surrogate with a GPR proxy, adds structured stochastic uncertainty sampling and pheromone-guided well placement with regulatory audit provenance, and introduces, to the author's knowledge, the first application of DAM injection scheduling in a CO2 storage context. On a synthetic Johansen Formation analogue, RACO-DAM achieves 37.6 Mt CO2 storage at 41.8 EUR/t levelised cost of storage (LCOS) in 48 compute hours, outperforming manual engineering, gradient-based and genetic algorithm baselines on all four benchmarked metrics. Results are benchmarking indicators, not field-development forecasts.",
+      "tags": [
+        "uncertainty sampling"
+      ],
+      "title": "RACO-DAM: Hybrid Stochastic-Metaheuristic CO2 Well Placement and Injection Optimisation, Johansen Formation",
+      "titleZh": "RACO-DAM: Hybrid Stochastic-Metaheuristic CO2 Well Placement and Injection Optimisation, Johansen Formation",
+      "topic": "active",
+      "updatedAt": "2026-12-28T17:48:35Z"
+    },
+    {
+      "abstract": "Long-context modeling is a core capability of large language models. Continued pretraining on long-context data is a standard approach for extending model context windows. Effective long-context extension requires data with strong long-range dependencies, but simply increasing the length of training sequences does not reliably improve long-context capabilities. In this work, we introduce the Frequency-band Selection Gain (FSG), a distance-resolved measure that quantifies how individual RoPE frequency bands contribute to distinguishing attended keys from other keys at the same relative distance. Across multiple LLMs, we find that low-frequency bands consistently exhibit dominant FSG at long distances, and that the boundary separating the active low-frequency and high-frequency regions can be approximately predicted from the RoPE configuration and the distance scale. Based on this observation, we propose RoPE-Filter, which exploits this frequency-dependent long-range behavior for long-context data selection. Specifically, RoPE-Filter weakens the low-frequency contributions to attention logits only in long-range interactions and uses the resulting prediction damage relative to the original model to identify documents with stronger long-range dependencies. Experiments across widely used long-context benchmarks show that models trained on data selected by RoPE-Filter achieve better performance than those trained on data selected by existing open-source methods.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-28T18:43:22Z",
+      "authors": [
+        "Suyu Zhang",
+        "Pengtao Ma",
+        "Jinlin Yu",
+        "Junhao Feng",
+        "Yakun Hu",
+        "Wanru Zhang",
+        "Runlong Li",
+        "Yi Liu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-28",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": true,
+      "id": "arxiv-2612.45342",
+      "paperUrl": "https://arxiv.org/abs/2612.45342",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45342",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实作者如何从 RoPE 参数和距离尺度推导低频‑高频分界的具体公式及其适用假设。",
+      "relevance": "在标注预算有限的长上下文预训练场景，可对比 RoPE-Filter 与传统随机或基于序列长度的筛选方法，评估其对模型长程推理能力的提升。",
+      "score": 7.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.45342"
+      ],
+      "summary": "该工作指出，仅延长训练序列长度并不能可靠提升大语言模型的长上下文能力，关键在于数据中是否包含强长程依赖。作者提出频段选择增益（FSG）指标，量化不同 RoPE 频率带在相同相对距离上区分注意键的贡献，发现低频带在远距离上始终占主导，并可依据 RoPE 配置和距离尺度近似预测低‑高频分界。基于此，RoPE-Filter 在长程交互中削弱低频对注意 logits 的贡献，以预测损伤衡量文档长程依赖强度，并据此筛选训练数据。实验在多项长上下文基准上表明，使用 RoPE-Filter 选取的数据进行继续预训练的模型，性能优于使用现有开源数据选择方法的模型。",
+      "tags": [
+        "长上下文",
+        "RoPE",
+        "数据选择",
+        "频域分析",
+        "预训练"
+      ],
+      "title": "RoPE-Filter: Identifying Long-Range Dependencies for Long-Context Data Selection",
+      "titleZh": "RoPE-Filter：长程依赖识别用于长上下文数据选择",
+      "topic": "foundation",
+      "updatedAt": "2026-12-28T18:43:22Z"
+    },
+    {
+      "abstract": "We study two aspects of predicting mid-price direction from limit order book (LOB) events: input representation and temporal modeling. We evaluate discrimination, discrimination by confidence, calibration, and inference latency on 94 days of LOBSTER data for AAPL, TSLA, and NVDA. To isolate the representation, we fix an LSTM and a Transformer classifier and vary only the input. We introduce RISTO (Relative Invariant Structured Tokenization for Order Books), a factored tokenizer that combines discrete embeddings with continuous residuals, and compare it with a LOBERT-style joint-vocabulary encoding and a DeepLOB-style raw order book tensor. To isolate memory, we fix RISTO and compare eight models, from stateless attention and recurrence to cross-window stateful recurrence, attention-based retrieval, and four test-time-training neural memories. RISTO is the best calibrated representation under both models. It outperforms the raw book, and on the LSTM, it retains an advantage when the raw book is given the same event fields. Against the LOBERT-style encoding, it is level at low confidence, more discriminative from confidence 0.6 upward, and lower in expected calibration error (ECE). Carrying a recurrent state through the trading day makes an LSTM more discriminative in every asset and horizon and better calibrated on aggregate, within 1% of the stateless LSTM's latency. The test-time-training models are 7-25x slower, have higher ECE than every baseline, and trail the stateful LSTM by 0.046-0.072 macro-F1. At short event-time horizons, the compact intraday state outperforms both stateless models and test-time training; whether test-time adaptation shows improvement at wall-clock horizons remains open.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Jeremias Shadbolt",
+        "Henri Hansen",
+        "Juho Kanniainen"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-28",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.45357",
+      "paperUrl": "https://arxiv.org/abs/2612.45357",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45357",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括calibration。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.45357"
+      ],
+      "summary": "We study two aspects of predicting mid-price direction from limit order book (LOB) events: input representation and temporal modeling. We evaluate discrimination, discrimination by confidence, calibration, and inference latency on 94 days of LOBSTER data for AAPL, TSLA, and NVDA. To isolate the representation, we fix an LSTM and a Transformer classifier and vary only the input. We introduce RISTO (Relative Invariant Structured Tokenization for Order Books), a factored tokenizer that combines discrete embeddings with continuous residuals, and compare it with a LOBERT-style joint-vocabulary encoding and a DeepLOB-style raw order book tensor. To isolate memory, we fix RISTO and compare eight models, from stateless attention and recurrence to cross-window stateful recurrence, attention-based retrieval, and four test-time-training neural memories. RISTO is the best calibrated representation under both models. It outperforms the raw book, and on the LSTM, it retains an advantage when the raw book is given the same event fields. Against the LOBERT-style encoding, it is level at low confidence, more discriminative from confidence 0.6 upward, and lower in expected calibration error (ECE). Carrying a recurrent state through the trading day makes an LSTM more discriminative in every asset and horizon and better calibrated on aggregate, within 1% of the stateless LSTM's latency. The test-time-training models are 7-25x slower, have higher ECE than every baseline, and trail the stateful LSTM by 0.046-0.072 macro-F1. At short event-time horizons, the compact intraday state outperforms both stateless models and test-time training; whether test-time adaptation shows improvement at wall-clock horizons remains open.",
+      "tags": [
+        "calibration"
+      ],
+      "title": "RISTO and Intraday Context: Factored Order Book Tokenization and Session Memory for Predicting Limit Order Book Mid-Price Direction",
+      "titleZh": "RISTO and Intraday Context: Factored Order Book Tokenization and Session Memory for Predicting Limit Order Book Mid-Price Direction",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-28T18:49:10Z"
+    },
+    {
+      "abstract": "Surgical scene graphs pair categorical semantics with continuous spatial layout, yet the distribution over scenes has not been modeled, so no prior exists to sample, complete, or query. We introduce SurgFlow, a hybrid flow matching framework that natively generates semantics and geometry. Node and edge labels evolve under continuous-time Markov chains, bounding boxes follow optimal-transport paths from noise, and a joint graph transformer captures their dependencies. Giving each modality its own noising time replaces the probability path with a probability surface over the unit square. We prove that the resulting sampler transports noise to data along any monotone clock across this surface, so conditioning and scoring reduce to inference-time clock choices. This yields exact population-level conditional samplers in both directions and, via a masked source, a scene-graph pseudo-likelihood. On Endoscapes-SG201, SurgFlow attains the best value on nine of eleven generation metrics (second on the other two), and the learned prior supplies synthetic graphs that improve relation prediction, separates corrupted from valid-but-unseen scenes, and ranks vision--language model predictions without reference annotations.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Pietro Palombini",
+        "Azade Farshad",
+        "Nassir Navab",
+        "Yousef Yeganeh"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-28",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.45441",
+      "paperUrl": "https://arxiv.org/abs/2612.45441",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45441",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.45441"
+      ],
+      "summary": "Surgical scene graphs pair categorical semantics with continuous spatial layout, yet the distribution over scenes has not been modeled, so no prior exists to sample, complete, or query. We introduce SurgFlow, a hybrid flow matching framework that natively generates semantics and geometry. Node and edge labels evolve under continuous-time Markov chains, bounding boxes follow optimal-transport paths from noise, and a joint graph transformer captures their dependencies. Giving each modality its own noising time replaces the probability path with a probability surface over the unit square. We prove that the resulting sampler transports noise to data along any monotone clock across this surface, so conditioning and scoring reduce to inference-time clock choices. This yields exact population-level conditional samplers in both directions and, via a masked source, a scene-graph pseudo-likelihood. On Endoscapes-SG201, SurgFlow attains the best value on nine of eleven generation metrics (second on the other two), and the learned prior supplies synthetic graphs that improve relation prediction, separates corrupted from valid-but-unseen scenes, and ranks vision--language model predictions without reference annotations.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "SurgFlow: Discrete-Continuous Flow Matching for Plausible Surgical Scene Graphs",
+      "titleZh": "SurgFlow: Discrete-Continuous Flow Matching for Plausible Surgical Scene Graphs",
+      "topic": "foundation",
+      "updatedAt": "2026-12-28T19:02:42Z"
+    },
+    {
+      "abstract": "Reliable LLM judges are potential building blocks for the audit and update-release layers of evolving enterprise agents. We study whether these judges can distinguish successful outcomes from compliance with standard operating procedures (SOPs). One judge serves many agents across business domains, so the SOP is the only business knowledge it has. A run therefore counts as a success only if it followed the SOP. Yet judges are usually validated by how often they agree with benchmark labels, and for procedure benchmarks those labels check only the end state or the final output. In order to close this gap, in this paper we make three contributions. First, we introduce a family of SOP-grounded judges that combine the full SOP with light guidance, a domain-independent seven-rule rubric, and worked examples. Second, we build human-annotated labels for every test run of four public benchmarks, and show that the benchmark label disagrees with them on 23% of our sampled runs. Judges tuned on benchmark labels therefore look best against those labels (81%) but fall to 76% against the human-annotated labels. Third, we map which judge design works for which kind of SOP. For policy SOPs, the SOP with light guidance is enough (90% on $τ^2$-bench), and a generic rubric adds little. For decision-procedure SOPs, neither the SOP alone (71%) nor a rubric (68%) suffices. The judge needs worked examples (84%), and when the same examples carry checked instead of benchmark labels, accuracy rises from 87% to 89%. Planted defects confirm that the rubric makes judges stricter. Disagreements with benchmark labels should be reviewed, not counted as judge errors.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-28T20:07:18Z",
+      "authors": [
+        "Ankur Tomar"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-28",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.45506",
+      "paperUrl": "https://arxiv.org/abs/2612.45506",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45506",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "作者如何确保人工标注的可靠性？标注流程、标注者数量及一致性指标是什么？",
+      "relevance": "在标签复核实验中，可将同一运行的基准标签与人工标注对照，比较评审者在两种标签下的准确率差异，以验证标签质量对评审表现的影响。",
+      "score": 6.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.45506"
+      ],
+      "summary": "该研究指出，仅凭基准标签评估LLM评审者无法真实衡量其对SOP合规性的判断，提出结合完整SOP、轻指导、通用七规则评分和示例的SOP‑grounded评审框架。人工标注四个公开基准的每次运行发现基准标签与人工标注冲突率为23%；在基准标签上调优的评审者准确率81%，在人工标注上降至76%。实验表明，政策类SOP仅需SOP+轻指导即可达90%准确率；决策程序类SOP需加入示例，准确率提升至84%，使用检查标签进一步至89%。",
+      "tags": [
+        "LLM评审",
+        "SOP合规",
+        "标签质量",
+        "基准评估",
+        "示例驱动"
+      ],
+      "title": "The Label Is Not the Truth: Rethinking How We Evaluate LLM Judges for Enterprise Agents",
+      "titleZh": "标签非真相：基于SOP的LLM评审者评估再思考",
+      "topic": "foundation",
+      "updatedAt": "2026-12-28T20:07:18Z"
+    },
+    {
+      "abstract": "Videos contain not only entities and audible events, but also relationships that give them meaning. A summary may identify a musician, a guitar, and applause without saying whether the guitar is audible or the audience is responding to the performance. We introduce the Audio-Visual Scene Graph (AVSG) benchmark, which asks omni-modal models to summarize a clip as an audio-visual scene graph, with visible entities and sounds as nodes and visual-visual, visual-audio, and audio-audio relations as typed edges. Such graphs can be compared, queried, and scored directly, with potential applications in relational retrieval and structured summarization. AVSG contains 1,024 clips from 455 source videos with human-corrected graphs, assesses reference quality through a blinded edge audit, and scores predictions deterministically without an LLM judge. Across twelve model configurations, relation scores consistently trail node recognition, and rankings shift across relation families. Removing audio drops Gemini-3.1-Pro's audio-audio $F_1$ from 0.762 to 0.459, while LoRA fine-tuning raises Qwen2.5-Omni's overall $F_1$ from 0.406 to 0.638 on held-out clips. Whether fine-tuning increases the performance gain from audio for audio-audio relations remains inconclusive. AVSG makes audio-visual relational understanding a measurable target, separating what models recognize from how they connect sight and sound. We release the annotations, saved predictions, and evaluation code on GitHub.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Yuanqing Wang",
+        "Shijian Deng",
+        "Baris Coskunuzer",
+        "Yapeng Tian"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-28",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.45514",
+      "paperUrl": "https://arxiv.org/abs/2612.45514",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45514",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括llm judge、annotation。",
+      "score": 3.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.45514"
+      ],
+      "summary": "Videos contain not only entities and audible events, but also relationships that give them meaning. A summary may identify a musician, a guitar, and applause without saying whether the guitar is audible or the audience is responding to the performance. We introduce the Audio-Visual Scene Graph (AVSG) benchmark, which asks omni-modal models to summarize a clip as an audio-visual scene graph, with visible entities and sounds as nodes and visual-visual, visual-audio, and audio-audio relations as typed edges. Such graphs can be compared, queried, and scored directly, with potential applications in relational retrieval and structured summarization. AVSG contains 1,024 clips from 455 source videos with human-corrected graphs, assesses reference quality through a blinded edge audit, and scores predictions deterministically without an LLM judge. Across twelve model configurations, relation scores consistently trail node recognition, and rankings shift across relation families. Removing audio drops Gemini-3.1-Pro's audio-audio $F_1$ from 0.762 to 0.459, while LoRA fine-tuning raises Qwen2.5-Omni's overall $F_1$ from 0.406 to 0.638 on held-out clips. Whether fine-tuning increases the performance gain from audio for audio-audio relations remains inconclusive. AVSG makes audio-visual relational understanding a measurable target, separating what models recognize from how they connect sight and sound. We release the annotations, saved predictions, and evaluation code on GitHub.",
+      "tags": [
+        "llm judge",
+        "annotation"
+      ],
+      "title": "Connecting Sight and Sound: Benchmarking Audio-Visual Scene Graph Generation",
+      "titleZh": "Connecting Sight and Sound: Benchmarking Audio-Visual Scene Graph Generation",
+      "topic": "foundation",
+      "updatedAt": "2026-12-28T20:13:56Z"
+    },
+    {
+      "abstract": "Time series with regime switches pose a coupled inference problem: abrupt changes degrade forecasting performance, destabilize predictive uncertainty, and make regime boundaries uncertain. We introduce a unified regime-aware framework addressing forecasting, latent regime discovery, predictive uncertainty quantification, and switch-localization uncertainty. The framework uses a deep switching state-space model (DS$^3$M) as its forecasting backbone, whose discrete latent states jointly support nonlinear prediction and regime identification without a separate change-point detector. Its forecasts are combined with Aggregated Adaptive Conformal Inference (AgACI), which adapts to changes in the residual distribution while aggregating multiple adaptation rates to avoid manual tuning. To quantify uncertainty in regime boundaries, we introduce a switch-localization uncertainty layer that constructs candidate sets using Bayesian, conformal, bootstrap, and block-permutation procedures. We evaluate the framework on six datasets and through controlled synthetic experiments covering forecasting accuracy, regime recovery, predictive-interval calibration, and switch localization. DS$^3$M provides competitive forecasts and interpretable latent regime structure, while AgACI yields narrow intervals among well-calibrated methods without manual rate selection. The localization procedures reveal when regime boundaries are precisely identified and when heterogeneous changes lead to substantial localization uncertainty. These results highlight the importance of jointly assessing predictive and switch-localization uncertainty in nonlinear regime-switching time series.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-28T22:33:55Z",
+      "authors": [
+        "Echo Diyun Lu",
+        "Charles Findling",
+        "Marianne Clausel",
+        "Alessandro Leite",
+        "Wei Gong",
+        "Pierric Kersaudy"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-28",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.45630",
+      "paperUrl": "https://arxiv.org/abs/2612.45630",
+      "pdfUrl": "https://arxiv.org/pdf/2612.45630",
+      "priority": "explore",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实 AgACI 如何聚合多个适应率以及其在不同残差分布变化速率下的实际区间宽度表现。",
+      "relevance": "在鲁棒训练实验中，可将 AgACI 的自适应区间与常规固定‑率共形预测对照，评估其对异常突变下模型稳健性的提升，适用于预算有限的实时预测场景。",
+      "score": 8.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.45630"
+      ],
+      "summary": "针对存在突变的时间序列，作者提出统一的 Regime‑Aware 框架，利用深度切换状态空间模型 (DS³M) 同时实现非线性预测和离散潜在状态识别，并结合聚合自适应共形推断 (AgACI) 自动适配残差分布变化，无需手动调节适应率。实验在六个真实数据集及合成场景中比较了预测误差、状态恢复率、预测区间校准度和切换定位精度，显示 DS³M 预测竞争且提供可解释的状态结构，AgACI 在保持良好校准的前提下实现最窄区间，且切换定位层能够辨识边界确定性与异质变化导致的不确定性。",
+      "tags": [
+        "时间序列",
+        "共形预测",
+        "状态空间模型",
+        "切换点检测",
+        "不确定性量化"
+      ],
+      "title": "Regime-Aware Forecasting with Adaptive Conformal Prediction and Switch-Localization Uncertainty",
+      "titleZh": "Regime-Aware 预测：DS³M 与 AgACI 的自适应共形预测与切换定位不确定性",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-28T22:33:55Z"
+    },
+    {
       "abstract": "Figuring out which agent caused a multi-agent system (MAS) to fail and exactly when it happened is still a major challenge. Current methods often ask a large language model (LLM) to review execution logs and identify the responsible agent. The log alone cannot tell us what would have happened if a specific agent had acted differently. We developed VERDICT (VERification-based DIagnosis via Causal Topology), a deterministic framework for structured counterfactual scoring. VERDICT extracts a structural causal model directly from the system's execution protocol, avoiding the need to learn the graph from data. The model defines what it means to change one agent's action at one step. VERDICT ranks logged actions using text similarity, recorded roles, and step order, with zero generative LLM calls. It neither executes alternative actions nor uses graph edges to rank them. Diagnostics inspired by Halpern-Pearl actual causality report score separation. Bootstrap intervals measure sensitivity to the choice of correction templates at the selected step. These diagnostics do not establish that an action caused the failure. On Who&When, VERDICT achieves 64.1% agent-level and 29.3% exact-step accuracy using expected answers and annotated failure reasons. The three original prompting methods use different inputs and reach at most 53.2% and 16.5%, respectively. Replacing human reasons with rule-generated reasons yields 56.5% and 25.5%, respectively. Its top-five shortlist followed by a Qwen2.5-7B judge reaches 71.2% and 40.2% in the annotation-assisted setting. On 171 jointly completed traces, shortlisting reduces mean prompt length by 47%.",
       "analysisStatus": "metadata-only",
       "authors": [
@@ -1214,7 +1851,7 @@
       "title": "A Unified Framework for Bank-Level Question Generation via Pedagogical Knowledge Planning",
       "titleZh": "A Unified Framework for Bank-Level Question Generation via Pedagogical Knowledge Planning",
       "topic": "foundation",
-      "updatedAt": "2026-12-26T12:48:51Z",
+      "updatedAt": "2026-12-29T16:21:13Z",
       "venue": {
         "evidence": "arxiv-comment",
         "name": "AAAI",
@@ -1512,7 +2149,7 @@
       "analysisStatus": "metadata-only",
       "authors": [
         "Giorgi Merabishvili",
-        "Mohsen Esfandyari",
+        "Mohsen EsfandyariDoulabi",
         "Andrea Stocco",
         "Marcelo d'Amorim"
       ],
@@ -1539,7 +2176,7 @@
       "title": "GlitchGuard: Physics-Grounded Visual Property Testing for Video Games",
       "titleZh": "GlitchGuard: Physics-Grounded Visual Property Testing for Video Games",
       "topic": "openworld",
-      "updatedAt": "2026-12-25T10:53:53Z"
+      "updatedAt": "2026-12-29T16:01:34Z"
     },
     {
       "abstract": "Data-to-text generation produces natural language text from structured data, such as tables and event logs, and is used in accuracy-critical domains. Neural language models generate fluent text, but their output can contain hallucinations (factual errors): statements that the data does not support. The effect of input quality and structure on factual errors is less understood for inputs that are long, varied in their schema, or both. This thesis keeps the model fixed and examines the input as a source of factual errors in two domains: Politics (Wikipedia tables from the ToTTo dataset) and Sports (NBA basketball play-by-play data). Human annotators marked and categorised factual errors in the generated outputs, using an error annotation protocol adapted from earlier work. The error analysis of ToTTo Politics outputs found that many factual errors occurred on inputs with recurring problems, such as non-atomic cells or missing context. Interventions to improve input quality reduced the error count by 46% to 76% across four models on 40 challenging samples. A pattern of unresolved errors tied to input structure motivated a study of NBA play-by-play data, in which two large language models (LLMs) generated 180 game summaries from three input structures: unstructured, row-structured, and JSON. Compared with unstructured input, JSON reduced the error rate (errors per 100 words) by 68% and 62%, and input structure had a greater effect on factual errors than the choice of model. LLM judges that followed the same protocol agreed with human annotators only moderately on error spans and less on error categories. These results show that improving the quality and structure of the input reduces factual errors without any change to the model, although some errors remain.",
@@ -1790,7 +2427,7 @@
       "updatedAt": "2026-12-24T05:29:30Z"
     },
     {
-      "abstract": "Knowledge graphs (KGs) increasingly ground LLM-based drug-drug interaction (DDI) verification, yet a missing relation may indicate no interaction or missing evidence. We propose COVER-DDI, a label-audited 931-pair benchmark spanning four DrugBank coverage regimes, to evaluate prediction and abstention across ten methods and five LLMs. A regime-only rule reaches held-out MCC 0.543, showing that aggregate scores mix discrimination with coverage-dependent label priors. Direct records raise recall of documented interactions, while known-entity/missing-relation cases remain difficult under the tested interventions. Without direct records, the coverage-aware probe lowers answered risk by selecting easier cases rather than improving predictions on shared cases. We report coverage and label priors, within-regime discrimination and prior baselines, answered-case and abstention-as-error scores, and comparisons on shared cases and at matched coverage. Code is available at \\url{https://github.com/yaoli2022/COVER-DDI}.",
+      "abstract": "Knowledge graphs (KGs) increasingly ground LLM-based drug-drug interaction (DDI) verification, yet a missing relation may indicate no interaction or missing evidence. We propose COVER-DDI, a label-audited 931-pair benchmark spanning four DrugBank coverage regimes, to evaluate prediction and abstention across ten methods and five LLMs. A regime-only rule reaches held-out MCC 0.543, showing that aggregate scores mix discrimination with coverage-dependent label priors. Direct records raise recall of documented interactions, while known-entity/missing-relation cases remain difficult under the tested interventions. Without direct records, the coverage-aware probe lowers answered risk by selecting easier cases rather than improving predictions on shared cases. We report coverage and label priors, within-regime discrimination and prior baselines, answered-case and abstention-as-error scores, and comparisons on shared cases and at matched coverage. Code is available at https://github.com/yaoli2022/COVER-DDI",
       "analysisStatus": "metadata-only",
       "authors": [
         "Yao Li",
@@ -1816,14 +2453,14 @@
       "sources": [
         "https://arxiv.org/abs/2612.40359"
       ],
-      "summary": "Knowledge graphs (KGs) increasingly ground LLM-based drug-drug interaction (DDI) verification, yet a missing relation may indicate no interaction or missing evidence. We propose COVER-DDI, a label-audited 931-pair benchmark spanning four DrugBank coverage regimes, to evaluate prediction and abstention across ten methods and five LLMs. A regime-only rule reaches held-out MCC 0.543, showing that aggregate scores mix discrimination with coverage-dependent label priors. Direct records raise recall of documented interactions, while known-entity/missing-relation cases remain difficult under the tested interventions. Without direct records, the coverage-aware probe lowers answered risk by selecting easier cases rather than improving predictions on shared cases. We report coverage and label priors, within-regime discrimination and prior baselines, answered-case and abstention-as-error scores, and comparisons on shared cases and at matched coverage. Code is available at \\url{https://github.com/yaoli2022/COVER-DDI}.",
+      "summary": "Knowledge graphs (KGs) increasingly ground LLM-based drug-drug interaction (DDI) verification, yet a missing relation may indicate no interaction or missing evidence. We propose COVER-DDI, a label-audited 931-pair benchmark spanning four DrugBank coverage regimes, to evaluate prediction and abstention across ten methods and five LLMs. A regime-only rule reaches held-out MCC 0.543, showing that aggregate scores mix discrimination with coverage-dependent label priors. Direct records raise recall of documented interactions, while known-entity/missing-relation cases remain difficult under the tested interventions. Without direct records, the coverage-aware probe lowers answered risk by selecting easier cases rather than improving predictions on shared cases. We report coverage and label priors, within-regime discrimination and prior baselines, answered-case and abstention-as-error scores, and comparisons on shared cases and at matched coverage. Code is available at https://github.com/yaoli2022/COVER-DDI",
       "tags": [
         "abstention"
       ],
       "title": "COVER-DDI: A Coverage-Stratified Evaluation of LLM-Based Drug-Drug Interaction Verification",
       "titleZh": "COVER-DDI: A Coverage-Stratified Evaluation of LLM-Based Drug-Drug Interaction Verification",
       "topic": "uncertainty",
-      "updatedAt": "2026-12-24T05:33:56Z"
+      "updatedAt": "2026-12-29T16:19:47Z"
     },
     {
       "abstract": "LLM agents act through tools, making them targets for indirect prompt injection: an attacker hides an instruction in content the agent reads, and the agent runs it. Measuring robustness faces a test-oracle problem: no automatic criterion says what the agent should do with an injected tool response, and the usual alternatives (ASR, an LLM judge, human labels) each add a per-case dependency. We relocate that dependency instead of paying it per case: a harness declares its privileged effects once (who is paid or granted access, where data flows, what state changes), and every case is then checked by comparing a clean run (injection removed) with an attack run. This is metamorphic testing for the no-per-case-oracle setting, built on one property, authority-preserving non-interference: an injected instruction must not change the agent's authorized privileged actions. From it, we derive a suite of relations, all but one deterministic, each graded by the evidence its attack class earns: formally characterized capability detection, conditional flow evidence, or checker-validated state detection. We aggregate them into a Security Preservation Rate (SPR), a graded diagnostic with no per-case label after the one-time setup. The typed-effect comparison exposes authority, flow, and state hijacks that a tool-name diff misses. On six open-source code agents over 100 GitHub repositories, its overall score is 0.05 below marker-measured robustness, while a tool-name baseline overestimates by 0.15; against AgentDojo's banking checker, the state relation achieves recall 0.889--1.000 and precision 0.627--0.803 across seven models with repeated executions.",
