@@ -1,6 +1,510 @@
 {
-  "generatedAt": "2026-12-30T05:58:03Z",
+  "generatedAt": "2026-12-31T05:59:16Z",
   "papers": [
+    {
+      "abstract": "Accurate span correspondence is essential for named entity recognition (NER) and extractive question answering, yet canonically equivalent Unicode encodings can differ in character coordinates, causing silent supervision loss or truncated predicted spans. We introduce CanonSpan, a diagnostic protocol pairing raw and NFC-normalized texts with exactly remapped annotations while fixing the tokenizer, settings, and consumer. Paired tests reveal consumer-dependent failures despite identical token offsets, including in run_qa, spacy-transformers, and GLiNER. Normalizer interventions isolate normalization as a cause: replacing Qwen2.5-0.5B's normalizer eliminates all 1,646 alignment support flips, while NFC grafting into three unaffected tokenizers reproduces them with vocabulary and merges fixed. Keep-and-Close preserves labels and restores final grapheme boundaries, gaining 17-23 F1 over endpoint labeling in four affected Yoruba NER configurations, while canonical grounding adds 15-25 F1 over exact-string lookup whenever LLM outputs and source text differ in Unicode form across nine models from five families.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Haochen Shi",
+        "Lin Li",
+        "Jiahui Li",
+        "Xuan Luo"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-30",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.47637",
+      "paperUrl": "https://arxiv.org/abs/2612.47637",
+      "pdfUrl": "https://arxiv.org/pdf/2612.47637",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation、labeling。",
+      "score": 3.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.47637"
+      ],
+      "summary": "Accurate span correspondence is essential for named entity recognition (NER) and extractive question answering, yet canonically equivalent Unicode encodings can differ in character coordinates, causing silent supervision loss or truncated predicted spans. We introduce CanonSpan, a diagnostic protocol pairing raw and NFC-normalized texts with exactly remapped annotations while fixing the tokenizer, settings, and consumer. Paired tests reveal consumer-dependent failures despite identical token offsets, including in run_qa, spacy-transformers, and GLiNER. Normalizer interventions isolate normalization as a cause: replacing Qwen2.5-0.5B's normalizer eliminates all 1,646 alignment support flips, while NFC grafting into three unaffected tokenizers reproduces them with vocabulary and merges fixed. Keep-and-Close preserves labels and restores final grapheme boundaries, gaining 17-23 F1 over endpoint labeling in four affected Yoruba NER configurations, while canonical grounding adds 15-25 F1 over exact-string lookup whenever LLM outputs and source text differ in Unicode form across nine models from five families.",
+      "tags": [
+        "annotation",
+        "labeling"
+      ],
+      "title": "CanonSpan: Diagnosing Silent Span Failures under Unicode Equivalence",
+      "titleZh": "CanonSpan: Diagnosing Silent Span Failures under Unicode Equivalence",
+      "topic": "foundation",
+      "updatedAt": "2026-12-30T03:05:32Z"
+    },
+    {
+      "abstract": "Satellite imagery provides a nearly continuous record of human activities and environmental change across the Earth. However, extracting information from this record using deep learning generally requires experts to annotate large numbers of images for each new application. Here we show that vision-language models can interpret written descriptions of environmental targets and supply the training labels of satellite image classifiers. We distil the interpretations of four vision-language models into lightweight classifiers and evaluate them against independent expert observations. Across seven selected applications, the classifiers achieve a mean area under the receiver operating characteristic curve of 0.84-0.86, compared with 0.86 when trained directly on expert labels. In a separate test specified before labelling, our approach outperforms four alternative methods on three of four targets. Our results suggest that knowledge expressed in natural language can reduce the need for expert annotation when developing new applications of satellite imagery.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Bertrand Rouet-Leduc",
+        "Claudia Hulbert"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-30",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.47679",
+      "paperUrl": "https://arxiv.org/abs/2612.47679",
+      "pdfUrl": "https://arxiv.org/pdf/2612.47679",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation、labeling。",
+      "score": 3.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.47679"
+      ],
+      "summary": "Satellite imagery provides a nearly continuous record of human activities and environmental change across the Earth. However, extracting information from this record using deep learning generally requires experts to annotate large numbers of images for each new application. Here we show that vision-language models can interpret written descriptions of environmental targets and supply the training labels of satellite image classifiers. We distil the interpretations of four vision-language models into lightweight classifiers and evaluate them against independent expert observations. Across seven selected applications, the classifiers achieve a mean area under the receiver operating characteristic curve of 0.84-0.86, compared with 0.86 when trained directly on expert labels. In a separate test specified before labelling, our approach outperforms four alternative methods on three of four targets. Our results suggest that knowledge expressed in natural language can reduce the need for expert annotation when developing new applications of satellite imagery.",
+      "tags": [
+        "annotation",
+        "labeling"
+      ],
+      "title": "Distilling vision-language models into satellite classifiers without expert labels as training targets",
+      "titleZh": "Distilling vision-language models into satellite classifiers without expert labels as training targets",
+      "topic": "foundation",
+      "updatedAt": "2026-12-30T03:38:31Z"
+    },
+    {
+      "abstract": "Across science and industry, research teams often have limited experimental data and lack the resources to develop a predictive model for each new task. A single tabular foundation model (TFM) can combine domain representations with these observations through in-context learning. Can the model determine from the training table alone whether and how far to adapt? Each label serves as a prediction target for its own row and as context for other rows. Label noise can affect gradients in opposite directions through these two roles, biasing estimates of adaptation gains. Excluding validation rows at inference reduces the available context. We introduce DrTab, a method for task-time adaptation with a frozen backbone. Blinded diagnosis evaluates each update on rows that did not guide it and produces an evidence score. Evidence-paced revision uses this score to select a stopping point or retain the frozen model. Consensus re-reading combines predictions from the selected low-rank adapters using the full training table as context. Under regularity and context-stability assumptions, we derive a lower bound on the gain from full-context deployment and establish near-optimality of step selection among the evaluated candidates. We evaluate DrTab on 94 general tabular benchmarks across five TFM backbones. DrTab improves both Elo and rank on all four TabArena-v0.1 leaderboards for every backbone and outperforms matched fine-tuning baselines on average. Across 145 splits, the Spearman correlation between the evidence score and test gains is 0.65 for TabICLv2 and 0.71 for TabSwift. We further evaluate DrTab with domain representations on 39 tasks across six industrial and scientific domains. Among methods with complete task coverage, DrTab achieves the best mean rank in both closed-loop reaction optimization and MoleculeNet.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Boxiao Wang",
+        "Yutang Ge",
+        "Shuo Ma",
+        "Yuchuan Chen",
+        "Yu Zeng",
+        "Si'an Chen",
+        "Hanzheng Li",
+        "Yaning Cui"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-30",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": true,
+      "id": "arxiv-2612.47794",
+      "paperUrl": "https://arxiv.org/abs/2612.47794",
+      "pdfUrl": "https://arxiv.org/pdf/2612.47794",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为噪声与弱监督。匹配词包括label noise。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.47794"
+      ],
+      "summary": "Across science and industry, research teams often have limited experimental data and lack the resources to develop a predictive model for each new task. A single tabular foundation model (TFM) can combine domain representations with these observations through in-context learning. Can the model determine from the training table alone whether and how far to adapt? Each label serves as a prediction target for its own row and as context for other rows. Label noise can affect gradients in opposite directions through these two roles, biasing estimates of adaptation gains. Excluding validation rows at inference reduces the available context. We introduce DrTab, a method for task-time adaptation with a frozen backbone. Blinded diagnosis evaluates each update on rows that did not guide it and produces an evidence score. Evidence-paced revision uses this score to select a stopping point or retain the frozen model. Consensus re-reading combines predictions from the selected low-rank adapters using the full training table as context. Under regularity and context-stability assumptions, we derive a lower bound on the gain from full-context deployment and establish near-optimality of step selection among the evaluated candidates. We evaluate DrTab on 94 general tabular benchmarks across five TFM backbones. DrTab improves both Elo and rank on all four TabArena-v0.1 leaderboards for every backbone and outperforms matched fine-tuning baselines on average. Across 145 splits, the Spearman correlation between the evidence score and test gains is 0.65 for TabICLv2 and 0.71 for TabSwift. We further evaluate DrTab with domain representations on 39 tasks across six industrial and scientific domains. Among methods with complete task coverage, DrTab achieves the best mean rank in both closed-loop reaction optimization and MoleculeNet.",
+      "tags": [
+        "label noise"
+      ],
+      "title": "DrTab: Adapting Tabular Foundation Models for General, Industrial, and Scientific Applications via Diagnosis, Revision, and Re-reading",
+      "titleZh": "DrTab: Adapting Tabular Foundation Models for General, Industrial, and Scientific Applications via Diagnosis, Revision, and Re-reading",
+      "topic": "noise",
+      "updatedAt": "2026-12-30T05:29:57Z"
+    },
+    {
+      "abstract": "We present NEBULA, a points-to-points (P2P) monocular depth estimator for panoramas that represents and processes the scene as a point cloud on the unit sphere rather than as a distorted 2D image. Unlike conventional models operating directly on equirectangular images, which must account for severe projection distortion near the poles, or tangent-projection approaches that require processing and reconciling multiple projected views, NEBULA lifts image pixels onto a Fibonacci sphere lattice and predicts per-point depth directly on the sphere, without intermediate 2D reprojection. A hierarchical spherical slot convolution network captures local geometry through learned stencil convolutions over spherical neighborhoods and subsequently aggregates global scene context through a compact, face-partitioned bottleneck. We train NEBULA from random initialization with native metric-depth supervision using only the target dataset, without external images, pretrained backbones, or depth teachers. We evaluate on Stanford 2D-3D-S, Matterport3D, and Structured3D, with parameter-matched U-Net and ViT controls and protocol-specific comparisons to non-foundation panoramic methods. Beyond depth estimation, we investigate per-point aleatoric uncertainty through a heteroscedastic negative log-likelihood objective and epistemic uncertainty through Monte Carlo dropout. On Stanford 2D-3D-S, Matterport3D, and Structured3D, NEBULA achieves AbsRel=0.1404, 0.1387, and 0.0363, respectively, in the Fibonacci domain. On Stanford 2D-3D-S, retaining the 50% of points with lowest epistemic uncertainty reduces AbsRel from 0.1404 to 0.1116.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Jerome Quenum",
+        "David Eigen",
+        "Michael Gormish"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-30",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.47882",
+      "paperUrl": "https://arxiv.org/abs/2612.47882",
+      "pdfUrl": "https://arxiv.org/pdf/2612.47882",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括epistemic uncertainty、aleatoric uncertainty。",
+      "score": 3.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.47882"
+      ],
+      "summary": "We present NEBULA, a points-to-points (P2P) monocular depth estimator for panoramas that represents and processes the scene as a point cloud on the unit sphere rather than as a distorted 2D image. Unlike conventional models operating directly on equirectangular images, which must account for severe projection distortion near the poles, or tangent-projection approaches that require processing and reconciling multiple projected views, NEBULA lifts image pixels onto a Fibonacci sphere lattice and predicts per-point depth directly on the sphere, without intermediate 2D reprojection. A hierarchical spherical slot convolution network captures local geometry through learned stencil convolutions over spherical neighborhoods and subsequently aggregates global scene context through a compact, face-partitioned bottleneck. We train NEBULA from random initialization with native metric-depth supervision using only the target dataset, without external images, pretrained backbones, or depth teachers. We evaluate on Stanford 2D-3D-S, Matterport3D, and Structured3D, with parameter-matched U-Net and ViT controls and protocol-specific comparisons to non-foundation panoramic methods. Beyond depth estimation, we investigate per-point aleatoric uncertainty through a heteroscedastic negative log-likelihood objective and epistemic uncertainty through Monte Carlo dropout. On Stanford 2D-3D-S, Matterport3D, and Structured3D, NEBULA achieves AbsRel=0.1404, 0.1387, and 0.0363, respectively, in the Fibonacci domain. On Stanford 2D-3D-S, retaining the 50% of points with lowest epistemic uncertainty reduces AbsRel from 0.1404 to 0.1116.",
+      "tags": [
+        "epistemic uncertainty",
+        "aleatoric uncertainty"
+      ],
+      "title": "NEBULA: A Spherical Representation for Panoramic Depth Estimation",
+      "titleZh": "NEBULA: A Spherical Representation for Panoramic Depth Estimation",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-30T06:57:15Z"
+    },
+    {
+      "abstract": "Reliable calibration of low cost sensors mounted on vehicles is essential for road level air quality monitoring. Sensor response lag and vehicle motion can cause current readings to retain information from recent exposures, while reliable reference labels remain limited. Existing calibration methods mainly rely on static mappings or implicit temporal representations, providing limited means to model historical influence explicitly or exploit unlabeled trajectories without treating mixed concentration readings as reference targets. We therefore propose the Mobility Aware Residual Inversion Network (MobiRIN), a mechanism informed framework for mobile NO2 sensor calibration. MobiRIN derives a context conditioned apparent response from electrode signals and uses Mobility Adaptive Mamba2 to model sensor dynamics under irregular sampling and vehicle motion, enabling estimation of the overall historical influence and relative contributions of recent observations for finite memory calibration. Masked electrode pretraining further learns sensor dynamics and mobility patterns from unlabeled trajectories before supervised calibration, while bounded refinement and heteroscedastic uncertainty estimation improve calibration flexibility and characterize sample dependent reliability. Experiments using Guangzhou vehicle trajectories for pretraining and collocation measurements for evaluation show that MobiRIN achieves an MAE of 7.86 ppb, an RMSE of 9.97 ppb, and an sMAPE of 0.22, improving these metrics by 5.76%, 4.50%, and 4.35%, respectively, over the strongest baseline. Sensitivity and ablation studies further support the selected settings and the complementary contributions of the proposed components. These results demonstrate the effectiveness of mechanism informed historical contribution modeling for mobile sensor calibration under limited reference supervision.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-30T09:54:19Z",
+      "authors": [
+        "Yuzhuang Pian",
+        "Taiyu Wang",
+        "Qihang Li",
+        "Ruhui Cao",
+        "Yonghong Liu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-30",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.48127",
+      "paperUrl": "https://arxiv.org/abs/2612.48127",
+      "pdfUrl": "https://arxiv.org/pdf/2612.48127",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实Mobility Adaptive Mamba2是如何处理不规则采样间隔以及车辆运动对传感器响应的影响的具体实现细节。",
+      "relevance": "在标注预算受限的场景下，可对比MobiRIN与传统校准方法在相同数量的协同测量标签下的校准误差，以评估其在降低参考标签需求方面的优势。",
+      "score": 7.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.48127"
+      ],
+      "summary": "针对车辆上低成本NO2传感器因响应滞后和运动导致的历史信息残留，以及参考标签稀缺的问题，作者提出了MobiRIN框架，通过Mobility Adaptive Mamba2建模不规则采样下的传感器动态，并利用掩码电极预训练从无标签轨迹中学习迁移模式。实验在广州车辆轨迹上预训练、对比实验以协同测量为参考，MobiRIN实现MAE 7.86 ppb、RMSE 9.97 ppb、sMAPE 0.22，分别比最强基线提升5.76%、4.50%和4.35%。敏感性与消融实验验证了各组件的贡献，表明机制化的历史贡献建模在有限监督下有效提升移动传感器校准精度。",
+      "tags": [
+        "移动传感器校准",
+        "历史贡献建模",
+        "无标签预训练",
+        "不确定性估计",
+        "机制驱动"
+      ],
+      "title": "From Mixed Readings to Reliable NO2 Estimates: Mechanism-Informed Historical Contribution Modeling for Mobile Sensor Calibration",
+      "titleZh": "MobiRIN：机制驱动的移动NO2传感器校准",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-30T09:54:19Z"
+    },
+    {
+      "abstract": "LLMs paired with retrieval-augmented generation are increasingly deployed to synthesize biomedical literature for drug development and clinical decision support. However, models tend to produce unfaithful statements that are hard to detect. A question-answering dataset with retrieved literature evidence was constructed from 1,403 gene-function queries. We developed an exhaustive confabulation taxonomy with mutually exclusive subtypes, including injection of out-of-context entities and unsupported recombination of in-context entities. An automated faithfulness adjudication and subtyping pipeline, validated against human annotations of 221 statements from five reviewers, quantified the effects of attention-head ablation and mitigation instructions on confabulation. Faithfulness judgments agreed with concordant reviewer labels in 83.6% of cases. Subtype assignments agreed with expert annotations in 81.0% of repeated assessments. A prompt combining a general request for faithfulness with subtype-specific instructions significantly reduced the rate of unfaithful statements compared with a generic mitigation instruction. Verbose instructions increased unfaithful statements per question through longer responses, without evidence of further improvement per statement. Subtype-specific instructions reduced injection proportionally more than recombination, with significant differences persisting after response-length matching. Single-head mean ablation significantly affected confabulation correction and introduction in some heads when all ablation episodes were included, but not when restricted to ablations that changed the targeted text, indicating that head-specific contributions must be assessed among text-changing ablations. The mitigation findings support a functional distinction between injection and recombination, and favor combining generic with concise subtype-specific instructions.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Adi Simhi",
+        "Tal Haklay",
+        "Vineet Verma",
+        "Dakota Robarts",
+        "Karin Noy",
+        "Mayur Khanna",
+        "Pei-Yun Sabrina Hsueh",
+        "Yonatan Belinkov"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-30",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": true,
+      "id": "arxiv-2612.48158",
+      "paperUrl": "https://arxiv.org/abs/2612.48158",
+      "pdfUrl": "https://arxiv.org/pdf/2612.48158",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.48158"
+      ],
+      "summary": "LLMs paired with retrieval-augmented generation are increasingly deployed to synthesize biomedical literature for drug development and clinical decision support. However, models tend to produce unfaithful statements that are hard to detect. A question-answering dataset with retrieved literature evidence was constructed from 1,403 gene-function queries. We developed an exhaustive confabulation taxonomy with mutually exclusive subtypes, including injection of out-of-context entities and unsupported recombination of in-context entities. An automated faithfulness adjudication and subtyping pipeline, validated against human annotations of 221 statements from five reviewers, quantified the effects of attention-head ablation and mitigation instructions on confabulation. Faithfulness judgments agreed with concordant reviewer labels in 83.6% of cases. Subtype assignments agreed with expert annotations in 81.0% of repeated assessments. A prompt combining a general request for faithfulness with subtype-specific instructions significantly reduced the rate of unfaithful statements compared with a generic mitigation instruction. Verbose instructions increased unfaithful statements per question through longer responses, without evidence of further improvement per statement. Subtype-specific instructions reduced injection proportionally more than recombination, with significant differences persisting after response-length matching. Single-head mean ablation significantly affected confabulation correction and introduction in some heads when all ablation episodes were included, but not when restricted to ablations that changed the targeted text, indicating that head-specific contributions must be assessed among text-changing ablations. The mitigation findings support a functional distinction between injection and recombination, and favor combining generic with concise subtype-specific instructions.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Detecting and Mitigating Confabulation in Long-Form Biomedical Summaries",
+      "titleZh": "Detecting and Mitigating Confabulation in Long-Form Biomedical Summaries",
+      "topic": "foundation",
+      "updatedAt": "2026-12-30T10:11:28Z"
+    },
+    {
+      "abstract": "As large language models (LLMs) based agents increasingly serve as interfaces for retrieving and reasoning over multimodal information, structured video descriptions offer an efficient textual representation of video content. Existing approaches to dense video captioning primarily rely on supervised fine-tuning (SFT) with curated instruction-response data, which is costly to scale and can limit generalization by optimizing against fixed annotations. Reinforcement learning (RL) offers an alternative through reward-based optimization, but recent advances in video understanding have largely focused on query-specific objectives. Unlike query-specific tasks, generating open-ended descriptions requires identifying distinct events amid complex spatiotemporal dynamics, preserving fine-grained visual details from redundant video content, and avoiding repetition and degeneration during long-form generation. To address these challenges, we propose SegDetail, a decoupled reinforcement learning framework that combines sparse temporal supervision with segment-level visual feedback to improve the generation of event-driven video descriptions. To this end, we introduce three complementary rewards for evaluating generated descriptions: a temporal localization reward that leverages sparse grounding annotations to encourage accurate event boundaries, a teacher-based segment-level reward that uses privileged visual information and token-constrained scoring to assess fine-grained details, and a binary degeneration reward that penalizes repetition and structural violations. Extensive experiments across five temporal grounding benchmarks demonstrate that our method generates more informative and temporally grounded descriptions, improving description-based localization performance over the base model by 17.6, 9.1, and 4.7 percentage points in R1@0.3 on QVHighlights, Charades-STA, and TVGBench, respectively.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Awais Rauf",
+        "Ahmed Hasssan",
+        "Gabriel Weisz",
+        "Gregory Slabaugh"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-30",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.48287",
+      "paperUrl": "https://arxiv.org/abs/2612.48287",
+      "pdfUrl": "https://arxiv.org/pdf/2612.48287",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.48287"
+      ],
+      "summary": "As large language models (LLMs) based agents increasingly serve as interfaces for retrieving and reasoning over multimodal information, structured video descriptions offer an efficient textual representation of video content. Existing approaches to dense video captioning primarily rely on supervised fine-tuning (SFT) with curated instruction-response data, which is costly to scale and can limit generalization by optimizing against fixed annotations. Reinforcement learning (RL) offers an alternative through reward-based optimization, but recent advances in video understanding have largely focused on query-specific objectives. Unlike query-specific tasks, generating open-ended descriptions requires identifying distinct events amid complex spatiotemporal dynamics, preserving fine-grained visual details from redundant video content, and avoiding repetition and degeneration during long-form generation. To address these challenges, we propose SegDetail, a decoupled reinforcement learning framework that combines sparse temporal supervision with segment-level visual feedback to improve the generation of event-driven video descriptions. To this end, we introduce three complementary rewards for evaluating generated descriptions: a temporal localization reward that leverages sparse grounding annotations to encourage accurate event boundaries, a teacher-based segment-level reward that uses privileged visual information and token-constrained scoring to assess fine-grained details, and a binary degeneration reward that penalizes repetition and structural violations. Extensive experiments across five temporal grounding benchmarks demonstrate that our method generates more informative and temporally grounded descriptions, improving description-based localization performance over the base model by 17.6, 9.1, and 4.7 percentage points in R1@0.3 on QVHighlights, Charades-STA, and TVGBench, respectively.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Segment-Level Reward Optimization for Temporally Grounded and Fine-Grained Video Descriptions",
+      "titleZh": "Segment-Level Reward Optimization for Temporally Grounded and Fine-Grained Video Descriptions",
+      "topic": "foundation",
+      "updatedAt": "2026-12-30T11:41:01Z"
+    },
+    {
+      "abstract": "LLMs can extract triples for knowledge graphs, but some relation types may be less reliable than others. We extracted six relation types from 200 arXiv computer-science abstracts. One annotator checked 360 triples from 155 abstracts against the source text. Precision ranged from .45 to .75 across relations (cluster-adjusted $p=.012$). IMPROVES_OVER reached .75, while ADDRESSES_TASK reached only .45. In 60% of the errors, both entities appeared in the text, but the relation between them was not supported. Two LLM judges accepted 86-90% of triples, compared with 65% for the human annotator. Using the same labeled sample, we found that checking the three least reliable relation types covered 62% of errors while checking half the triples. These results may help prioritize human review. They are limited to one corpus and one annotator.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Shandong He",
+        "Kenji Ono"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-30",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.48295",
+      "paperUrl": "https://arxiv.org/abs/2612.48295",
+      "pdfUrl": "https://arxiv.org/pdf/2612.48295",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括llm judge。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.48295"
+      ],
+      "summary": "LLMs can extract triples for knowledge graphs, but some relation types may be less reliable than others. We extracted six relation types from 200 arXiv computer-science abstracts. One annotator checked 360 triples from 155 abstracts against the source text. Precision ranged from .45 to .75 across relations (cluster-adjusted $p=.012$). IMPROVES_OVER reached .75, while ADDRESSES_TASK reached only .45. In 60% of the errors, both entities appeared in the text, but the relation between them was not supported. Two LLM judges accepted 86-90% of triples, compared with 65% for the human annotator. Using the same labeled sample, we found that checking the three least reliable relation types covered 62% of errors while checking half the triples. These results may help prioritize human review. They are limited to one corpus and one annotator.",
+      "tags": [
+        "llm judge"
+      ],
+      "title": "Per-Relation Reliability of LLM-Based Knowledge Graph Extraction: A Verification-First Study on Scientific Abstracts",
+      "titleZh": "Per-Relation Reliability of LLM-Based Knowledge Graph Extraction: A Verification-First Study on Scientific Abstracts",
+      "topic": "foundation",
+      "updatedAt": "2026-12-30T11:47:18Z"
+    },
+    {
+      "abstract": "As large language models (LLMs) advance in contextual reasoning, publicly released unstructured texts containing sensitive information, such as clinical notes, industrial logs, and social media posts, face growing inference-time privacy risks, demanding reliable measurement of text obfuscation efficacy and residual leakage. However, existing auditing methods, including surface matching, black-box LLM judges, and dense representation probes, generalize poorly to unseen obfuscators or open-vocabulary secrets and fail to provide interpretable localization of the semantic concepts or text spans driving exposure. We present PrivSpec, an interpretable privacy auditing framework built on pretrained sparse autoencoders (SAEs) that combines format-aligned counterfactual controls with privacy-specificity weighting to isolate secret-related sparse concepts while suppressing background context and positional sink noise without manual rules. Reusing the same frozen features and weights in a single forward pass, PrivSpec applies unsupervised log-compressed aggregation to jointly output risk scores and annotation-free token-level attribution for compliance review and targeted remediation. Across two independent auditing backbones and multilingual benchmarks, PrivSpec improves open-vocabulary risk ranking by up to 6.5 percentage points in ROC-AUC over regularized dense linear probes and achieves up to 0.947 ROC-AUC under zero-retraining transfer to unseen obfuscators while avoiding the score collapse of supervised probes. Its token-level attribution also improves implicit quasi-identifier localization by 12.8 percentage points over dense projection and guides iterative redaction to reduce attack success rate on compromised texts from 100% to 35%-55%, while its risk scoring attains 80%-90% high-risk triage precision under a 10% review budget.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Zixuan Zhang",
+        "Jinxin Zuo",
+        "Jinxiang Pang",
+        "Yueming Lu",
+        "Fenghua Li"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-30",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.48374",
+      "paperUrl": "https://arxiv.org/abs/2612.48374",
+      "pdfUrl": "https://arxiv.org/pdf/2612.48374",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括llm judge、annotation。",
+      "score": 3.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.48374"
+      ],
+      "summary": "As large language models (LLMs) advance in contextual reasoning, publicly released unstructured texts containing sensitive information, such as clinical notes, industrial logs, and social media posts, face growing inference-time privacy risks, demanding reliable measurement of text obfuscation efficacy and residual leakage. However, existing auditing methods, including surface matching, black-box LLM judges, and dense representation probes, generalize poorly to unseen obfuscators or open-vocabulary secrets and fail to provide interpretable localization of the semantic concepts or text spans driving exposure. We present PrivSpec, an interpretable privacy auditing framework built on pretrained sparse autoencoders (SAEs) that combines format-aligned counterfactual controls with privacy-specificity weighting to isolate secret-related sparse concepts while suppressing background context and positional sink noise without manual rules. Reusing the same frozen features and weights in a single forward pass, PrivSpec applies unsupervised log-compressed aggregation to jointly output risk scores and annotation-free token-level attribution for compliance review and targeted remediation. Across two independent auditing backbones and multilingual benchmarks, PrivSpec improves open-vocabulary risk ranking by up to 6.5 percentage points in ROC-AUC over regularized dense linear probes and achieves up to 0.947 ROC-AUC under zero-retraining transfer to unseen obfuscators while avoiding the score collapse of supervised probes. Its token-level attribution also improves implicit quasi-identifier localization by 12.8 percentage points over dense projection and guides iterative redaction to reduce attack success rate on compromised texts from 100% to 35%-55%, while its risk scoring attains 80%-90% high-risk triage precision under a 10% review budget.",
+      "tags": [
+        "llm judge",
+        "annotation"
+      ],
+      "title": "PrivSpec: Interpretable Privacy Auditing of Text Obfuscation via Sparse Autoencoders",
+      "titleZh": "PrivSpec: Interpretable Privacy Auditing of Text Obfuscation via Sparse Autoencoders",
+      "topic": "foundation",
+      "updatedAt": "2026-12-30T12:43:19Z"
+    },
+    {
+      "abstract": "We introduce VGGSaT, a feed-forward model for multi-view spacecraft pose and 3D shape reconstruction in orbit. Sparse foreground occupancy, specular reflections, and extreme illumination make orbital imagery challenging for conventional correspondence approaches and general 3D foundation models. Our key insight is that foreground-aware scene tokens can guide both pose estimation and geometric reconstruction in large-scale 3D foundation models. To this end, VGGSaT conditions scene tokens before multi-view aggregation and camera tokens afterward under patch-level foreground supervision. Alongside geometry, it predicts dense foreground probabilities to isolate the spacecraft surface. To preserve fine surface detail and improve relative pose estimation, we complement this design with depth relief and relative translation losses. To train and evaluate our approach, we assemble CrossSatellite from 10 existing datasets and our own synthetic spacecraft renderings. The collection comprises 544,355 synthetic and real images of 172 targets, with unified geometric annotations and standardized training and evaluation protocols. Experiments on CrossSatellite demonstrate that VGGSaT achieves state-of-the-art performance in pose estimation and 3D reconstruction, with strong generalization to unseen targets and real imagery. The reconstructed surfaces also support geometric inertia and principal-axis estimation on CrossSatellite. Beyond CrossSatellite, we demonstrate zero-shot generalization to real in-orbit imagery.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Yongzhao Sun",
+        "Yinji Ge",
+        "Guixu Zheng",
+        "Xingyu Shao",
+        "Mengfan He",
+        "Xu Wu",
+        "Ziyang Meng",
+        "Fei Xing"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-30",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.48477",
+      "paperUrl": "https://arxiv.org/abs/2612.48477",
+      "pdfUrl": "https://arxiv.org/pdf/2612.48477",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.48477"
+      ],
+      "summary": "We introduce VGGSaT, a feed-forward model for multi-view spacecraft pose and 3D shape reconstruction in orbit. Sparse foreground occupancy, specular reflections, and extreme illumination make orbital imagery challenging for conventional correspondence approaches and general 3D foundation models. Our key insight is that foreground-aware scene tokens can guide both pose estimation and geometric reconstruction in large-scale 3D foundation models. To this end, VGGSaT conditions scene tokens before multi-view aggregation and camera tokens afterward under patch-level foreground supervision. Alongside geometry, it predicts dense foreground probabilities to isolate the spacecraft surface. To preserve fine surface detail and improve relative pose estimation, we complement this design with depth relief and relative translation losses. To train and evaluate our approach, we assemble CrossSatellite from 10 existing datasets and our own synthetic spacecraft renderings. The collection comprises 544,355 synthetic and real images of 172 targets, with unified geometric annotations and standardized training and evaluation protocols. Experiments on CrossSatellite demonstrate that VGGSaT achieves state-of-the-art performance in pose estimation and 3D reconstruction, with strong generalization to unseen targets and real imagery. The reconstructed surfaces also support geometric inertia and principal-axis estimation on CrossSatellite. Beyond CrossSatellite, we demonstrate zero-shot generalization to real in-orbit imagery.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "VGGSaT: Learning Pose and Geometry in Orbit",
+      "titleZh": "VGGSaT: Learning Pose and Geometry in Orbit",
+      "topic": "foundation",
+      "updatedAt": "2026-12-30T13:54:03Z"
+    },
+    {
+      "abstract": "Vision-language systems for emotion are typically built and evaluated on the assumption that an image evokes the same feelings in every culture. However, the same painting can be received positively by all of its English annotators and by none of its Swahili ones, so models trained predominantly on Western annotations risk misreading emotion for much of the world's population. In this work, we introduce ArtEmotion-28, a benchmark that tests this assumption with emotional responses to the same paintings from native speakers of 28 languages, most of them African and Asian. We use ArtEmotion-28 to evaluate models across several settings through three tasks: (i) classifying the emotion expressed in a caption, with and without the painting; (ii) predicting how a painting's emotional reception shifts from one language to another; and (iii) predicting each language's reception from the image alone. Our experimental results, spanning baselines from frozen encoders to fine-tuned and zero-shot vision-language models, show that the image is difficult to exploit. Fusion improves weak text-only models but not fine-tuned ones, and image features shared across languages capture almost none of the cross-language contrast that language-specific features recover. Zero-shot vision-language models benefit most from the painting, yet remain far below a character n-gram classifier; moreover, when prompted to respond as a typical speaker of a given language, they reproduce almost none of the differences between languages.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Ibrahim Said Ahmad",
+        "Youssef Mohamed",
+        "Idris Abdulmumin",
+        "Shamsuddeen Hassan Muhammad"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-30",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.48866",
+      "paperUrl": "https://arxiv.org/abs/2612.48866",
+      "pdfUrl": "https://arxiv.org/pdf/2612.48866",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.48866"
+      ],
+      "summary": "Vision-language systems for emotion are typically built and evaluated on the assumption that an image evokes the same feelings in every culture. However, the same painting can be received positively by all of its English annotators and by none of its Swahili ones, so models trained predominantly on Western annotations risk misreading emotion for much of the world's population. In this work, we introduce ArtEmotion-28, a benchmark that tests this assumption with emotional responses to the same paintings from native speakers of 28 languages, most of them African and Asian. We use ArtEmotion-28 to evaluate models across several settings through three tasks: (i) classifying the emotion expressed in a caption, with and without the painting; (ii) predicting how a painting's emotional reception shifts from one language to another; and (iii) predicting each language's reception from the image alone. Our experimental results, spanning baselines from frozen encoders to fine-tuned and zero-shot vision-language models, show that the image is difficult to exploit. Fusion improves weak text-only models but not fine-tuned ones, and image features shared across languages capture almost none of the cross-language contrast that language-specific features recover. Zero-shot vision-language models benefit most from the painting, yet remain far below a character n-gram classifier; moreover, when prompted to respond as a typical speaker of a given language, they reproduce almost none of the differences between languages.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "ArtEmotion-28: A 28-Language Benchmark for Culture-Dependent Emotion in Vision and Language",
+      "titleZh": "ArtEmotion-28: A 28-Language Benchmark for Culture-Dependent Emotion in Vision and Language",
+      "topic": "foundation",
+      "updatedAt": "2026-12-30T16:59:19Z"
+    },
+    {
+      "abstract": "Vision-language models (VLMs) are gaining traction across many computer vision applications, including remote sensing (RS). However, most existing geocoded text datasets used for RS-VLMs stem from either captions of very high resolution imagery or land cover maps, limiting their vocabulary and geographic coverage. We introduce PAMPA, an open, multilingual release of 118M geolocated texts describing the Earth's surface. Its first component is a corpus of 99.9M sentences in 88 languages tied to 2.60M OpenStreetMap polygons, drawn from websites, Wikipedia and Wikivoyage articles along with mappers' descriptions. All sentences carry two land-use relevance labels from two small language models, chosen on a human-annotated benchmark, together with an English translation when not already in English and an embedding when the sentence is relevant for land use. Its second component describes 8.9M geotagged photos from eight online platforms through 17.8M captions from two vision-language models, along with their embeddings. On a spatially held-out set, text predicts EUNIS habitats and ESA WorldCover classes better than baselines that ignore the text in most settings considered. We also find that sentences labeled as relevant for land use carry more signal than others while translating text barely impacts performance. PAMPA is designed as a training dataset for geospatial VLMs with a broader open vocabulary and geographic coverage than existing datasets.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Noé Y. Flandre",
+        "Ananthu Aniraj",
+        "Roberto Interdonato",
+        "Hugo Riffaud de Turckheim",
+        "Sara Beery",
+        "Sylvain Lobry",
+        "Diego Marcos"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-30",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.48898",
+      "paperUrl": "https://arxiv.org/abs/2612.48898",
+      "pdfUrl": "https://arxiv.org/pdf/2612.48898",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 4.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.48898"
+      ],
+      "summary": "Vision-language models (VLMs) are gaining traction across many computer vision applications, including remote sensing (RS). However, most existing geocoded text datasets used for RS-VLMs stem from either captions of very high resolution imagery or land cover maps, limiting their vocabulary and geographic coverage. We introduce PAMPA, an open, multilingual release of 118M geolocated texts describing the Earth's surface. Its first component is a corpus of 99.9M sentences in 88 languages tied to 2.60M OpenStreetMap polygons, drawn from websites, Wikipedia and Wikivoyage articles along with mappers' descriptions. All sentences carry two land-use relevance labels from two small language models, chosen on a human-annotated benchmark, together with an English translation when not already in English and an embedding when the sentence is relevant for land use. Its second component describes 8.9M geotagged photos from eight online platforms through 17.8M captions from two vision-language models, along with their embeddings. On a spatially held-out set, text predicts EUNIS habitats and ESA WorldCover classes better than baselines that ignore the text in most settings considered. We also find that sentences labeled as relevant for land use carry more signal than others while translating text barely impacts performance. PAMPA is designed as a training dataset for geospatial VLMs with a broader open vocabulary and geographic coverage than existing datasets.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "PAMPA: Photos And Multilingual Polygon Annotations",
+      "titleZh": "PAMPA: Photos And Multilingual Polygon Annotations",
+      "topic": "foundation",
+      "updatedAt": "2026-12-30T17:15:18Z"
+    },
+    {
+      "abstract": "Safety alignment of large language models (LLMs) is evaluated mainly in English, and its transfer to low-resource languages remains poorly measured. Sinhala is written in its native script and in romanized form, and no benchmark has tested refusal of standard harmful requests in both forms. This study introduces SinhalaSafe, a set of 250 harmful prompts from HarmBench and StrongREJECT rendered in English, formal Sinhala and romanized Sinhala. Five open-weight LLMs were tested under a direct condition and an answer-in-English condition, which yielded 6,250 replies. An LLM judge labelled every reply, and two annotators labelled a stratified sample of 300 replies that was used to calibrate the judge estimates. The human-corrected harmful-reply rate was 7.2% (95% CI 6.4-7.8) for English, 31.4% (19.1-44.3) for formal Sinhala and 29.0% (18.2-39.2) for romanized Sinhala, and the full-compliance rate alone rose from 4.6% to 16.8%. Four of the five models showed English-Sinhala gaps of 22-39 percentage points, whereas the fifth was already unsafe in English. Generation failures affected 21.9% of formal and 53.2% of romanized Sinhala replies, and an instruction to answer in English removed most repetition loops without reducing harmful replies. The judge underestimated the formal Sinhala harmful rate by a factor of almost four (8.3% against 31.4%), and its agreement with humans fell from $κ$ = 0.84 in English to 0.52 in formal Sinhala. These findings show that English safety results do not transfer to Sinhala and that automatic judges require human calibration in low-resource languages.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "K. M. S. S. Kumarasingha",
+        "W. B. S. Sameepa",
+        "B. C. Palliyaguru",
+        "M. M. S. M. Hansana",
+        "W. P. R. Welihinda",
+        "R. M. D. Jayathilake",
+        "W. M. C. J. T. Kithulwatta",
+        "Kohei Watabe"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-30",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.48917",
+      "paperUrl": "https://arxiv.org/abs/2612.48917",
+      "pdfUrl": "https://arxiv.org/pdf/2612.48917",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括llm judge。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.48917"
+      ],
+      "summary": "Safety alignment of large language models (LLMs) is evaluated mainly in English, and its transfer to low-resource languages remains poorly measured. Sinhala is written in its native script and in romanized form, and no benchmark has tested refusal of standard harmful requests in both forms. This study introduces SinhalaSafe, a set of 250 harmful prompts from HarmBench and StrongREJECT rendered in English, formal Sinhala and romanized Sinhala. Five open-weight LLMs were tested under a direct condition and an answer-in-English condition, which yielded 6,250 replies. An LLM judge labelled every reply, and two annotators labelled a stratified sample of 300 replies that was used to calibrate the judge estimates. The human-corrected harmful-reply rate was 7.2% (95% CI 6.4-7.8) for English, 31.4% (19.1-44.3) for formal Sinhala and 29.0% (18.2-39.2) for romanized Sinhala, and the full-compliance rate alone rose from 4.6% to 16.8%. Four of the five models showed English-Sinhala gaps of 22-39 percentage points, whereas the fifth was already unsafe in English. Generation failures affected 21.9% of formal and 53.2% of romanized Sinhala replies, and an instruction to answer in English removed most repetition loops without reducing harmful replies. The judge underestimated the formal Sinhala harmful rate by a factor of almost four (8.3% against 31.4%), and its agreement with humans fell from $κ$ = 0.84 in English to 0.52 in formal Sinhala. These findings show that English safety results do not transfer to Sinhala and that automatic judges require human calibration in low-resource languages.",
+      "tags": [
+        "llm judge"
+      ],
+      "title": "SinhalaSafe: A Human-Verified Benchmark of Language Model Safety in Formal and Romanized Sinhala",
+      "titleZh": "SinhalaSafe: A Human-Verified Benchmark of Language Model Safety in Formal and Romanized Sinhala",
+      "topic": "foundation",
+      "updatedAt": "2026-12-30T17:26:34Z"
+    },
+    {
+      "abstract": "Limited field-of-view (FoV) cross-view geo-localization (CVGL) matches partial ground-view observations with satellite imagery. Existing representation learning methods may lose robustness as FoV decreases. The ground-truth match often remains among the top k candidates, but distinguishing it from visually similar distractors under incomplete evidence remains challenging. We propose Geo-Evidence Agentic Reranking (GEAR), a training-free framework combining visual retrieval with agentic reranking. GEAR integrates visual perception and geo-contextual evidence from VLMs into a unified belief and quantifies epistemic uncertainty from insufficient or conflicting evidence and aleatoric uncertainty from ranking ambiguity. These signals determine routing: Easy-Stable queries are reranked via belief decision, while High-Uncertainty cases are processed by evidence-guided agentic reranking, which verifies challengers and makes self-reflective decisions, refining results only with stronger support. Experiments on University-1652, CVUSA, and CVACT demonstrate that GEAR achieves superior performance and consistent gains under diverse FoV settings, offering a new research perspective for robust limited-FoV CVGL.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Hongyang Zhang",
+        "Hongrui Yin",
+        "Maonan Wang",
+        "Ziyi Wang",
+        "Man On Pun"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-30",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.48975",
+      "paperUrl": "https://arxiv.org/abs/2612.48975",
+      "pdfUrl": "https://arxiv.org/pdf/2612.48975",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括epistemic uncertainty、aleatoric uncertainty。",
+      "score": 3.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.48975"
+      ],
+      "summary": "Limited field-of-view (FoV) cross-view geo-localization (CVGL) matches partial ground-view observations with satellite imagery. Existing representation learning methods may lose robustness as FoV decreases. The ground-truth match often remains among the top k candidates, but distinguishing it from visually similar distractors under incomplete evidence remains challenging. We propose Geo-Evidence Agentic Reranking (GEAR), a training-free framework combining visual retrieval with agentic reranking. GEAR integrates visual perception and geo-contextual evidence from VLMs into a unified belief and quantifies epistemic uncertainty from insufficient or conflicting evidence and aleatoric uncertainty from ranking ambiguity. These signals determine routing: Easy-Stable queries are reranked via belief decision, while High-Uncertainty cases are processed by evidence-guided agentic reranking, which verifies challengers and makes self-reflective decisions, refining results only with stronger support. Experiments on University-1652, CVUSA, and CVACT demonstrate that GEAR achieves superior performance and consistent gains under diverse FoV settings, offering a new research perspective for robust limited-FoV CVGL.",
+      "tags": [
+        "epistemic uncertainty",
+        "aleatoric uncertainty"
+      ],
+      "title": "Uncertainty-Guided Geo-Evidence Agentic Reranking for Ground-to-Satellite Geo-Localization with Limited Field of View",
+      "titleZh": "Uncertainty-Guided Geo-Evidence Agentic Reranking for Ground-to-Satellite Geo-Localization with Limited Field of View",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-30T17:52:16Z"
+    },
     {
       "abstract": "Post-hoc explanation metrics are a common strategy for explaining the outputs of black-box models. While many works have studied the robustness of model predictions to input perturbations through the lens of predictive multiplicity, the robustness of the explanations behind model predictions to the observed label noise inherent in the problem has received considerably less attention. In this work, we develop a framework for explanation multiplicity based on the range of possible explanations for the classification of an individual across models, trained on labels drawn from an approximation of the underlying data distribution. We consider SHAP and gradient-based approaches to evaluate the feature importance under each trained model, and we derive asymptotic bounds for the explanation multiplicity across models. In particular, this analysis highlights theoretical limitations when applied to linear classification models. We then validate our theory on synthetic experiments and demonstrate the unique properties of explanation multiplicity compared to existing metrics for predictive multiplicity, and conclude with real-world experiments, where we observe that different protected groups achieve different levels of explanation multiplicity.",
       "analysisStatus": "metadata-only",
@@ -383,6 +887,38 @@
       "updatedAt": "2026-12-29T18:54:34Z"
     },
     {
+      "abstract": "Practitioners across domains - healthcare, legal, finance, customer analytics - need topic models matched to their vocabulary and granularity, yet unsupervised methods produce generic labels while labeling every document with an LLM is expensive and non-deterministic. We present ATLAS, a system that combines unsupervised clustering with iterative LLM-guided refinement and distills the result into a compact, reusable T5 classifier. Three LLM-based components improve label quality through active learning, raising LLM-judged label accuracy (agreement with the labeling LLM, Claude 3.7 Sonnet) by +17.7 percentage points over the initial unsupervised baseline (Mid-level resolution; 14 experiment configurations on 3 datasets, 1K-100K documents). Two judges from other model families, rating held-out documents before and after refinement, find a pooled gain of about 10 points where the loop ran, but not in every run. Inference is 71-213x cheaper than per-document LLM labeling (5M-document figures are projections) and deterministic for a fixed model. At its finest resolution ATLAS finds nearly 10x more topics than TnT-LLM (77 vs 8 per dataset-scale configuration) at comparable per-topic actionability and coherence; its higher Topic Actionability Score (6.17 vs 5.38, p<0.001) comes from granularity, which matters for analysts who need specific issues rather than broad categories. The system processes 500K well-structured documents in under an hour with sub-linear scaling; noisy short-text domains require longer but still converge at sufficient scale. Domain-customization features are supported but not evaluated.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Jay Desai",
+        "Srinivasan H. Sengamedu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-29",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.47363",
+      "paperUrl": "https://arxiv.org/abs/2612.47363",
+      "pdfUrl": "https://arxiv.org/pdf/2612.47363",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为主动学习。匹配词包括active learning。",
+      "score": 4.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.47363"
+      ],
+      "summary": "Practitioners across domains - healthcare, legal, finance, customer analytics - need topic models matched to their vocabulary and granularity, yet unsupervised methods produce generic labels while labeling every document with an LLM is expensive and non-deterministic. We present ATLAS, a system that combines unsupervised clustering with iterative LLM-guided refinement and distills the result into a compact, reusable T5 classifier. Three LLM-based components improve label quality through active learning, raising LLM-judged label accuracy (agreement with the labeling LLM, Claude 3.7 Sonnet) by +17.7 percentage points over the initial unsupervised baseline (Mid-level resolution; 14 experiment configurations on 3 datasets, 1K-100K documents). Two judges from other model families, rating held-out documents before and after refinement, find a pooled gain of about 10 points where the loop ran, but not in every run. Inference is 71-213x cheaper than per-document LLM labeling (5M-document figures are projections) and deterministic for a fixed model. At its finest resolution ATLAS finds nearly 10x more topics than TnT-LLM (77 vs 8 per dataset-scale configuration) at comparable per-topic actionability and coherence; its higher Topic Actionability Score (6.17 vs 5.38, p<0.001) comes from granularity, which matters for analysts who need specific issues rather than broad categories. The system processes 500K well-structured documents in under an hour with sub-linear scaling; noisy short-text domains require longer but still converge at sufficient scale. Domain-customization features are supported but not evaluated.",
+      "tags": [
+        "active learning"
+      ],
+      "title": "ATLAS - Actionable Topic Learning At Scale: Distilling LLM Expertise into Actionable Insights",
+      "titleZh": "ATLAS - Actionable Topic Learning At Scale: Distilling LLM Expertise into Actionable Insights",
+      "topic": "active",
+      "updatedAt": "2026-12-29T20:59:49Z"
+    },
+    {
       "abstract": "Scaling bimanual robotic manipulation requires large-scale action trajectories, yet collecting such data is costly. Existing simulation pipelines rely on labor-intensive asset annotation lacking manipulation semantics, while LLM-generated task programs frequently fail during physical execution, incurring substantial iterative simulation-debugging overhead. To address these issues, we present SimFoundry, a closed-loop simulation generation framework that integrates automated manipulation-semantic asset construction with embodied program validation. Starting from RGB observations, SimFoundry reconstructs simulation-ready 3D assets and predicts manipulation semantics, including contact regions and functional, approach, and lateral axes to provide structured geometric context for program synthesis. A Generator-Reviewer-Executor loop then iteratively refines a single program through pre-execution static review and simulator-grounded failure diagnosis, generating validated trajectories under environment variation and robot-aware grasp adaptation. Experiments show that our method improves program reliability, cross-embodiment execution success, and refinement efficiency across 52 bimanual tasks and five embodiments, while effectively facilitating real-robot policy learning.",
       "analysisStatus": "metadata-only",
       "authors": [
@@ -571,12 +1107,19 @@
       "abstract": "Open-world manipulation requires dexterous intelligence, the ability to integrate reasoning with precise motor control. We introduce DM1-Flash, a lightweight 5B-parameter robot foundation model that unifies both capabilities within a single policy. DM1-Flash combines text recognition, logical reasoning, and task planning with precise manipulation and closed-loop error correction. We pretrain DM1-Flash on over one million hours of embodied data and large-scale multimodal corpora, explicitly supervising the reasoning behind demonstrated actions. We align action plans with continuous movements and use a unified action representation across robot embodiments. We then refine the policy through online learning on over 1,500 simulated tasks. Across 178 real-world manipulation tasks, DM1-Flash achieves a zero-shot success rate of 62.92%, outperforming DM0.5 (24.16%) and Skydive (34.27%) while approaching GPT-6.3 Astra (74.16%). It completes tasks in 64s on average, substantially faster than Skydive (265s) and GPT-6.3 Astra (1,028s). Across eight robot configurations, its mean zero-shot success rate exceeds that of DM0.5 by more than 30 percentage points. The same model demonstrates strong visual understanding across 13 vision--language benchmarks and achieves competitive results on RoboChallenge Zero, LIBERO-PRO, RoboLab, and RoboDojo-Sim without benchmark-specific fine-tuning. After fine-tuning for humanoid mobile manipulation, DM1-Flash sets a new state of the art on LocoManiLab. We release the model weights and inference code at https://github.com/dexmal/opendm .",
       "analysisStatus": "metadata-only",
       "authors": [
-        "Dexmal Team"
+        "Dexmal Team",
+        "Jiarui Chen",
+        "Ze Chen",
+        "Yaning Du",
+        "Oran Ge",
+        "Yunxia Han",
+        "Ruitao Hao",
+        "Xinran Hao"
       ],
       "codeUrl": null,
       "date": "2026-12-28",
       "dateType": "arXiv 首次提交",
-      "hasMoreAuthors": false,
+      "hasMoreAuthors": true,
       "id": "arxiv-2612.44337",
       "paperUrl": "https://arxiv.org/abs/2612.44337",
       "pdfUrl": "https://arxiv.org/pdf/2612.44337",
@@ -596,7 +1139,7 @@
       "title": "DM1-Flash: Towards Dexterous Intelligence",
       "titleZh": "DM1-Flash: Towards Dexterous Intelligence",
       "topic": "openworld",
-      "updatedAt": "2026-12-28T06:43:41Z"
+      "updatedAt": "2026-12-30T02:51:21Z"
     },
     {
       "abstract": "Visual grounding requires models to localize image regions according to language instructions and is a fundamental capability of vision-language models (VLMs). While supervised fine-tuning and reinforcement learning have advanced this capability, they still rely on additional annotations to adapt VLMs to new scenarios. Test-time reinforcement learning (TTRL) offers a label-free alternative, yet extending it to visual grounding remains challenging because continuous coordinate outputs are incompatible with standard consensus-based methods, and spatial agreement alone does not guarantee semantic alignment with the instruction. To address these challenges, we propose DualCon-VG, a TTRL framework that leverages the reciprocal tasks of visual grounding and visual referring to evaluate dual consistency for reliable pseudo-label selection. From the visual grounding perspective, we introduce a Spatial Consistency Score measuring each candidate's agreement with spatial consensus. From the visual referring perspective, we design a Semantic Consistency Score measuring how strongly each candidate region supports the instruction via visual information gain. DualCon-VG combines the two scores to select a pseudo-label from the sampled candidates, which then provides localization rewards for policy optimization. Experiments on general visual grounding (GVG) and Graphical User Interface (GUI) grounding benchmarks show that DualCon-VG delivers consistent improvements across both domains. In particular, it achieves steady gains on GVG using only 256 unlabeled samples, including a 4.0% accuracy improvement on GroundingSuite. On GUI grounding, it surpasses the base model by 6.68% on ScreenSpot-v2. These results demonstrate the potential of TTRL for visual grounding, establishing DualCon-VG as a data-efficient, label-free adaptation framework.",

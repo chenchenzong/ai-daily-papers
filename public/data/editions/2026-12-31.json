@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-31",
+  "generatedAt": "2026-12-31T05:59:16Z",
+  "headline": "今日关注：不确定性与校准",
+  "papers": [
+    {
+      "abstract": "Reliable calibration of low cost sensors mounted on vehicles is essential for road level air quality monitoring. Sensor response lag and vehicle motion can cause current readings to retain information from recent exposures, while reliable reference labels remain limited. Existing calibration methods mainly rely on static mappings or implicit temporal representations, providing limited means to model historical influence explicitly or exploit unlabeled trajectories without treating mixed concentration readings as reference targets. We therefore propose the Mobility Aware Residual Inversion Network (MobiRIN), a mechanism informed framework for mobile NO2 sensor calibration. MobiRIN derives a context conditioned apparent response from electrode signals and uses Mobility Adaptive Mamba2 to model sensor dynamics under irregular sampling and vehicle motion, enabling estimation of the overall historical influence and relative contributions of recent observations for finite memory calibration. Masked electrode pretraining further learns sensor dynamics and mobility patterns from unlabeled trajectories before supervised calibration, while bounded refinement and heteroscedastic uncertainty estimation improve calibration flexibility and characterize sample dependent reliability. Experiments using Guangzhou vehicle trajectories for pretraining and collocation measurements for evaluation show that MobiRIN achieves an MAE of 7.86 ppb, an RMSE of 9.97 ppb, and an sMAPE of 0.22, improving these metrics by 5.76%, 4.50%, and 4.35%, respectively, over the strongest baseline. Sensitivity and ablation studies further support the selected settings and the complementary contributions of the proposed components. These results demonstrate the effectiveness of mechanism informed historical contribution modeling for mobile sensor calibration under limited reference supervision.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-30T09:54:19Z",
+      "authors": [
+        "Yuzhuang Pian",
+        "Taiyu Wang",
+        "Qihang Li",
+        "Ruhui Cao",
+        "Yonghong Liu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-30",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.48127",
+      "paperUrl": "https://arxiv.org/abs/2612.48127",
+      "pdfUrl": "https://arxiv.org/pdf/2612.48127",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实Mobility Adaptive Mamba2是如何处理不规则采样间隔以及车辆运动对传感器响应的影响的具体实现细节。",
+      "relevance": "在标注预算受限的场景下，可对比MobiRIN与传统校准方法在相同数量的协同测量标签下的校准误差，以评估其在降低参考标签需求方面的优势。",
+      "score": 7.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.48127"
+      ],
+      "summary": "针对车辆上低成本NO2传感器因响应滞后和运动导致的历史信息残留，以及参考标签稀缺的问题，作者提出了MobiRIN框架，通过Mobility Adaptive Mamba2建模不规则采样下的传感器动态，并利用掩码电极预训练从无标签轨迹中学习迁移模式。实验在广州车辆轨迹上预训练、对比实验以协同测量为参考，MobiRIN实现MAE 7.86 ppb、RMSE 9.97 ppb、sMAPE 0.22，分别比最强基线提升5.76%、4.50%和4.35%。敏感性与消融实验验证了各组件的贡献，表明机制化的历史贡献建模在有限监督下有效提升移动传感器校准精度。",
+      "tags": [
+        "移动传感器校准",
+        "历史贡献建模",
+        "无标签预训练",
+        "不确定性估计",
+        "机制驱动"
+      ],
+      "title": "From Mixed Readings to Reliable NO2 Estimates: Mechanism-Informed Historical Contribution Modeling for Mobile Sensor Calibration",
+      "titleZh": "MobiRIN：机制驱动的移动NO2传感器校准",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-30T09:54:19Z"
+    }
+  ],
+  "searchWindow": "arXiv 检索范围为 2026-12-25 至 2026-12-31，按论文编号合并版本。",
+  "selection": {
+    "candidates": 79,
+    "limit": 18,
+    "windowDays": 7
+  },
+  "summary": "本期收录 1 篇，建议先读《MobiRIN：机制驱动的移动NO2传感器校准》。针对车辆上低成本NO2传感器因响应滞后和运动导致的历史信息残留，以及参考标签稀缺的问题，作者提出了MobiRIN框架，通过Mobility Adaptive Mamba2建模不规则采样下的传感器动态，并利用掩码电极预训练从无标签轨迹中学习迁移模式。实验在广州车辆轨迹上预训练、对比实验以协同测量为参考，MobiRIN实现MAE 7.86 ppb、RMSE 9.97 ppb、sMAPE 0.22，分别比最强基线提升5.76%、4.50%和4.35%。敏感性与消融实验验证了各组件的贡献，表明机制化的历史贡献建模在有限监督下有效提升移动传感器校准精度。 需核实Mobility Adaptive Mamba2是如何处理不规则采样间隔以及车辆运动对传感器响应的影响的具体实现细节。"
+}
