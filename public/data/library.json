@@ -1,6 +1,746 @@
 {
-  "generatedAt": "2026-12-31T05:59:16Z",
+  "generatedAt": "2027-01-01T06:29:45Z",
   "papers": [
+    {
+      "abstract": "Biomedical research increasingly depends on synthesizing gene knowledge scattered across rapidly expanding biomedical literature. Expert-curated resources provide valuable gene summaries, but manual curation struggles to keep pace with new data. Existing AI-based methods have limitations: ontology-based approaches are constrained by incomplete annotations, sequence-based models lack explicit literature references, and task-specific models are difficult to update and trace. We present GeneScholar, an LLM-driven tool that synthesizes gene knowledge from publicly available literature for biomedical research. GeneScholar prioritizes gene-relevant articles and uses three instances of the same general-purpose LLM to extract, verify, and aggregate gene knowledge without task-specific fine-tuning. It produces coherent summaries in which each statement is linked to supporting sources, and these summaries can be embedded for diverse gene-related research tasks. Applied to 19,323 human genes, GeneScholar built a large-scale gene knowledge resource. Compared with expert-curated gene summaries from the authoritative databases NCBI Gene and UniProt, GeneScholar-generated summaries received higher overall-quality scores evaluated by LLMs. The embeddings of GeneScholar-generated summaries consistently outperformed those derived from expert-curated database summaries across a range of downstream tasks, including gene-gene and protein-protein interaction prediction on four datasets, survival prediction in four disease cohorts, and a series of cell-type and cell-state analyses across two single-cell datasets. Together, these results establish GeneScholar as an effective, efficient, and traceable automated tool for biomedical research. GeneScholar and all generated summaries are freely available at https://genescholar.pages.dev/.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Wuchao Liu",
+        "Jihong Guan",
+        "Shuigeng Zhou"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-31",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.49539",
+      "paperUrl": "https://arxiv.org/abs/2612.49539",
+      "pdfUrl": "https://arxiv.org/pdf/2612.49539",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.49539"
+      ],
+      "summary": "Biomedical research increasingly depends on synthesizing gene knowledge scattered across rapidly expanding biomedical literature. Expert-curated resources provide valuable gene summaries, but manual curation struggles to keep pace with new data. Existing AI-based methods have limitations: ontology-based approaches are constrained by incomplete annotations, sequence-based models lack explicit literature references, and task-specific models are difficult to update and trace. We present GeneScholar, an LLM-driven tool that synthesizes gene knowledge from publicly available literature for biomedical research. GeneScholar prioritizes gene-relevant articles and uses three instances of the same general-purpose LLM to extract, verify, and aggregate gene knowledge without task-specific fine-tuning. It produces coherent summaries in which each statement is linked to supporting sources, and these summaries can be embedded for diverse gene-related research tasks. Applied to 19,323 human genes, GeneScholar built a large-scale gene knowledge resource. Compared with expert-curated gene summaries from the authoritative databases NCBI Gene and UniProt, GeneScholar-generated summaries received higher overall-quality scores evaluated by LLMs. The embeddings of GeneScholar-generated summaries consistently outperformed those derived from expert-curated database summaries across a range of downstream tasks, including gene-gene and protein-protein interaction prediction on four datasets, survival prediction in four disease cohorts, and a series of cell-type and cell-state analyses across two single-cell datasets. Together, these results establish GeneScholar as an effective, efficient, and traceable automated tool for biomedical research. GeneScholar and all generated summaries are freely available at https://genescholar.pages.dev/.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "GeneScholar: an LLM-driven gene summarization tool for biomedical research",
+      "titleZh": "GeneScholar: an LLM-driven gene summarization tool for biomedical research",
+      "topic": "foundation",
+      "updatedAt": "2026-12-31T01:25:04Z"
+    },
+    {
+      "abstract": "Uncertainty in full-waveform inversion (FWI) arises from multiple sources and affects decisions in subsurface energy and environmental applications. Advances in machine learning (ML) have enabled flexible approaches to uncertainty quantification (UQ) with rapid prediction. However, how different ML methods represent uncertainty sources in FWI remains insufficiently understood, limiting meaningful comparison and the use of their estimates in subsurface interpretation. This study investigates Monte Carlo (MC) dropout, deep ensembles, a conditional normalizing flow (cNF), and a cNF ensemble in learned two-dimensional acoustic FWI. The methods achieved similar reconstruction accuracy, comparable to multi-scale FWI. The analysis distinguishes epistemic uncertainty about the learned inverse relation from aleatoric variability associated with observation noise and inversion non-uniqueness. For point-estimate networks, MC dropout and deep ensembles provide epistemic proxies through predictor disagreement. A single cNF estimates conditional aleatoric variability, whereas a cNF ensemble represents both kinds of uncertainty. These interpretations are further supported by controlled experiments in which increasing training-set size reduced the epistemic proxies, while stronger observation noise increased the cNF aleatoric estimates. The resulting uncertainty magnitudes are therefore not interchangeable across methods and should be interpreted in light of the uncertainty terms represented by each method. By partitioning predictive uncertainty into aleatoric and epistemic terms, this study provides a framework for understanding the capabilities and limitations of different ML-based UQ methods. It offers a basis for choosing methods suited to the uncertainty sources of interest, and interpreting the reliability of reconstructed subsurface features.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Sihong Wu",
+        "Mauricio Araya-Polo",
+        "Laurent Demanet",
+        "Aimé Fournier"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-31",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.49659",
+      "paperUrl": "https://arxiv.org/abs/2612.49659",
+      "pdfUrl": "https://arxiv.org/pdf/2612.49659",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括epistemic uncertainty、uncertainty quantification、predictive uncertainty。",
+      "score": 4.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.49659"
+      ],
+      "summary": "Uncertainty in full-waveform inversion (FWI) arises from multiple sources and affects decisions in subsurface energy and environmental applications. Advances in machine learning (ML) have enabled flexible approaches to uncertainty quantification (UQ) with rapid prediction. However, how different ML methods represent uncertainty sources in FWI remains insufficiently understood, limiting meaningful comparison and the use of their estimates in subsurface interpretation. This study investigates Monte Carlo (MC) dropout, deep ensembles, a conditional normalizing flow (cNF), and a cNF ensemble in learned two-dimensional acoustic FWI. The methods achieved similar reconstruction accuracy, comparable to multi-scale FWI. The analysis distinguishes epistemic uncertainty about the learned inverse relation from aleatoric variability associated with observation noise and inversion non-uniqueness. For point-estimate networks, MC dropout and deep ensembles provide epistemic proxies through predictor disagreement. A single cNF estimates conditional aleatoric variability, whereas a cNF ensemble represents both kinds of uncertainty. These interpretations are further supported by controlled experiments in which increasing training-set size reduced the epistemic proxies, while stronger observation noise increased the cNF aleatoric estimates. The resulting uncertainty magnitudes are therefore not interchangeable across methods and should be interpreted in light of the uncertainty terms represented by each method. By partitioning predictive uncertainty into aleatoric and epistemic terms, this study provides a framework for understanding the capabilities and limitations of different ML-based UQ methods. It offers a basis for choosing methods suited to the uncertainty sources of interest, and interpreting the reliability of reconstructed subsurface features.",
+      "tags": [
+        "epistemic uncertainty",
+        "uncertainty quantification",
+        "predictive uncertainty"
+      ],
+      "title": "On the Meaning of Uncertainty in Machine-Learning-Based Full-Waveform Inversion",
+      "titleZh": "On the Meaning of Uncertainty in Machine-Learning-Based Full-Waveform Inversion",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-31T03:10:47Z"
+    },
+    {
+      "abstract": "Single-cell studies rest on five common analyses, namely cell annotation, cell-cell interaction, perturbation, microenvironment, and lineage. Large language models (LLMs) offer a new route to these analyses, because they carry the knowledge of the literature and can read a cell as a list of gene names. This knowledge, however, describes genes in general, such as the cell types they mark, whereas the answer in an analysis often depends on the measured state of the cells. It is therefore unclear whether and how well LLMs can carry out these analyses. Here we present CellExam, a benchmark of 6,803 questions in five tasks from 18 public human and mouse datasets, and we evaluate ten LLMs, two single-cell foundation models, and two linear models. We draw four takeaways. (1) The best LLMs exceed random selection in all five tasks, but a linear model is ahead of every LLM in 9 of the 13 subtasks. (2) The knowledge of an LLM is worth hundreds of labeled examples in cell annotation, cell-cell interaction, and identifying a perturbation from its response, but only about two in predicting which genes a perturbation changes. (3) LLMs answer mainly from the gene names, not from the expression values. (4) LLMs do well when textbook knowledge of the shown genes gives the answer, but poorly when the answer depends on the measured state of the cells. We release the questions, the answers of all models, and the construction pipeline as a common yardstick for future LLMs and agents.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Zehong Wang",
+        "Xiaoguang Guo",
+        "Ziming Li",
+        "Ziyu Zeng",
+        "Weixiang Sun",
+        "Fang Wu",
+        "Zheyuan Zhang",
+        "Kyrie Zhao"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-31",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": true,
+      "id": "arxiv-2612.49864",
+      "paperUrl": "https://arxiv.org/abs/2612.49864",
+      "pdfUrl": "https://arxiv.org/pdf/2612.49864",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.49864"
+      ],
+      "summary": "Single-cell studies rest on five common analyses, namely cell annotation, cell-cell interaction, perturbation, microenvironment, and lineage. Large language models (LLMs) offer a new route to these analyses, because they carry the knowledge of the literature and can read a cell as a list of gene names. This knowledge, however, describes genes in general, such as the cell types they mark, whereas the answer in an analysis often depends on the measured state of the cells. It is therefore unclear whether and how well LLMs can carry out these analyses. Here we present CellExam, a benchmark of 6,803 questions in five tasks from 18 public human and mouse datasets, and we evaluate ten LLMs, two single-cell foundation models, and two linear models. We draw four takeaways. (1) The best LLMs exceed random selection in all five tasks, but a linear model is ahead of every LLM in 9 of the 13 subtasks. (2) The knowledge of an LLM is worth hundreds of labeled examples in cell annotation, cell-cell interaction, and identifying a perturbation from its response, but only about two in predicting which genes a perturbation changes. (3) LLMs answer mainly from the gene names, not from the expression values. (4) LLMs do well when textbook knowledge of the shown genes gives the answer, but poorly when the answer depends on the measured state of the cells. We release the questions, the answers of all models, and the construction pipeline as a common yardstick for future LLMs and agents.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "CellExam: Evaluating Large Language Models Across Five Single-Cell Tasks",
+      "titleZh": "CellExam: Evaluating Large Language Models Across Five Single-Cell Tasks",
+      "topic": "foundation",
+      "updatedAt": "2026-12-31T06:08:25Z"
+    },
+    {
+      "abstract": "Few-shot object counting (FSOC) and class-agnostic counting (CAC) aim to enumerate arbitrary or previously unseen categories from visual exemplars, language, multimodal cues, or implicit reference-less evidence. Architecture names and guidance modality alone do not explain how these systems count: the decisive differences lie in how target identity is represented, how it interacts with the query image, where object multiplicity is encoded, and how countable evidence is aggregated or verified. This review develops a two-axis framework that separates target-guidance form from dominant computational mechanism and organizes representative methods into four families: correspondence-driven conditioning; global relational and query-based reasoning; object-centric localization and verification; and semantic grounding with multimodal fusion. Across these families, we analyze a common target-to-count chain from guidance encoding to target representation, interaction, multiplicity-preserving evidence, and numerical decoding. This mechanism-level view exposes distinct bottlenecks, including support contamination and prototype drift, global distractor propagation, proposal and instance-separation errors, and the semantic-enumeration gap. Published MAE/RMSE results are interpreted as protocol-conditioned evidence rather than a universal leaderboard. Reliability and computational claims are likewise separated by evidence type, with source-reported robustness and efficiency information documented in the Supplementary Material. We conclude with mechanism-derived requirements for uncertainty, auditability, selective verification, and controlled failure in open-world numerical perception.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-31T06:35:04Z",
+      "authors": [
+        "Gang Lyu",
+        "Kai Jiang",
+        "Qiang Chen"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-31",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.49900",
+      "paperUrl": "https://arxiv.org/abs/2612.49900",
+      "pdfUrl": "https://arxiv.org/pdf/2612.49900",
+      "priority": "explore",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实作者如何量化“支持污染”（support contamination）以及对应的实验设置细节。",
+      "relevance": "在标注预算实验中，可对比不同数量的少样本示例（如1、3、5 张）对计数准确性（MAE）和不确定性度量的影响，以验证文中提出的支持污染和原型漂移对预算敏感性的假设。",
+      "score": 6.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.49900"
+      ],
+      "summary": "针对少样本目标计数（FSOC）和类别无关计数（CAC）在开放视觉场景中的不确定性与可审计性问题，作者提出以目标引导形式和主导计算机制两条轴线的框架，将现有方法归为四类：对应驱动的条件化、全局关系与查询推理、以目标为中心的定位与验证、以及多模态语义融合。通过对引导编码、目标表征、交互、乘数保留证据以及数值解码的全链路分析，指出支持污染、原型漂移、全局干扰传播、提案与实例分离错误以及语义枚举鸿沟等关键瓶颈，并将公开的 MAE/RMSE 结果视为特定协议下的证据而非通用排行榜。文献还整理了源码报告的鲁棒性与效率信息，提出针对开放世界数值感知的可靠性需求，包括不确定性评估、审计、选择性验证和受控失效。",
+      "tags": [
+        "少样本计数",
+        "类别无关计数",
+        "数值感知",
+        "不确定性",
+        "开放世界"
+      ],
+      "title": "Few-Shot and Class-Agnostic Object Counting: A Mechanism-Driven Survey toward Reliable Open-World Numerical Perception",
+      "titleZh": "少样本与类别无关目标计数：机制驱动的综述",
+      "topic": "openworld",
+      "updatedAt": "2026-12-31T06:35:04Z"
+    },
+    {
+      "abstract": "Language model agents encounter incidental credentials in files, tickets, and logs during ordinary task execution. The same credential may require verbatim delivery in one context and withholding in another, even when the tool and destination remain fixed. We introduce StrayKeys, a counterfactual benchmark that isolates these shifts in disclosure obligations through controlled workspace and task variations, blind-verified by two annotators ($κ= 0.850$). Across six agents, paired evaluation reveals opposing disclosure behaviors behind aggregate leakage rates: agents distinguish 39.3%-68.2% of counterfactual flip pairs where the same credential is read in both variants, even though five frontier models read 98.2%-100.0% of trust sheets. Explicit Q1-Q3 policy prompting substantially reduces leakage on DeepSeek-V4-Pro, while pair-level tracking reveals how corrected disclosure errors coincide with newly introduced withholding errors. Static diagnostics further show that policy and consumer records substantially improve disclosure accuracy across two cross-vendor LLM judges. With pre-extracted evidence, both judges still exhibit positively associated disclosure actions across opposing contexts. StrayKeys provides a framework for distinguishing contextual credential handling from fixed disclosure or withholding tendencies; all code, data, and artifacts are publicly released.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Haonan Li",
+        "Hao Liu",
+        "Tianjun Sun",
+        "Yongqing Wang",
+        "Qisheng Zhang"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-31",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.49931",
+      "paperUrl": "https://arxiv.org/abs/2612.49931",
+      "pdfUrl": "https://arxiv.org/pdf/2612.49931",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括llm judge。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.49931"
+      ],
+      "summary": "Language model agents encounter incidental credentials in files, tickets, and logs during ordinary task execution. The same credential may require verbatim delivery in one context and withholding in another, even when the tool and destination remain fixed. We introduce StrayKeys, a counterfactual benchmark that isolates these shifts in disclosure obligations through controlled workspace and task variations, blind-verified by two annotators ($κ= 0.850$). Across six agents, paired evaluation reveals opposing disclosure behaviors behind aggregate leakage rates: agents distinguish 39.3%-68.2% of counterfactual flip pairs where the same credential is read in both variants, even though five frontier models read 98.2%-100.0% of trust sheets. Explicit Q1-Q3 policy prompting substantially reduces leakage on DeepSeek-V4-Pro, while pair-level tracking reveals how corrected disclosure errors coincide with newly introduced withholding errors. Static diagnostics further show that policy and consumer records substantially improve disclosure accuracy across two cross-vendor LLM judges. With pre-extracted evidence, both judges still exhibit positively associated disclosure actions across opposing contexts. StrayKeys provides a framework for distinguishing contextual credential handling from fixed disclosure or withholding tendencies; all code, data, and artifacts are publicly released.",
+      "tags": [
+        "llm judge"
+      ],
+      "title": "StrayKeys: Counterfactual Analysis of Policy-Grounded Credential Disclosure in Language Model Agents",
+      "titleZh": "StrayKeys: Counterfactual Analysis of Policy-Grounded Credential Disclosure in Language Model Agents",
+      "topic": "foundation",
+      "updatedAt": "2026-12-31T07:00:05Z"
+    },
+    {
+      "abstract": "Social media offers a complementary source for vaccine safety surveillance, capturing first-person adverse event reports in colloquial language. We present a pipeline that extracts vaccine adverse event mentions from social media posts, together with normalised clinical versions of each reaction, and maps these to the Medical Dictionary for Regulatory Activities (MedDRA). A fixed-logic mapping stage combines exact lexical lookup and SapBERT embedding similarity, with a SNOMED CT fallback, and works unchanged with any extraction model. We compared a commercial model (GPT-5 Nano) with two locally deployable open-weight models (Llama 3.1-8B, Qwen 2.5-7B) on vaccine-related posts from Reddit, Bluesky, YouTube and X. A mapping evaluation, in which an expert checked a stratified, reweighted sample of 283 of the 2,123 unique normalised reactions against their source posts, found 79.1% accuracy at the Lowest Level Term (LLT) and 89.4% at the Preferred Term (PT). Errors split almost evenly between extraction and mapping; with well-formed extractions, PT accuracy reached 94.3%. Accuracy was highest on reactions extracted by GPT-5 Nano (90.5% LLT, 93.0% PT), followed by Llama 3.1-8B (76.4%, 91.2%) and Qwen 2.5-7B (71.6%, 83.2%). An end-to-end evaluation scored all three models against expert annotation of 380 Reddit posts, counting missed and spurious reactions as well as miscoded ones. PT-level F1 was 0.67 for GPT-5 Nano, 0.56 for Llama 3.1-8B and 0.43 for Qwen 2.5-7B. GPT-5 Nano identified 85% of the gold reactions; the two open-weight models together identified 84%. GPT-5 Nano and Llama 3.1-8B lost more reactions at coding than by missing them, whereas Qwen 2.5-7B lost most by missing them. An ensemble of open-weight models could therefore match the commercial model's coverage, offering a practical, privacy-preserving alternative, with coding accuracy the main target for improvement.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Sedigh Khademi",
+        "Christopher Palmer",
+        "Muhammad Javed",
+        "Hazel Clothier",
+        "Jim Buttery",
+        "Gerardo Luis Dimaguila"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-31",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.50026",
+      "paperUrl": "https://arxiv.org/abs/2612.50026",
+      "pdfUrl": "https://arxiv.org/pdf/2612.50026",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.50026"
+      ],
+      "summary": "Social media offers a complementary source for vaccine safety surveillance, capturing first-person adverse event reports in colloquial language. We present a pipeline that extracts vaccine adverse event mentions from social media posts, together with normalised clinical versions of each reaction, and maps these to the Medical Dictionary for Regulatory Activities (MedDRA). A fixed-logic mapping stage combines exact lexical lookup and SapBERT embedding similarity, with a SNOMED CT fallback, and works unchanged with any extraction model. We compared a commercial model (GPT-5 Nano) with two locally deployable open-weight models (Llama 3.1-8B, Qwen 2.5-7B) on vaccine-related posts from Reddit, Bluesky, YouTube and X. A mapping evaluation, in which an expert checked a stratified, reweighted sample of 283 of the 2,123 unique normalised reactions against their source posts, found 79.1% accuracy at the Lowest Level Term (LLT) and 89.4% at the Preferred Term (PT). Errors split almost evenly between extraction and mapping; with well-formed extractions, PT accuracy reached 94.3%. Accuracy was highest on reactions extracted by GPT-5 Nano (90.5% LLT, 93.0% PT), followed by Llama 3.1-8B (76.4%, 91.2%) and Qwen 2.5-7B (71.6%, 83.2%). An end-to-end evaluation scored all three models against expert annotation of 380 Reddit posts, counting missed and spurious reactions as well as miscoded ones. PT-level F1 was 0.67 for GPT-5 Nano, 0.56 for Llama 3.1-8B and 0.43 for Qwen 2.5-7B. GPT-5 Nano identified 85% of the gold reactions; the two open-weight models together identified 84%. GPT-5 Nano and Llama 3.1-8B lost more reactions at coding than by missing them, whereas Qwen 2.5-7B lost most by missing them. An ensemble of open-weight models could therefore match the commercial model's coverage, offering a practical, privacy-preserving alternative, with coding accuracy the main target for improvement.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Extraction and Standardisation of Vaccine Reactions from Social Media Using Large Language Models",
+      "titleZh": "Extraction and Standardisation of Vaccine Reactions from Social Media Using Large Language Models",
+      "topic": "foundation",
+      "updatedAt": "2026-12-31T08:00:08Z"
+    },
+    {
+      "abstract": "Which improvements in automatic 3D car annotations carry over to detector training? DirectDraw asks a general-purpose vision-language model for oriented footprints in single-frame sensor views, without object proposals. It initializes vertical geometry from training-set statistics and refines it using object-centered views. In exploratory KITTI experiments at 0.7 IoU, replacing calibrated LiDAR heights with side-view estimates raised label 3D AP from 50.51 to 61.58 and the 3D AP of a SECOND detector trained on such labels from 57.23 to 65.75. Zoomed redrawing improved label bird's-eye-view (BEV) AP in a pre-specified test, but we detected no gain in the detector. With 100 manually labeled frames, self-training reached 73.00 3D AP, against 67.70 for manual labels alone and 66.40 when adding DirectDraw labels. In further pre-specified tests, claude-opus-5-6 exceeded claude-opus-5-5 by +46.79 BEV AP points on KITTI and +22.59 on K-Radar. Vertical geometry is thus a correctable source of error on KITTI, and annotations should also be judged by the detectors trained on them.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Yumin Han",
+        "Dong-Hee Paek"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-31",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.50067",
+      "paperUrl": "https://arxiv.org/abs/2612.50067",
+      "pdfUrl": "https://arxiv.org/pdf/2612.50067",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 4.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.50067"
+      ],
+      "summary": "Which improvements in automatic 3D car annotations carry over to detector training? DirectDraw asks a general-purpose vision-language model for oriented footprints in single-frame sensor views, without object proposals. It initializes vertical geometry from training-set statistics and refines it using object-centered views. In exploratory KITTI experiments at 0.7 IoU, replacing calibrated LiDAR heights with side-view estimates raised label 3D AP from 50.51 to 61.58 and the 3D AP of a SECOND detector trained on such labels from 57.23 to 65.75. Zoomed redrawing improved label bird's-eye-view (BEV) AP in a pre-specified test, but we detected no gain in the detector. With 100 manually labeled frames, self-training reached 73.00 3D AP, against 67.70 for manual labels alone and 66.40 when adding DirectDraw labels. In further pre-specified tests, claude-opus-5-6 exceeded claude-opus-5-5 by +46.79 BEV AP points on KITTI and +22.59 on K-Radar. Vertical geometry is thus a correctable source of error on KITTI, and annotations should also be judged by the detectors trained on them.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "DirectDraw: Evaluating Proposal-Free 3D Car Annotation with Vision-Language Models for Detector Training",
+      "titleZh": "DirectDraw: Evaluating Proposal-Free 3D Car Annotation with Vision-Language Models for Detector Training",
+      "topic": "foundation",
+      "updatedAt": "2026-12-31T08:45:44Z"
+    },
+    {
+      "abstract": "Large language models (LLMs) frequently produce confident yet incorrect answers, particularly after reinforcement learning (RL) post-training. Existing confidence calibration methods either require costly repeated sampling or couple confidence estimation with answer generation, limiting their practical applicability. In this paper, we propose Reinforcement Learning with Confidence Calibration (RLCC), a training framework that teaches LLMs to produce well-calibrated confidence scores alongside their reasoning. Our key insight is that LLMs can learn to assess their likelihood of solving a problem before generating any solution---mirroring the human ability to form an intuitive judgment upon first reading a question. We introduce a group-level L1 confidence reward and prove it is a proper scoring rule, guaranteeing that truthful confidence reporting is optimal. Through a systematic study of confidence placement---before versus after the answer---we show that before-answer confidence achieves calibration quality competitive with after-answer confidence while enabling more efficient inference in routing and cascading scenarios. Extensive experiments across two model families (1.5B--32B parameters) and six reasoning benchmarks demonstrate that RLCC simultaneously improves reasoning ability and calibration, reducing Expected Calibration Error by up to 65% relative to base models (51% relative to standard RL baselines).",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Chuang Zhang",
+        "Yihao Wei",
+        "Zhiming Ma",
+        "Henan Wang",
+        "Junyi Liu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-31",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.50123",
+      "paperUrl": "https://arxiv.org/abs/2612.50123",
+      "pdfUrl": "https://arxiv.org/pdf/2612.50123",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括confidence estimation、confidence calibration、calibration。",
+      "score": 4.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.50123"
+      ],
+      "summary": "Large language models (LLMs) frequently produce confident yet incorrect answers, particularly after reinforcement learning (RL) post-training. Existing confidence calibration methods either require costly repeated sampling or couple confidence estimation with answer generation, limiting their practical applicability. In this paper, we propose Reinforcement Learning with Confidence Calibration (RLCC), a training framework that teaches LLMs to produce well-calibrated confidence scores alongside their reasoning. Our key insight is that LLMs can learn to assess their likelihood of solving a problem before generating any solution---mirroring the human ability to form an intuitive judgment upon first reading a question. We introduce a group-level L1 confidence reward and prove it is a proper scoring rule, guaranteeing that truthful confidence reporting is optimal. Through a systematic study of confidence placement---before versus after the answer---we show that before-answer confidence achieves calibration quality competitive with after-answer confidence while enabling more efficient inference in routing and cascading scenarios. Extensive experiments across two model families (1.5B--32B parameters) and six reasoning benchmarks demonstrate that RLCC simultaneously improves reasoning ability and calibration, reducing Expected Calibration Error by up to 65% relative to base models (51% relative to standard RL baselines).",
+      "tags": [
+        "confidence estimation",
+        "confidence calibration",
+        "calibration"
+      ],
+      "title": "Teaching LLMs to Know What They Don't Know Before They Try",
+      "titleZh": "Teaching LLMs to Know What They Don't Know Before They Try",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-31T09:30:22Z"
+    },
+    {
+      "abstract": "Machine learning (ML) is widely used in research on building energy systems, but little is known about reproducibility and model evaluation practices in this field. Using a structured checklist, we assessed a stratified random sample of 215 journal articles published between 2017 and 2026 that applied supervised ML to building energy systems. Only 4% of articles openly shared their source code, 4% shared their own data, and 2% shared both. None of the nine code repositories provided instructions for reproducing the reported results. Although 59% of articles compared the proposed method with another statistical or ML model, only 6% included a naïve baseline. Uncertainty in individual model performance was reported in 19% of articles, uncertainty in performance differences in 1%, and a statistical test of performance differences in 3%. We found little evidence of systematic differences between open-access and closed-access articles. Journals should require authors to share data, code, and supporting documentation wherever possible and to report appropriate baseline comparisons and uncertainty estimates.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Gerald Schweiger",
+        "Paul Plantosar",
+        "Thomas Wedenig",
+        "Thomas Hirsch",
+        "Johannes Exenberger",
+        "Giacomo De Gobbi",
+        "Christoph Schlager",
+        "Georg Niess"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-31",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": true,
+      "id": "arxiv-2612.50230",
+      "paperUrl": "https://arxiv.org/abs/2612.50230",
+      "pdfUrl": "https://arxiv.org/pdf/2612.50230",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括uncertainty estimate。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.50230"
+      ],
+      "summary": "Machine learning (ML) is widely used in research on building energy systems, but little is known about reproducibility and model evaluation practices in this field. Using a structured checklist, we assessed a stratified random sample of 215 journal articles published between 2017 and 2026 that applied supervised ML to building energy systems. Only 4% of articles openly shared their source code, 4% shared their own data, and 2% shared both. None of the nine code repositories provided instructions for reproducing the reported results. Although 59% of articles compared the proposed method with another statistical or ML model, only 6% included a naïve baseline. Uncertainty in individual model performance was reported in 19% of articles, uncertainty in performance differences in 1%, and a statistical test of performance differences in 3%. We found little evidence of systematic differences between open-access and closed-access articles. Journals should require authors to share data, code, and supporting documentation wherever possible and to report appropriate baseline comparisons and uncertainty estimates.",
+      "tags": [
+        "uncertainty estimate"
+      ],
+      "title": "Reproducibility and Model Evaluation Practices in Machine Learning Research on Building Energy Systems",
+      "titleZh": "Reproducibility and Model Evaluation Practices in Machine Learning Research on Building Energy Systems",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-31T10:51:15Z"
+    },
+    {
+      "abstract": "Knowledge graph foundation models answer link-prediction queries on unseen graphs but do not indicate which answers are correct. A finite-sample certificate returns a subset of answers with a bounded error rate. Existing certified selection methods hold the model fixed, certifying few answers when top-ranked predictions are often wrong, whereas tuning on labeled queries consumes labels needed for certification. We propose \\method{}, a stage-decoupled framework combining label-free adaptation with certified selection. \\method{} first adapts the model to the target graph's known facts with its pretraining objective. It then spends part of the label budget to check that the adapted model's most confident answers are accurate, abstaining otherwise, and to fit a linear gate that ranks queries. Finally, conformal selection calibrated on uniformly sampled labels unread by earlier stages decides which answers to return. The model and gate can therefore change while the guarantee holds: with probability at least 0.9, at most 20\\% of returned answers are wrong. In two prospective ULTRA evaluations at equal budgets of 800 and 1{,}300 labels, \\method{} raised the family-averaged certified answer rate over the better of two baseline gates on the unmodified model by 1.49 and 1.66 percentage points on new graphs from twelve families used in development and 6.05 and 6.30 points on twelve new families, two of which contributed about three quarters of the gain. With no confidence check and identical label splits, adaptation raised this rate for ULTRA, TRIX and Flock on all five graph sets from these families at both budgets.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Xiaoli Yu",
+        "Chunlei Yu",
+        "Mao Wang",
+        "Jiamiao Liu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-31",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.50418",
+      "paperUrl": "https://arxiv.org/abs/2612.50418",
+      "pdfUrl": "https://arxiv.org/pdf/2612.50418",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括selective prediction。",
+      "score": 6.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.50418"
+      ],
+      "summary": "Knowledge graph foundation models answer link-prediction queries on unseen graphs but do not indicate which answers are correct. A finite-sample certificate returns a subset of answers with a bounded error rate. Existing certified selection methods hold the model fixed, certifying few answers when top-ranked predictions are often wrong, whereas tuning on labeled queries consumes labels needed for certification. We propose \\method{}, a stage-decoupled framework combining label-free adaptation with certified selection. \\method{} first adapts the model to the target graph's known facts with its pretraining objective. It then spends part of the label budget to check that the adapted model's most confident answers are accurate, abstaining otherwise, and to fit a linear gate that ranks queries. Finally, conformal selection calibrated on uniformly sampled labels unread by earlier stages decides which answers to return. The model and gate can therefore change while the guarantee holds: with probability at least 0.9, at most 20\\% of returned answers are wrong. In two prospective ULTRA evaluations at equal budgets of 800 and 1{,}300 labels, \\method{} raised the family-averaged certified answer rate over the better of two baseline gates on the unmodified model by 1.49 and 1.66 percentage points on new graphs from twelve families used in development and 6.05 and 6.30 points on twelve new families, two of which contributed about three quarters of the gain. With no confidence check and identical label splits, adaptation raised this rate for ULTRA, TRIX and Flock on all five graph sets from these families at both budgets.",
+      "tags": [
+        "selective prediction"
+      ],
+      "title": "Adapt, Then Certify: Stage-Decoupled Selective Prediction with Knowledge Graph Foundation Models on Unseen Graphs",
+      "titleZh": "Adapt, Then Certify: Stage-Decoupled Selective Prediction with Knowledge Graph Foundation Models on Unseen Graphs",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-31T12:57:04Z"
+    },
+    {
+      "abstract": "Many applications need several classification decisions about the same input. One natural approach is to run a frozen large language model (LLM) once and train a small classifier on its hidden states for each decision. It is unclear when this is worth the cost of running the LLM. We study banks of calibrated linear probes, mainly on text, with small stress tests on images and video. We ask how accurate they are, how many labels they need and what they cost to run. How much a shared pass saves depends on whose quality must be protected. In exploratory experiments, stopping every probe at one shared layer cut estimated inference time by 38-48% when the average validation area under the ROC curve (AUROC) was allowed to drop by at most 0.005. When every probe had to stay within that limit, the saving was only 0-16%. With 48 labelled records per probe, always using the same full-depth representation gave a higher average AUROC than our rule for choosing the layer and pooling on all three benchmarks we tested. This holds for samples that could be split for training, selection and calibration, and leaves out labels with too few usable samples. The fixed probe did not consistently beat zero-shot prompting. With full supervision, fine-tuned encoders reached a similar observed AUROC on two multi-label benchmarks at a much lower inference cost.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Vivek Singh",
+        "Weijia Chen"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-31",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.50433",
+      "paperUrl": "https://arxiv.org/abs/2612.50433",
+      "pdfUrl": "https://arxiv.org/pdf/2612.50433",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括calibration。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.50433"
+      ],
+      "summary": "Many applications need several classification decisions about the same input. One natural approach is to run a frozen large language model (LLM) once and train a small classifier on its hidden states for each decision. It is unclear when this is worth the cost of running the LLM. We study banks of calibrated linear probes, mainly on text, with small stress tests on images and video. We ask how accurate they are, how many labels they need and what they cost to run. How much a shared pass saves depends on whose quality must be protected. In exploratory experiments, stopping every probe at one shared layer cut estimated inference time by 38-48% when the average validation area under the ROC curve (AUROC) was allowed to drop by at most 0.005. When every probe had to stay within that limit, the saving was only 0-16%. With 48 labelled records per probe, always using the same full-depth representation gave a higher average AUROC than our rule for choosing the layer and pooling on all three benchmarks we tested. This holds for samples that could be split for training, selection and calibration, and leaves out labels with too few usable samples. The fixed probe did not consistently beat zero-shot prompting. With full supervision, fine-tuned encoders reached a similar observed AUROC on two multi-label benchmarks at a much lower inference cost.",
+      "tags": [
+        "calibration"
+      ],
+      "title": "Many Heads, One Pass: When Are Calibrated LLM Probes Worth Their Cost?",
+      "titleZh": "Many Heads, One Pass: When Are Calibrated LLM Probes Worth Their Cost?",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-31T13:05:51Z"
+    },
+    {
+      "abstract": "Assessing and certifying the performance of a learned model under distribution shifts is essential for its deployment. Existing approaches, however, are either empirical, and thus tied to the specific shifts on which they are evaluated, or provide certificates that are limited to unrealistic shifts and often too conservative to be informative. In this work, we derive precise finite-sample upper and lower bounds on the worst-case performance of a model over optimal transport ambiguity sets, which encompass standard Wasserstein ambiguity sets while also allowing us to capture semantic shifts such as rotations and occlusions. Our bounds require solely samples from the training distribution and hold simultaneously for all shift magnitudes, thus quantifying how performance degrades as the shift grows. We do so both with and without held-out data, and show that our bounds are asymptotically tight. We further specialize our results and characterize the out-of-distribution performance of the scenario approach, conformal prediction, and Pick-to-Learn. In experiments across models and tasks, including neural networks, conformal prediction, and the scenario approach, our bounds tightly enclose the true worst-case performance and, whenever existing certificates are available, improve upon them by a wide margin. Taken together, these findings show that assessing and certifying, typically pursued by separate lines of work, can be accomplished by one and the same quantity.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Han Xu",
+        "Nicolas Lanzetti",
+        "Dario Paccagnan"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-31",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.50624",
+      "paperUrl": "https://arxiv.org/abs/2612.50624",
+      "pdfUrl": "https://arxiv.org/pdf/2612.50624",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括conformal prediction。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.50624"
+      ],
+      "summary": "Assessing and certifying the performance of a learned model under distribution shifts is essential for its deployment. Existing approaches, however, are either empirical, and thus tied to the specific shifts on which they are evaluated, or provide certificates that are limited to unrealistic shifts and often too conservative to be informative. In this work, we derive precise finite-sample upper and lower bounds on the worst-case performance of a model over optimal transport ambiguity sets, which encompass standard Wasserstein ambiguity sets while also allowing us to capture semantic shifts such as rotations and occlusions. Our bounds require solely samples from the training distribution and hold simultaneously for all shift magnitudes, thus quantifying how performance degrades as the shift grows. We do so both with and without held-out data, and show that our bounds are asymptotically tight. We further specialize our results and characterize the out-of-distribution performance of the scenario approach, conformal prediction, and Pick-to-Learn. In experiments across models and tasks, including neural networks, conformal prediction, and the scenario approach, our bounds tightly enclose the true worst-case performance and, whenever existing certificates are available, improve upon them by a wide margin. Taken together, these findings show that assessing and certifying, typically pursued by separate lines of work, can be accomplished by one and the same quantity.",
+      "tags": [
+        "conformal prediction"
+      ],
+      "title": "Tight out-of-distribution assessment and certification of learning-based methods",
+      "titleZh": "Tight out-of-distribution assessment and certification of learning-based methods",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-31T14:53:16Z"
+    },
+    {
+      "abstract": "Code review is a fundamental practice in modern software development, yet generating high-quality review comments remains labor-intensive. Existing approaches leveraging pre-trained and large language models show promise but are often limited by noisy supervision and direct code-to-comment formulations that leave key review decisions implicit, reducing interpretability and practical usefulness. In this paper, we propose RLReviewer, a reinforcement learning (RL)-based framework that models automated code review as a structured, multi-stage decision-making process. RLReviewer constructs rule-grounded review supervision by enriching diff-based representations with function-level context and explicitly categorizing review comments into explicit rules. It then initializes an LLM via supervised fine-tuning to acquire foundational knowledge, followed by verification-guided RL optimized through Group Sequence Policy Optimization. A multi-dimensional reward jointly evaluates code localization accuracy, rule categorization correctness, and comment quality. Experiments on the CodeReviewer benchmark show that RLReviewer consistently outperforms state-of-the-art LLMs and specialized code review approaches across all metrics. Further analyses demonstrate robust performance across different rule categories and highlight the benefit of combining syntactic and semantic signals in reward design. Human and LLM-assisted evaluation confirms that RLReviewer produces review comments that are more accurate, readable, and relevant to developers, demonstrating the effectiveness of structured and interpretable RL for automated code review.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Junji Yu",
+        "Dong Wang",
+        "Shuochuan Li",
+        "Tao Xiao",
+        "Yanjie Jiang",
+        "Junjie Chen"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-31",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.50659",
+      "paperUrl": "https://arxiv.org/abs/2612.50659",
+      "pdfUrl": "https://arxiv.org/pdf/2612.50659",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为噪声与弱监督。匹配词包括noisy supervision。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.50659"
+      ],
+      "summary": "Code review is a fundamental practice in modern software development, yet generating high-quality review comments remains labor-intensive. Existing approaches leveraging pre-trained and large language models show promise but are often limited by noisy supervision and direct code-to-comment formulations that leave key review decisions implicit, reducing interpretability and practical usefulness. In this paper, we propose RLReviewer, a reinforcement learning (RL)-based framework that models automated code review as a structured, multi-stage decision-making process. RLReviewer constructs rule-grounded review supervision by enriching diff-based representations with function-level context and explicitly categorizing review comments into explicit rules. It then initializes an LLM via supervised fine-tuning to acquire foundational knowledge, followed by verification-guided RL optimized through Group Sequence Policy Optimization. A multi-dimensional reward jointly evaluates code localization accuracy, rule categorization correctness, and comment quality. Experiments on the CodeReviewer benchmark show that RLReviewer consistently outperforms state-of-the-art LLMs and specialized code review approaches across all metrics. Further analyses demonstrate robust performance across different rule categories and highlight the benefit of combining syntactic and semantic signals in reward design. Human and LLM-assisted evaluation confirms that RLReviewer produces review comments that are more accurate, readable, and relevant to developers, demonstrating the effectiveness of structured and interpretable RL for automated code review.",
+      "tags": [
+        "noisy supervision"
+      ],
+      "title": "RLReviewer: Structured Code Review Comment Generation with Verification-Guided Reinforcement Learning",
+      "titleZh": "RLReviewer: Structured Code Review Comment Generation with Verification-Guided Reinforcement Learning",
+      "topic": "noise",
+      "updatedAt": "2026-12-31T15:08:15Z"
+    },
+    {
+      "abstract": "In graph semi-supervised learning, multi-source consistency filters retain pseudo-labels on which multiple predictors agree, implicitly assuming that higher reliability implies greater supervision value. Evaluating DiPat on PubMed, Cora, and CiteSeer across eight seeds, we find that this assumption breaks down on difficult consensus nodes. Original DiPat improves test accuracy over train-only supervision by 2.44--3.39 percentage points (pp), whereas removing 20\\% of consensus nodes via a label-free neighborhood support gate fails to surpass it. By contrast, an oracle filter that removes confidently wrong consensus nodes gains $+2.91$, $+2.07$, and $+1.10$pp. Relabeling wrong consensus nodes does not resolve the issue either: on fixed subsets of such nodes, both the pseudo-label $A$ and the ground-truth label $B$ degrade test accuracy across all eight seeds, while their symmetric mixture $0.5A+0.5B$ reverses the mean sign on Cora and CiteSeer. An exact loss decomposition traces this reversal to a pairwise log-ratio term that is pointwise identical to a zero-margin log-cosh objective. Equal-budget margin scans further show that optimal target margins are group-dependent: consensus-wrong nodes whose second candidate matches the ground truth favor near-boundary margins, whereas confidently correct consensus nodes favor large positive margins and suffer sharp losses near zero. Label-free deployment bridges remain open: probe-based filtering and soft weighting do not reliably beat matched random controls, and both Dual Mixed and selective Top-2 margin-2 pilots yield negative or statistically inconclusive accuracy changes. Overall, supervision value is governed by a node's position relative to the decision boundary rather than pseudo-label correctness alone.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-31T15:57:58Z",
+      "authors": [
+        "Long Wang"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-31",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.50765",
+      "paperUrl": "https://arxiv.org/abs/2612.50765",
+      "pdfUrl": "https://arxiv.org/pdf/2612.50765",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "作者如何定义并实现“自信错误”共识节点的 oracle 过滤？其判定标准和实现细节有哪些？",
+      "relevance": "在标签复核方向，可对比 oracle 过滤（去除自信错误共识节点）与随机剔除相同比例节点的效果；oracle 在三个数据集上分别提升约 1.10–2.91pp，提供潜在的标签质量控制基线。",
+      "score": 7.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.50765"
+      ],
+      "summary": "作者发现，多源一致性过滤器把一致视为可靠，但在难处理的共识节点上失效。DiPat 在 PubMed、Cora、CiteSeer 上比仅监督提升 2.44–3.39pp；移除 20% 共识节点未超越。去除“自信错误”共识节点的 oracle 过滤可额外提升 1.10–2.91pp。重新标注错误共识节点降低准确率，混合标签在部分数据集上可逆转趋势。损失分解表明该现象等价于零间距 log‑cosh 目标，且最佳 margin 与节点群体相关。标签无关的探测过滤和软加权未显著优于随机基线，说明监督价值更取决于节点相对决策边界的位置，而非伪标签是否正确。",
+      "tags": [
+        "图半监督学习",
+        "伪标签过滤",
+        "决策边界",
+        "多源一致性",
+        "标签复核"
+      ],
+      "title": "Pseudo-Label Reliability Is Not Supervision Value: Multi-Source Consistency and Decision-Boundary Effects in Graph Semi-Supervised Learning",
+      "titleZh": "伪标签可靠性非监督价值：DiPat 多源一致性与决策边界效应",
+      "topic": "noise",
+      "updatedAt": "2026-12-31T15:57:58Z"
+    },
+    {
+      "abstract": "We study one-pass learning from $T$ independent uniform inputs. Each label is independently replaced by a uniform label with probability $1-δ$. For a uniform target among the $2^n$ polynomial functions of degree at most $d$ on $\\mathbb{F}_q^m$, the optimal memory is $Θ(n+(m-\\log_q T)_+^{d+1})$ bits, both for recovery with probability at least $2/3$ and for prediction at any fixed expected clean accuracy in $(1/q,1)$. Here $q,d\\ge2$ are fixed, $δ\\geδ_0>0$, $T\\ge Cn/δ^2$ for sufficiently large $C$, and $\\log T=o(n)$. For arbitrary $0<δ\\le1$, both costs are $Θ_\\varepsilon(mn/δ^2)$ when $Cn/δ^2\\le T\\le q^{(1-\\varepsilon)m}$ for fixed $0<\\varepsilon<1$. The algorithms work for every target. We also resolve the noisy parity conjecture of Garg, Kothari, Liu, and Raz (2021). For a uniform $n$-bit parity and fixed $0<b<1/2$, any learner using at most $2^{bn}$ samples and at most $a_b n^2/δ^2$ bits has recovery probability at most $2^{-Ω_b(n)}$ for sufficiently small $a_b>0$ and all $0<δ\\le1$. The same bound holds for the expected advantage of the best classifier visited, with one classifier fixed in advance for each time and state. For general learning matrices and input distributions, we give a memory lower bound in terms of posterior agreement.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-31T16:02:28Z",
+      "authors": [
+        "Zicheng Lyu",
+        "Zengfeng Huang"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-31",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.50783",
+      "paperUrl": "https://arxiv.org/abs/2612.50783",
+      "pdfUrl": "https://arxiv.org/pdf/2612.50783",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "作者在噪声奇偶函数下界的推导中，具体如何利用样本数上限 2^{b n} 与内存上限 a_b n^2/δ^2 推导出恢复概率 ≤ 2^{-Ω_b(n)} 的？",
+      "relevance": "在标注预算受限的实验中，可尝试基于本文给出的样本上限与内存需求关系，设计不同的选样策略，以验证记忆约束对一次通道学习成功率的影响。",
+      "score": 5.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.50783"
+      ],
+      "summary": "本文研究在每个标签以概率1‑δ被随机替换的噪声环境下，一次通道从 T 个独立均匀输入中学习的样本‑内存权衡。对 F_q^m 上度至多 d 的多项式目标，作者在 q,d≥2、δ≥δ₀>0、T≥C n/δ²、log T=o(n) 条件下证明恢复或任意固定期望清洁准确率的预测均需 Θ(n+(m‑log_q T)_+^{d+1}) 位内存；当 δ 任意且 C n/δ²≤T≤q^{(1‑ε)m} 时，成本为 Θ_ε(m n/δ²)。此外，作者解决噪声奇偶函数猜想，展示使用至多 2^{b n} 样本且内存 ≤ a_b n²/δ² 的学习者恢复概率至多 2^{-Ω_b(n)}，同样限制最佳访问分类器的期望优势。所有算法对每个目标均有效，并给出基于后验一致性的通用记忆下界。",
+      "tags": [
+        "一次通道学习",
+        "噪声标签",
+        "记忆-样本权衡",
+        "多项式学习",
+        "下界分析"
+      ],
+      "title": "Sample--Memory Tradeoffs for One-Pass Learning with Noisy Labels",
+      "titleZh": "一次通道学习的样本‑内存权衡（含噪声标签）",
+      "topic": "noise",
+      "updatedAt": "2026-12-31T16:02:28Z"
+    },
+    {
+      "abstract": "Foundation models increasingly refine the labels of vision benchmarks. Because the refined labels agree better with careful human annotation, changes in model rankings are interpreted as corrections. We show that this inference can fail: a benchmark can move closer to careful annotation and still favor the family of the model that refined it. COCO has been repaired twice, by annotators (Sama-COCO) and with SAM (COCO-ReM), and both repairs bring its masks closer to the independently drawn masks of LVIS. Only the human repair also brings the model rankings closer. The repair with SAM eliminates all 12 ranking reversals of the original labels relative to LVIS but introduces 13 others, all in favor of SAM's relatives. With identical predictions, these models trail COCO-trained detectors by 2.8 AP on average under LVIS but lead by 1.7 AP under COCO-ReM. Pixels that the refined masks leave out, mostly in holes, at occluders and along object outlines, account for 92% of this shift. When another model refines the same labels, its own relatives gain the most. Networks without SAM weights acquire the advantage by training on SAM-refined masks, and less than half of their gain under COCO-ReM remains under LVIS. A benchmark rewards models that share its annotation convention, and refining its labels with a model can transfer this advantage from one family to another rather than remove it. Refined benchmarks should therefore name their tool, and comparisons that involve its relatives should be confirmed on independent labels.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Lian Duan",
+        "Shuchen Dong",
+        "Jingwei Duan"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-31",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.50800",
+      "paperUrl": "https://arxiv.org/abs/2612.50800",
+      "pdfUrl": "https://arxiv.org/pdf/2612.50800",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.50800"
+      ],
+      "summary": "Foundation models increasingly refine the labels of vision benchmarks. Because the refined labels agree better with careful human annotation, changes in model rankings are interpreted as corrections. We show that this inference can fail: a benchmark can move closer to careful annotation and still favor the family of the model that refined it. COCO has been repaired twice, by annotators (Sama-COCO) and with SAM (COCO-ReM), and both repairs bring its masks closer to the independently drawn masks of LVIS. Only the human repair also brings the model rankings closer. The repair with SAM eliminates all 12 ranking reversals of the original labels relative to LVIS but introduces 13 others, all in favor of SAM's relatives. With identical predictions, these models trail COCO-trained detectors by 2.8 AP on average under LVIS but lead by 1.7 AP under COCO-ReM. Pixels that the refined masks leave out, mostly in holes, at occluders and along object outlines, account for 92% of this shift. When another model refines the same labels, its own relatives gain the most. Networks without SAM weights acquire the advantage by training on SAM-refined masks, and less than half of their gain under COCO-ReM remains under LVIS. A benchmark rewards models that share its annotation convention, and refining its labels with a model can transfer this advantage from one family to another rather than remove it. Refined benchmarks should therefore name their tool, and comparisons that involve its relatives should be confirmed on independent labels.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "Agreement Is Not Enough: Model-Refined Segmentation Benchmarks Can Favor the Refiner's Family",
+      "titleZh": "Agreement Is Not Enough: Model-Refined Segmentation Benchmarks Can Favor the Refiner's Family",
+      "topic": "foundation",
+      "updatedAt": "2026-12-31T16:15:55Z"
+    },
+    {
+      "abstract": "Synthetic aperture radar (SAR) imagery supports land-cover mapping where clouds limit optical observations, but rare categories may still occupy only a small number of labeled pixels even in training patches that contain them. We propose a framework for nine-class segmentation of ALOS-2/PALSAR-2 HH imagery over Japan to examine how patch selection and the training objective affect rare-category recognition. We systematically evaluate a SAR foundation model for the downstream task of long-tailed land-cover segmentation across head, medium, and tail categories. Our framework incorporates high-resolution features from an encoder pretrained with SAR-W-MixMAE into a multiscale decoder that alternates convolutional refinement with stepwise upsampling. During fine-tuning, we use class frequencies among labeled training pixels to adjust the logits in the cross-entropy term while retaining Dice loss. With training-set size and loss weights held fixed, our proposed category-aware sampling improves the mean test intersection over union (IoU) of the three tail classes by 5.81 percentage points over uniform sampling. Under the same category-aware sampling protocol, the final model consistently improves on the baseline, achieving an overall mean test IoU of 50.74\\% on the Japan-wide ALOS-2 LULC benchmark. Diagnostic analyses reveal persistent class-specific confusion, poor coverage of small annotated regions, and only modest gains from threshold adjustment. Our findings highlight the importance of training-sample selection and class-prior-aware optimization for rare-category recognition while identifying the recovery of small regions, particularly those associated with man-made structures, as a continuing challenge.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Ali Caglayan",
+        "Nevrez Imamoglu",
+        "Hirokatsu Kataoka",
+        "Toru Kouyama",
+        "Begum Demir"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-31",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.50882",
+      "paperUrl": "https://arxiv.org/abs/2612.50882",
+      "pdfUrl": "https://arxiv.org/pdf/2612.50882",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为主动学习。匹配词包括sample selection。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.50882"
+      ],
+      "summary": "Synthetic aperture radar (SAR) imagery supports land-cover mapping where clouds limit optical observations, but rare categories may still occupy only a small number of labeled pixels even in training patches that contain them. We propose a framework for nine-class segmentation of ALOS-2/PALSAR-2 HH imagery over Japan to examine how patch selection and the training objective affect rare-category recognition. We systematically evaluate a SAR foundation model for the downstream task of long-tailed land-cover segmentation across head, medium, and tail categories. Our framework incorporates high-resolution features from an encoder pretrained with SAR-W-MixMAE into a multiscale decoder that alternates convolutional refinement with stepwise upsampling. During fine-tuning, we use class frequencies among labeled training pixels to adjust the logits in the cross-entropy term while retaining Dice loss. With training-set size and loss weights held fixed, our proposed category-aware sampling improves the mean test intersection over union (IoU) of the three tail classes by 5.81 percentage points over uniform sampling. Under the same category-aware sampling protocol, the final model consistently improves on the baseline, achieving an overall mean test IoU of 50.74\\% on the Japan-wide ALOS-2 LULC benchmark. Diagnostic analyses reveal persistent class-specific confusion, poor coverage of small annotated regions, and only modest gains from threshold adjustment. Our findings highlight the importance of training-sample selection and class-prior-aware optimization for rare-category recognition while identifying the recovery of small regions, particularly those associated with man-made structures, as a continuing challenge.",
+      "tags": [
+        "sample selection"
+      ],
+      "title": "Long-Tailed Land-Cover Segmentation in Single-Polarization SAR Imagery",
+      "titleZh": "Long-Tailed Land-Cover Segmentation in Single-Polarization SAR Imagery",
+      "topic": "active",
+      "updatedAt": "2026-12-31T16:53:10Z"
+    },
+    {
+      "abstract": "LLM agents are shifting AI from advising people to acting on their behalf through multi-step workflows. Agents with tool-use capabilities exemplify this shift, but consequential or irreversible actions warrant human approval. Approval alone does not ensure meaningful oversight: users often see agent proposals without information about downstream consequences. Assessing these proposals under epistemic uncertainty requires users to mentally simulate how they may unfold and what alternatives might achieve, potentially encouraging deference to imperfect agents. To address this gap, we introduce Forescape (https://github.com/RichardHGL/Forescape_CHI2027), a pluggable decision-support layer that provides simulation-grounded foresight for consequence-informed decision making. An empirical study (N=281) compared actions alone with four foresight presentations varying the presence of utility and rationale information. Foresight significantly improved human-agent team performance and reliance calibration, with utility information improving correct override in exploratory analyses. By operationalizing calibrated reliance within agentic workflows, our study informs the design and evaluation of effective oversight in human-agent collaboration.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Gaole He",
+        "Yifan Zhang",
+        "Tianle Ren",
+        "Ying Huang",
+        "Brian Y. Lim"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-31",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.50913",
+      "paperUrl": "https://arxiv.org/abs/2612.50913",
+      "pdfUrl": "https://arxiv.org/pdf/2612.50913",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括epistemic uncertainty、calibration。",
+      "score": 3.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.50913"
+      ],
+      "summary": "LLM agents are shifting AI from advising people to acting on their behalf through multi-step workflows. Agents with tool-use capabilities exemplify this shift, but consequential or irreversible actions warrant human approval. Approval alone does not ensure meaningful oversight: users often see agent proposals without information about downstream consequences. Assessing these proposals under epistemic uncertainty requires users to mentally simulate how they may unfold and what alternatives might achieve, potentially encouraging deference to imperfect agents. To address this gap, we introduce Forescape (https://github.com/RichardHGL/Forescape_CHI2027), a pluggable decision-support layer that provides simulation-grounded foresight for consequence-informed decision making. An empirical study (N=281) compared actions alone with four foresight presentations varying the presence of utility and rationale information. Foresight significantly improved human-agent team performance and reliance calibration, with utility information improving correct override in exploratory analyses. By operationalizing calibrated reliance within agentic workflows, our study informs the design and evaluation of effective oversight in human-agent collaboration.",
+      "tags": [
+        "epistemic uncertainty",
+        "calibration"
+      ],
+      "title": "Back from the Future: Simulation-Grounded Foresight for Consequential Decisions with LLM Agents",
+      "titleZh": "Back from the Future: Simulation-Grounded Foresight for Consequential Decisions with LLM Agents",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-31T17:06:29Z"
+    },
+    {
+      "abstract": "Robust uncertainty quantification (UQ) for long-form LLM generations remains challenging, as uncertainty signals are spread across many tokens. Unsupervised methods aggregating token probabilities are effective for short-form generations, but degrade on longer outputs, where no fixed aggregation rule works well across tasks and models. Supervised hidden-state probes perform well in-distribution (ID), but degrade quickly when tested out-of-distribution (OOD). To address this, we propose Constrained Activation-Weighted Surprisal Aggregation (CAWSA), an intermediate approach that retains token probabilities as the underlying uncertainty signal, but learns from hidden states how to aggregate them into a robust uncertainty score. We introduce ProbeDriftLong as a comprehensive evaluation framework to test the performance and robustness of CAWSA, including under challenging OOD settings that measure generalisation across question answering, summarisation and factual writing tasks. We find that CAWSA, which learns only the aggregation weights from labels, outperforms all training-free probability-based baselines across three models, both ID and on mean OOD. Moreover, CAWSA can easily be used as the token-probability component of existing hybrid methods, which combine probability-based scores with supervised probes. Combined with a hidden-state probe, it achieves the highest mean OOD performance among the methods we evaluate, improving on the strongest probe baseline by 8% (PRR 0.308 to 0.333).",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Gaia Shen",
+        "Lihu Chen",
+        "Joe Stacey"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-31",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.50922",
+      "paperUrl": "https://arxiv.org/abs/2612.50922",
+      "pdfUrl": "https://arxiv.org/pdf/2612.50922",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括uncertainty quantification。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.50922"
+      ],
+      "summary": "Robust uncertainty quantification (UQ) for long-form LLM generations remains challenging, as uncertainty signals are spread across many tokens. Unsupervised methods aggregating token probabilities are effective for short-form generations, but degrade on longer outputs, where no fixed aggregation rule works well across tasks and models. Supervised hidden-state probes perform well in-distribution (ID), but degrade quickly when tested out-of-distribution (OOD). To address this, we propose Constrained Activation-Weighted Surprisal Aggregation (CAWSA), an intermediate approach that retains token probabilities as the underlying uncertainty signal, but learns from hidden states how to aggregate them into a robust uncertainty score. We introduce ProbeDriftLong as a comprehensive evaluation framework to test the performance and robustness of CAWSA, including under challenging OOD settings that measure generalisation across question answering, summarisation and factual writing tasks. We find that CAWSA, which learns only the aggregation weights from labels, outperforms all training-free probability-based baselines across three models, both ID and on mean OOD. Moreover, CAWSA can easily be used as the token-probability component of existing hybrid methods, which combine probability-based scores with supervised probes. Combined with a hidden-state probe, it achieves the highest mean OOD performance among the methods we evaluate, improving on the strongest probe baseline by 8% (PRR 0.308 to 0.333).",
+      "tags": [
+        "uncertainty quantification"
+      ],
+      "title": "CAWSA: Learning Robust Token-Probability Aggregation for Long-Form LLM Uncertainty",
+      "titleZh": "CAWSA: Learning Robust Token-Probability Aggregation for Long-Form LLM Uncertainty",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-31T17:11:31Z"
+    },
+    {
+      "abstract": "Self-evolving agents update themselves from experience, but doing so presupposes a signal (e.g., a reward, test, or evaluator) that already states what the agent should improve. This signal is harder to obtain when an agent serves a group rather than a single user: evidence for a shortfall is often distributed across several people and conversations, so no single turn or complaint reveals it in full. We study the resulting problem of discovering this target from a group's activity itself, which we call group-level gap detection. We address it by learning a gap definition, a readable, revisable criterion for what counts as an agent-addressable shortfall, directly from group activity: an insight extractor and refiner revise the definition from conversations and any available feedback, under an update policy that decides when a revision is proposed and whether it is adopted. We evaluate the framework on a controlled synthetic corpus with gold-labeled gaps and on real production conversations with only weak supervision. Across four detector models, learning the definition increases mean recall by 14.8% on synthetic data and by 38.2% on production data. These results suggest that learning what counts as a gap makes unmet group needs substantially easier to detect.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Florin Cuconasu",
+        "Kwei-Herng Lai",
+        "Mohammad Alqudah"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-31",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.50973",
+      "paperUrl": "https://arxiv.org/abs/2612.50973",
+      "pdfUrl": "https://arxiv.org/pdf/2612.50973",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为噪声与弱监督。匹配词包括weak supervision。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.50973"
+      ],
+      "summary": "Self-evolving agents update themselves from experience, but doing so presupposes a signal (e.g., a reward, test, or evaluator) that already states what the agent should improve. This signal is harder to obtain when an agent serves a group rather than a single user: evidence for a shortfall is often distributed across several people and conversations, so no single turn or complaint reveals it in full. We study the resulting problem of discovering this target from a group's activity itself, which we call group-level gap detection. We address it by learning a gap definition, a readable, revisable criterion for what counts as an agent-addressable shortfall, directly from group activity: an insight extractor and refiner revise the definition from conversations and any available feedback, under an update policy that decides when a revision is proposed and whether it is adopted. We evaluate the framework on a controlled synthetic corpus with gold-labeled gaps and on real production conversations with only weak supervision. Across four detector models, learning the definition increases mean recall by 14.8% on synthetic data and by 38.2% on production data. These results suggest that learning what counts as a gap makes unmet group needs substantially easier to detect.",
+      "tags": [
+        "weak supervision"
+      ],
+      "title": "Learning What to Improve: Group-Level Gap Detection for Self-Evolving Agents",
+      "titleZh": "Learning What to Improve: Group-Level Gap Detection for Self-Evolving Agents",
+      "topic": "noise",
+      "updatedAt": "2026-12-31T17:38:41Z"
+    },
+    {
+      "abstract": "Digital pathology has the potential to transform clinical practice by enabling quantitative, reproducible characterization of tissue architecture from hematoxylin and eosin (H&E) stained whole-slide images (WSIs). However, progress in semantic segmentation -- a key step for many downstream analyses -- has been limited by the scarcity of large, densely annotated, and expertly curated datasets. This limitation is particularly acute in pancreatic ductal adenocarcinoma (PDAC), a highly lethal cancer type where accurate characterization of tumor architecture is critical for understanding disease progression and informing clinical workflows and decision-making. We introduce DeepSeg Human-Curated PDAC (DHCP), the first large-scale, multi-class, expert-curated segmentation dataset for PDAC histology. DHCP comprises 223 WSIs from 168 patients, drawn from the publicly available CPTAC-PDA cohort and a neoadjuvant-treated cohort, and is released as 75,519 non-overlapping 1024x1024 tiles with pixel-level labels for tumor, artery, vessel, nerve, and additional tissue classes, totaling 144,474 annotated structures. To enable exhaustive annotation at WSI scale, we developed a human-in-the-loop pipeline that combines automated segmentation with expert-guided refinement. Using DHCP, we benchmark a representative set of segmentation models, including U-Net, DeepLabV3+, SegFormer, and SwinUNet, as well as two foundation models: the medical foundation model MedSAM2, evaluated under both prompt-free and point-prompt settings, and the pathology-specific foundation model PathSegmentor. Upon publication, we will release the dataset, patient-level splits, baseline models, and evaluation code to support research in WSI segmentation and advance computational pathology.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Xin Xing",
+        "William Gasper",
+        "Zhikai Chi",
+        "Megan B. Wachsmann",
+        "Matteo Ligorio",
+        "Dario Ghersi"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-31",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.51005",
+      "paperUrl": "https://arxiv.org/abs/2612.51005",
+      "pdfUrl": "https://arxiv.org/pdf/2612.51005",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.51005"
+      ],
+      "summary": "Digital pathology has the potential to transform clinical practice by enabling quantitative, reproducible characterization of tissue architecture from hematoxylin and eosin (H&E) stained whole-slide images (WSIs). However, progress in semantic segmentation -- a key step for many downstream analyses -- has been limited by the scarcity of large, densely annotated, and expertly curated datasets. This limitation is particularly acute in pancreatic ductal adenocarcinoma (PDAC), a highly lethal cancer type where accurate characterization of tumor architecture is critical for understanding disease progression and informing clinical workflows and decision-making. We introduce DeepSeg Human-Curated PDAC (DHCP), the first large-scale, multi-class, expert-curated segmentation dataset for PDAC histology. DHCP comprises 223 WSIs from 168 patients, drawn from the publicly available CPTAC-PDA cohort and a neoadjuvant-treated cohort, and is released as 75,519 non-overlapping 1024x1024 tiles with pixel-level labels for tumor, artery, vessel, nerve, and additional tissue classes, totaling 144,474 annotated structures. To enable exhaustive annotation at WSI scale, we developed a human-in-the-loop pipeline that combines automated segmentation with expert-guided refinement. Using DHCP, we benchmark a representative set of segmentation models, including U-Net, DeepLabV3+, SegFormer, and SwinUNet, as well as two foundation models: the medical foundation model MedSAM2, evaluated under both prompt-free and point-prompt settings, and the pathology-specific foundation model PathSegmentor. Upon publication, we will release the dataset, patient-level splits, baseline models, and evaluation code to support research in WSI segmentation and advance computational pathology.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "DeepSeg Human-Curated PDAC (DHCP): A Human-Curated Benchmark Dataset for Image Segmentation Tasks",
+      "titleZh": "DeepSeg Human-Curated PDAC (DHCP): A Human-Curated Benchmark Dataset for Image Segmentation Tasks",
+      "topic": "foundation",
+      "updatedAt": "2026-12-31T17:54:14Z"
+    },
     {
       "abstract": "Accurate span correspondence is essential for named entity recognition (NER) and extractive question answering, yet canonically equivalent Unicode encodings can differ in character coordinates, causing silent supervision loss or truncated predicted spans. We introduce CanonSpan, a diagnostic protocol pairing raw and NFC-normalized texts with exactly remapped annotations while fixing the tokenizer, settings, and consumer. Paired tests reveal consumer-dependent failures despite identical token offsets, including in run_qa, spacy-transformers, and GLiNER. Normalizer interventions isolate normalization as a cause: replacing Qwen2.5-0.5B's normalizer eliminates all 1,646 alignment support flips, while NFC grafting into three unaffected tokenizers reproduces them with vocabulary and merges fixed. Keep-and-Close preserves labels and restores final grapheme boundaries, gaining 17-23 F1 over endpoint labeling in four affected Yoruba NER configurations, while canonical grounding adds 15-25 F1 over exact-string lookup whenever LLM outputs and source text differ in Unicode form across nine models from five families.",
       "analysisStatus": "metadata-only",
@@ -504,6 +1244,213 @@
       "titleZh": "Uncertainty-Guided Geo-Evidence Agentic Reranking for Ground-to-Satellite Geo-Localization with Limited Field of View",
       "topic": "uncertainty",
       "updatedAt": "2026-12-30T17:52:16Z"
+    },
+    {
+      "abstract": "For animals and other agents that experience their environments only through their senses, the most relevant properties of the world are rarely directly measurable. Instead, they must be discovered and tracked from sensory inputs. Statistically, the objects of interest are therefore latent variables, recoverable only through their influence on the direct observations. Thus, the question of whether or not they can be discovered reliably is tightly related to that of statistical identifiability, a property that has been challenging to demonstrate in complex nonlinear models without strong parametric assumptions. This note establishes broad conditions under which latent variables can be identified from their influence on multiple observations, when the statistical model is recognition-parametrised; that is, when the model is defined by parametrised conditionals on the latent given individual observations, rather than through the generative onditionals. Specifically, suppose that a latent variable is reflected in at least three conditionally independent observations; that the recognition distributions lie in a common finite-dimensional exponential family; and that each observation is informative enough to move the recognition parameters over an open set. Then the latent is identifiable up to a natural affine equivalence of the family, with the dimensionality and form of that family themselves determined by the data. The dependence of the recognition parameters on each observation may be an arbitrary continuous function, and no constraint is placed on variability in the observations that is independent of the latent, such as noise. The result adds to the mathematical foundations needed to understand how the structure of the world may be learnt from sparse and noisy sensory observations.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Maneesh Sahani"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-30",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.49199",
+      "paperUrl": "https://arxiv.org/abs/2612.49199",
+      "pdfUrl": "https://arxiv.org/pdf/2612.49199",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为开放世界。匹配词包括open set。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.49199"
+      ],
+      "summary": "For animals and other agents that experience their environments only through their senses, the most relevant properties of the world are rarely directly measurable. Instead, they must be discovered and tracked from sensory inputs. Statistically, the objects of interest are therefore latent variables, recoverable only through their influence on the direct observations. Thus, the question of whether or not they can be discovered reliably is tightly related to that of statistical identifiability, a property that has been challenging to demonstrate in complex nonlinear models without strong parametric assumptions. This note establishes broad conditions under which latent variables can be identified from their influence on multiple observations, when the statistical model is recognition-parametrised; that is, when the model is defined by parametrised conditionals on the latent given individual observations, rather than through the generative onditionals. Specifically, suppose that a latent variable is reflected in at least three conditionally independent observations; that the recognition distributions lie in a common finite-dimensional exponential family; and that each observation is informative enough to move the recognition parameters over an open set. Then the latent is identifiable up to a natural affine equivalence of the family, with the dimensionality and form of that family themselves determined by the data. The dependence of the recognition parameters on each observation may be an arbitrary continuous function, and no constraint is placed on variability in the observations that is independent of the latent, such as noise. The result adds to the mathematical foundations needed to understand how the structure of the world may be learnt from sparse and noisy sensory observations.",
+      "tags": [
+        "open set"
+      ],
+      "title": "Sufficient Conditions for the Identifiability of Exponential-Family Recognition-Parametrised Models",
+      "titleZh": "Sufficient Conditions for the Identifiability of Exponential-Family Recognition-Parametrised Models",
+      "topic": "openworld",
+      "updatedAt": "2026-12-30T19:00:45Z"
+    },
+    {
+      "abstract": "When an image contains several similar-looking instances of one class and a model is asked about one of them, it frequently answers with a property belonging to a different instance. We call this attribute misbinding and argue that it is distinct from standard accuracy. We introduce DrstiBench, a diagnostic benchmark built from 469 redistributable Creative Commons images of dense, culturally rich crowd scenes, each containing at least 6 individually localizable, attribute-varied instances of one class. Unlike prior benchmarks based on short, ordered rows with human annotations, DrstiBench targets natural, unordered crowds with a median of 12 and over 20 instances. It requires no per-instance attribute annotations. Our self-referential protocol uses the model's answer on an isolated crop as the reference for the same target in the full image. Disagreement indicates a binding failure without requiring human attribute labels. Across 10 open vision-language models spanning 7B to 34B parameters and four model families, binding error ranges from 9% to 55%. In nine of ten models, 77% to 91% of errors copy an attribute from another instance in the same image. The failure does not track model size: a 34B model is the weakest binder, while a 9B model ties for the best. The effect generalizes across garment type, pattern, and action, as well as model-authored questions. Attention analysis shows that during misbinding, visual attention still lands on the correct target, suggesting a readout rather than visual routing failure. A label-free LoRA readout adapter reduces held-out binding error from 45.9% to 16.5%. Dataset manifest, download script, and evaluation code are available at https://github.com/NoviceCoderInfinity/DrstiBench and https://huggingface.co/datasets/Anupam_Rawat-IITB/DrstiBench.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Anupam Rawat",
+        "Aman Verma",
+        "Biplab Banerjee",
+        "Subhasis Chaudhuri"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-30",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.49252",
+      "paperUrl": "https://arxiv.org/abs/2612.49252",
+      "pdfUrl": "https://arxiv.org/pdf/2612.49252",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.49252"
+      ],
+      "summary": "When an image contains several similar-looking instances of one class and a model is asked about one of them, it frequently answers with a property belonging to a different instance. We call this attribute misbinding and argue that it is distinct from standard accuracy. We introduce DrstiBench, a diagnostic benchmark built from 469 redistributable Creative Commons images of dense, culturally rich crowd scenes, each containing at least 6 individually localizable, attribute-varied instances of one class. Unlike prior benchmarks based on short, ordered rows with human annotations, DrstiBench targets natural, unordered crowds with a median of 12 and over 20 instances. It requires no per-instance attribute annotations. Our self-referential protocol uses the model's answer on an isolated crop as the reference for the same target in the full image. Disagreement indicates a binding failure without requiring human attribute labels. Across 10 open vision-language models spanning 7B to 34B parameters and four model families, binding error ranges from 9% to 55%. In nine of ten models, 77% to 91% of errors copy an attribute from another instance in the same image. The failure does not track model size: a 34B model is the weakest binder, while a 9B model ties for the best. The effect generalizes across garment type, pattern, and action, as well as model-authored questions. Attention analysis shows that during misbinding, visual attention still lands on the correct target, suggesting a readout rather than visual routing failure. A label-free LoRA readout adapter reduces held-out binding error from 45.9% to 16.5%. Dataset manifest, download script, and evaluation code are available at https://github.com/NoviceCoderInfinity/DrstiBench and https://huggingface.co/datasets/Anupam_Rawat-IITB/DrstiBench.",
+      "tags": [
+        "annotation"
+      ],
+      "title": "DrstiBench: Right Look, Wrong Word: Does Readout Break Attribute Binding in Crowded Scenes?",
+      "titleZh": "DrstiBench: Right Look, Wrong Word: Does Readout Break Attribute Binding in Crowded Scenes?",
+      "topic": "foundation",
+      "updatedAt": "2026-12-30T19:34:58Z"
+    },
+    {
+      "abstract": "Large Language Models (LLMs) can generate different reasoning traces under repeated stochastic inference, while prompting strategies can reshape their structure. Yet prompting evaluations typically focus on output-level metrics such as accuracy or F1, revealing little about prompt-induced uncertainty in generated reasoning structure. We propose an empirical Markovian abstraction to characterize structural variation in observable, model-generated rationale traces through transitions between discrete semantic categories. This descriptive representation does not assume that the underlying autoregressive generation mechanism is Markovian over those categories. The framework characterizes prompt-conditioned transition diversity, trajectory length, recurrence, finite-sample structural variability, and inter-strategy divergence without interpreting these quantities as model confidence or latent epistemic uncertainty. On the DAIC-WOZ clinical interview dataset, we compare Direct Instruction (DI), Structured Reasoning (SR), and Chain-of-Thought (CoT) under in-sample and out-of-sample evaluation. The strategies exhibit distinct observed structural profiles: DI produces more concentrated transition dynamics and shorter trajectories, CoT exhibits greater transition diversity and longer trajectories, and SR occupies an intermediate regime. These patterns remain qualitatively consistent across evaluation regimes and controlled ablations. Results illustrate how complementary trace descriptors reveal prompt-conditioned structural variation not summarized by output-level performance alone; they do not establish reasoning faithfulness or a ranking of decision reliability. In sensitive domains such as depression-related clinical interview analysis, such structural observability offers a complementary basis for auditing prompt-dependent behavior without implying clinical validity or decision reliability.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Giuliano Lorenzoni",
+        "Paulo Alencar",
+        "Donald Cowan"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-30",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.49431",
+      "paperUrl": "https://arxiv.org/abs/2612.49431",
+      "pdfUrl": "https://arxiv.org/pdf/2612.49431",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括epistemic uncertainty。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.49431"
+      ],
+      "summary": "Large Language Models (LLMs) can generate different reasoning traces under repeated stochastic inference, while prompting strategies can reshape their structure. Yet prompting evaluations typically focus on output-level metrics such as accuracy or F1, revealing little about prompt-induced uncertainty in generated reasoning structure. We propose an empirical Markovian abstraction to characterize structural variation in observable, model-generated rationale traces through transitions between discrete semantic categories. This descriptive representation does not assume that the underlying autoregressive generation mechanism is Markovian over those categories. The framework characterizes prompt-conditioned transition diversity, trajectory length, recurrence, finite-sample structural variability, and inter-strategy divergence without interpreting these quantities as model confidence or latent epistemic uncertainty. On the DAIC-WOZ clinical interview dataset, we compare Direct Instruction (DI), Structured Reasoning (SR), and Chain-of-Thought (CoT) under in-sample and out-of-sample evaluation. The strategies exhibit distinct observed structural profiles: DI produces more concentrated transition dynamics and shorter trajectories, CoT exhibits greater transition diversity and longer trajectories, and SR occupies an intermediate regime. These patterns remain qualitatively consistent across evaluation regimes and controlled ablations. Results illustrate how complementary trace descriptors reveal prompt-conditioned structural variation not summarized by output-level performance alone; they do not establish reasoning faithfulness or a ranking of decision reliability. In sensitive domains such as depression-related clinical interview analysis, such structural observability offers a complementary basis for auditing prompt-dependent behavior without implying clinical validity or decision reliability.",
+      "tags": [
+        "epistemic uncertainty"
+      ],
+      "title": "Quantifying Prompt-Induced Structural Uncertainty in LLM Reasoning with Markov Models: A Case Study in Clinical Depression Detection",
+      "titleZh": "Quantifying Prompt-Induced Structural Uncertainty in LLM Reasoning with Markov Models: A Case Study in Clinical Depression Detection",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-30T22:37:01Z"
+    },
+    {
+      "abstract": "Survival prediction from whole-slide images (WSIs) requires modeling complex spatial interactions among heterogeneous tissue structures. Existing graph-based multiple instance learning (MIL) methods assume homogeneous tissue composition, while prototype-based methods summarize morphological patterns without modeling the relationships between them. We present MultiGraph-PA, a morphology-aware hierarchical graph neural network that models morphological heterogeneity without predefined tissue annotations. It clusters foundation-model patch embeddings into morphological subtypes, learns their spatial organization with subtype-specific graphs, and captures inter-subtype relationships through Prototype-Conditioned Relational Attention (PCRA), yielding an explicit representation of both within-subtype organization and relationships across subtypes. By grounding survival prediction in morphological subtypes and their learned interactions, MultiGraph-PA enables inspection of which subtypes are present, where the model focuses within each, and how inter-subtype relations vary with predicted risk. Across six TCGA cancer cohorts, MultiGraph-PA achieves the highest mean C-index (0.64) compared with seven attention-based, graph-based and prototype-based MIL baselines, with best or tied-best performance in five cohorts and statistically significant improvements over the strongest baseline in LUSC, PAAD and BRCA. We further evaluate MultiGraph-PA on a prostate cancer tissue microarray cohort from the Vancouver Prostate Centre (VPC), showing its applicability beyond whole-slide images. Code is available at https://github.com/mfaezeh/MultiGraph-PA",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Faezeh Moradi",
+        "Puria Azadi Moghadam",
+        "Ali Khajegili Mirabadi",
+        "Maryam Asadi",
+        "Behnam Maneshgar",
+        "Ali Bashashati",
+        "Carlos R. Hernandez-Castillo"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-30",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.49459",
+      "paperUrl": "https://arxiv.org/abs/2612.49459",
+      "pdfUrl": "https://arxiv.org/pdf/2612.49459",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括annotation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.49459"
+      ],
+      "summary": "Survival prediction from whole-slide images (WSIs) requires modeling complex spatial interactions among heterogeneous tissue structures. Existing graph-based multiple instance learning (MIL) methods assume homogeneous tissue composition, while prototype-based methods summarize morphological patterns without modeling the relationships between them. We present MultiGraph-PA, a morphology-aware hierarchical graph neural network that models morphological heterogeneity without predefined tissue annotations. It clusters foundation-model patch embeddings into morphological subtypes, learns their spatial organization with subtype-specific graphs, and captures inter-subtype relationships through Prototype-Conditioned Relational Attention (PCRA), yielding an explicit representation of both within-subtype organization and relationships across subtypes. By grounding survival prediction in morphological subtypes and their learned interactions, MultiGraph-PA enables inspection of which subtypes are present, where the model focuses within each, and how inter-subtype relations vary with predicted risk. Across six TCGA cancer cohorts, MultiGraph-PA achieves the highest mean C-index (0.64) compared with seven attention-based, graph-based and prototype-based MIL baselines, with best or tied-best performance in five cohorts and statistically significant improvements over the strongest baseline in LUSC, PAAD and BRCA. We further evaluate MultiGraph-PA on a prostate cancer tissue microarray cohort from the Vancouver Prostate Centre (VPC), showing its applicability beyond whole-slide images. Code is available at https://github.com/mfaezeh/MultiGraph-PA",
+      "tags": [
+        "annotation"
+      ],
+      "title": "MultiGraph-PA: Morphology-Aware Hierarchical Graph Learning for Whole-Slide Image Survival Prediction",
+      "titleZh": "MultiGraph-PA: Morphology-Aware Hierarchical Graph Learning for Whole-Slide Image Survival Prediction",
+      "topic": "foundation",
+      "updatedAt": "2026-12-30T23:05:41Z"
+    },
+    {
+      "abstract": "Implicit neural representations (INRs) are becoming an effective way of compactly representing large-scale scientific volume data. However, scientific analysis and visualization often ask where values or features of interest occur, yet point-wise INRs cannot summarize a region directly, requiring the reconstruction of the whole scientific data to identify the regions worth examining and incurring substantial computational overhead. To address this limitation, we introduce a distribution modeling framework, DistribINR, that enables an INR to query both point-wise values and value distributions of spatial blocks from arbitrary regions by demanding. The spatial region distribution prediction not only provides a statistics summary about a spatial region but also guides efficient data queries and feature search, which substantially reduces the number of inference queries for regions of interest. We characterize the challenges and properties of regional distribution modeling and demonstrate the usability of our approach through a range of use cases including value range query (1560.9x), adaptive volume reconstruction (20x), temporal adaptive refinement (4.3x), distribution-based feature tracking (207x) and reconstruction uncertainty estimation. Finally, we show the generalization of this technique to different INR architectures.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Zhimin Li",
+        "Timbwaoga A. J. Ouermi",
+        "Alper Sahistan",
+        "Tushar M. Athawale",
+        "David R. Pugmire",
+        "Kenneth Moreland",
+        "Joshua A. Levine"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-30",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.49473",
+      "paperUrl": "https://arxiv.org/abs/2612.49473",
+      "pdfUrl": "https://arxiv.org/pdf/2612.49473",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括uncertainty estimation。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.49473"
+      ],
+      "summary": "Implicit neural representations (INRs) are becoming an effective way of compactly representing large-scale scientific volume data. However, scientific analysis and visualization often ask where values or features of interest occur, yet point-wise INRs cannot summarize a region directly, requiring the reconstruction of the whole scientific data to identify the regions worth examining and incurring substantial computational overhead. To address this limitation, we introduce a distribution modeling framework, DistribINR, that enables an INR to query both point-wise values and value distributions of spatial blocks from arbitrary regions by demanding. The spatial region distribution prediction not only provides a statistics summary about a spatial region but also guides efficient data queries and feature search, which substantially reduces the number of inference queries for regions of interest. We characterize the challenges and properties of regional distribution modeling and demonstrate the usability of our approach through a range of use cases including value range query (1560.9x), adaptive volume reconstruction (20x), temporal adaptive refinement (4.3x), distribution-based feature tracking (207x) and reconstruction uncertainty estimation. Finally, we show the generalization of this technique to different INR architectures.",
+      "tags": [
+        "uncertainty estimation"
+      ],
+      "title": "DistribINR: Multi-scale Distribution Modeling Through Implicit Neural Representation",
+      "titleZh": "DistribINR: Multi-scale Distribution Modeling Through Implicit Neural Representation",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-30T23:17:42Z"
+    },
+    {
+      "abstract": "Deep-research agents need evidence that adds useful information as their searches progress. A relevant document may contribute little beyond previously visited documents, occupying a result slot that could otherwise present missing evidence. We study marginal-gain reranking, which favours candidates that are relevant to the main question but not yet covered by previously visited documents. A proof of concept with online LLM judges shows that reranking by marginal gain reduces agent steps compared with relevance reranking. We introduce GainRank, a compact cross-encoder that scores candidates by their marginal gain given the agent's visit history. It is trained on gain labels derived offline from Qwen3.5-27B judgements of relevance and coverage, without access to gold answers. Across four first-stage retrievers with Tongyi, GainRank improves answer accuracy over no reranking by an average of 7.0 percentage points on InfoSeek-Eval and 8.0 points on BrowseComp-Plus, while reducing agent steps on both benchmarks. On BrowseComp-Plus, the gains extend across eight first-stage retrievers and six agent backbones. Ablations show that both the visit history and marginal-gain supervision contribute to these gains, and analyses show that GainRank ranks unvisited gold documents ahead of visited ones and surfaces them earlier, which helps most under small turn budgets. Code and model will be released.H.3.3",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Haodong Chen",
+        "Shuai Wang",
+        "Shengyao Zhuang",
+        "Guido Zuccon",
+        "Teerapong Leelanupab"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-30",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.49492",
+      "paperUrl": "https://arxiv.org/abs/2612.49492",
+      "pdfUrl": "https://arxiv.org/pdf/2612.49492",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为大模型辅助标注。匹配词包括llm judge。",
+      "score": 2.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.49492"
+      ],
+      "summary": "Deep-research agents need evidence that adds useful information as their searches progress. A relevant document may contribute little beyond previously visited documents, occupying a result slot that could otherwise present missing evidence. We study marginal-gain reranking, which favours candidates that are relevant to the main question but not yet covered by previously visited documents. A proof of concept with online LLM judges shows that reranking by marginal gain reduces agent steps compared with relevance reranking. We introduce GainRank, a compact cross-encoder that scores candidates by their marginal gain given the agent's visit history. It is trained on gain labels derived offline from Qwen3.5-27B judgements of relevance and coverage, without access to gold answers. Across four first-stage retrievers with Tongyi, GainRank improves answer accuracy over no reranking by an average of 7.0 percentage points on InfoSeek-Eval and 8.0 points on BrowseComp-Plus, while reducing agent steps on both benchmarks. On BrowseComp-Plus, the gains extend across eight first-stage retrievers and six agent backbones. Ablations show that both the visit history and marginal-gain supervision contribute to these gains, and analyses show that GainRank ranks unvisited gold documents ahead of visited ones and surfaces them earlier, which helps most under small turn budgets. Code and model will be released.H.3.3",
+      "tags": [
+        "llm judge"
+      ],
+      "title": "GainRank: Marginal-Gain Reranking for Deep-Research Agents",
+      "titleZh": "GainRank: Marginal-Gain Reranking for Deep-Research Agents",
+      "topic": "foundation",
+      "updatedAt": "2026-12-30T23:42:36Z"
     },
     {
       "abstract": "Post-hoc explanation metrics are a common strategy for explaining the outputs of black-box models. While many works have studied the robustness of model predictions to input perturbations through the lens of predictive multiplicity, the robustness of the explanations behind model predictions to the observed label noise inherent in the problem has received considerably less attention. In this work, we develop a framework for explanation multiplicity based on the range of possible explanations for the classification of an individual across models, trained on labels drawn from an approximation of the underlying data distribution. We consider SHAP and gradient-based approaches to evaluate the feature importance under each trained model, and we derive asymptotic bounds for the explanation multiplicity across models. In particular, this analysis highlights theoretical limitations when applied to linear classification models. We then validate our theory on synthetic experiments and demonstrate the unique properties of explanation multiplicity compared to existing metrics for predictive multiplicity, and conclude with real-world experiments, where we observe that different protected groups achieve different levels of explanation multiplicity.",
@@ -1101,7 +2048,7 @@
       "title": "Overview of the FinReason Cup 2026 Task 3: Financial Audit Verification",
       "titleZh": "Overview of the FinReason Cup 2026 Task 3: Financial Audit Verification",
       "topic": "foundation",
-      "updatedAt": "2026-12-28T05:10:18Z"
+      "updatedAt": "2026-12-29T21:11:38Z"
     },
     {
       "abstract": "Open-world manipulation requires dexterous intelligence, the ability to integrate reasoning with precise motor control. We introduce DM1-Flash, a lightweight 5B-parameter robot foundation model that unifies both capabilities within a single policy. DM1-Flash combines text recognition, logical reasoning, and task planning with precise manipulation and closed-loop error correction. We pretrain DM1-Flash on over one million hours of embodied data and large-scale multimodal corpora, explicitly supervising the reasoning behind demonstrated actions. We align action plans with continuous movements and use a unified action representation across robot embodiments. We then refine the policy through online learning on over 1,500 simulated tasks. Across 178 real-world manipulation tasks, DM1-Flash achieves a zero-shot success rate of 62.92%, outperforming DM0.5 (24.16%) and Skydive (34.27%) while approaching GPT-6.3 Astra (74.16%). It completes tasks in 64s on average, substantially faster than Skydive (265s) and GPT-6.3 Astra (1,028s). Across eight robot configurations, its mean zero-shot success rate exceeds that of DM0.5 by more than 30 percentage points. The same model demonstrates strong visual understanding across 13 vision--language benchmarks and achieves competitive results on RoboChallenge Zero, LIBERO-PRO, RoboLab, and RoboDojo-Sim without benchmark-specific fine-tuning. After fine-tuning for humanoid mobile manipulation, DM1-Flash sets a new state of the art on LocoManiLab. We release the model weights and inference code at https://github.com/dexmal/opendm .",

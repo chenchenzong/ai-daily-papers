@@ -1,0 +1,162 @@
+{
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T06:29:45Z",
+  "headline": "今日关注：噪声与弱监督、不确定性与校准、开放世界",
+  "papers": [
+    {
+      "abstract": "In graph semi-supervised learning, multi-source consistency filters retain pseudo-labels on which multiple predictors agree, implicitly assuming that higher reliability implies greater supervision value. Evaluating DiPat on PubMed, Cora, and CiteSeer across eight seeds, we find that this assumption breaks down on difficult consensus nodes. Original DiPat improves test accuracy over train-only supervision by 2.44--3.39 percentage points (pp), whereas removing 20\\% of consensus nodes via a label-free neighborhood support gate fails to surpass it. By contrast, an oracle filter that removes confidently wrong consensus nodes gains $+2.91$, $+2.07$, and $+1.10$pp. Relabeling wrong consensus nodes does not resolve the issue either: on fixed subsets of such nodes, both the pseudo-label $A$ and the ground-truth label $B$ degrade test accuracy across all eight seeds, while their symmetric mixture $0.5A+0.5B$ reverses the mean sign on Cora and CiteSeer. An exact loss decomposition traces this reversal to a pairwise log-ratio term that is pointwise identical to a zero-margin log-cosh objective. Equal-budget margin scans further show that optimal target margins are group-dependent: consensus-wrong nodes whose second candidate matches the ground truth favor near-boundary margins, whereas confidently correct consensus nodes favor large positive margins and suffer sharp losses near zero. Label-free deployment bridges remain open: probe-based filtering and soft weighting do not reliably beat matched random controls, and both Dual Mixed and selective Top-2 margin-2 pilots yield negative or statistically inconclusive accuracy changes. Overall, supervision value is governed by a node's position relative to the decision boundary rather than pseudo-label correctness alone.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-31T15:57:58Z",
+      "authors": [
+        "Long Wang"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-31",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.50765",
+      "paperUrl": "https://arxiv.org/abs/2612.50765",
+      "pdfUrl": "https://arxiv.org/pdf/2612.50765",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "作者如何定义并实现“自信错误”共识节点的 oracle 过滤？其判定标准和实现细节有哪些？",
+      "relevance": "在标签复核方向，可对比 oracle 过滤（去除自信错误共识节点）与随机剔除相同比例节点的效果；oracle 在三个数据集上分别提升约 1.10–2.91pp，提供潜在的标签质量控制基线。",
+      "score": 7.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.50765"
+      ],
+      "summary": "作者发现，多源一致性过滤器把一致视为可靠，但在难处理的共识节点上失效。DiPat 在 PubMed、Cora、CiteSeer 上比仅监督提升 2.44–3.39pp；移除 20% 共识节点未超越。去除“自信错误”共识节点的 oracle 过滤可额外提升 1.10–2.91pp。重新标注错误共识节点降低准确率，混合标签在部分数据集上可逆转趋势。损失分解表明该现象等价于零间距 log‑cosh 目标，且最佳 margin 与节点群体相关。标签无关的探测过滤和软加权未显著优于随机基线，说明监督价值更取决于节点相对决策边界的位置，而非伪标签是否正确。",
+      "tags": [
+        "图半监督学习",
+        "伪标签过滤",
+        "决策边界",
+        "多源一致性",
+        "标签复核"
+      ],
+      "title": "Pseudo-Label Reliability Is Not Supervision Value: Multi-Source Consistency and Decision-Boundary Effects in Graph Semi-Supervised Learning",
+      "titleZh": "伪标签可靠性非监督价值：DiPat 多源一致性与决策边界效应",
+      "topic": "noise",
+      "updatedAt": "2026-12-31T15:57:58Z"
+    },
+    {
+      "abstract": "Knowledge graph foundation models answer link-prediction queries on unseen graphs but do not indicate which answers are correct. A finite-sample certificate returns a subset of answers with a bounded error rate. Existing certified selection methods hold the model fixed, certifying few answers when top-ranked predictions are often wrong, whereas tuning on labeled queries consumes labels needed for certification. We propose \\method{}, a stage-decoupled framework combining label-free adaptation with certified selection. \\method{} first adapts the model to the target graph's known facts with its pretraining objective. It then spends part of the label budget to check that the adapted model's most confident answers are accurate, abstaining otherwise, and to fit a linear gate that ranks queries. Finally, conformal selection calibrated on uniformly sampled labels unread by earlier stages decides which answers to return. The model and gate can therefore change while the guarantee holds: with probability at least 0.9, at most 20\\% of returned answers are wrong. In two prospective ULTRA evaluations at equal budgets of 800 and 1{,}300 labels, \\method{} raised the family-averaged certified answer rate over the better of two baseline gates on the unmodified model by 1.49 and 1.66 percentage points on new graphs from twelve families used in development and 6.05 and 6.30 points on twelve new families, two of which contributed about three quarters of the gain. With no confidence check and identical label splits, adaptation raised this rate for ULTRA, TRIX and Flock on all five graph sets from these families at both budgets.",
+      "analysisStatus": "metadata-only",
+      "authors": [
+        "Xiaoli Yu",
+        "Chunlei Yu",
+        "Mao Wang",
+        "Jiamiao Liu"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-31",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.50418",
+      "paperUrl": "https://arxiv.org/abs/2612.50418",
+      "pdfUrl": "https://arxiv.org/pdf/2612.50418",
+      "priority": "explore",
+      "publicationNote": "按 arXiv 版本收录，未独立核验代码与发表信息。",
+      "readBasis": "abstract",
+      "readingHint": "先核对问题设定、监督成本、对比基线和消融实验。",
+      "relevance": "研究方向为不确定性与校准。匹配词包括selective prediction。",
+      "score": 6.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.50418"
+      ],
+      "summary": "Knowledge graph foundation models answer link-prediction queries on unseen graphs but do not indicate which answers are correct. A finite-sample certificate returns a subset of answers with a bounded error rate. Existing certified selection methods hold the model fixed, certifying few answers when top-ranked predictions are often wrong, whereas tuning on labeled queries consumes labels needed for certification. We propose \\method{}, a stage-decoupled framework combining label-free adaptation with certified selection. \\method{} first adapts the model to the target graph's known facts with its pretraining objective. It then spends part of the label budget to check that the adapted model's most confident answers are accurate, abstaining otherwise, and to fit a linear gate that ranks queries. Finally, conformal selection calibrated on uniformly sampled labels unread by earlier stages decides which answers to return. The model and gate can therefore change while the guarantee holds: with probability at least 0.9, at most 20\\% of returned answers are wrong. In two prospective ULTRA evaluations at equal budgets of 800 and 1{,}300 labels, \\method{} raised the family-averaged certified answer rate over the better of two baseline gates on the unmodified model by 1.49 and 1.66 percentage points on new graphs from twelve families used in development and 6.05 and 6.30 points on twelve new families, two of which contributed about three quarters of the gain. With no confidence check and identical label splits, adaptation raised this rate for ULTRA, TRIX and Flock on all five graph sets from these families at both budgets.",
+      "tags": [
+        "selective prediction"
+      ],
+      "title": "Adapt, Then Certify: Stage-Decoupled Selective Prediction with Knowledge Graph Foundation Models on Unseen Graphs",
+      "titleZh": "Adapt, Then Certify: Stage-Decoupled Selective Prediction with Knowledge Graph Foundation Models on Unseen Graphs",
+      "topic": "uncertainty",
+      "updatedAt": "2026-12-31T12:57:04Z"
+    },
+    {
+      "abstract": "Few-shot object counting (FSOC) and class-agnostic counting (CAC) aim to enumerate arbitrary or previously unseen categories from visual exemplars, language, multimodal cues, or implicit reference-less evidence. Architecture names and guidance modality alone do not explain how these systems count: the decisive differences lie in how target identity is represented, how it interacts with the query image, where object multiplicity is encoded, and how countable evidence is aggregated or verified. This review develops a two-axis framework that separates target-guidance form from dominant computational mechanism and organizes representative methods into four families: correspondence-driven conditioning; global relational and query-based reasoning; object-centric localization and verification; and semantic grounding with multimodal fusion. Across these families, we analyze a common target-to-count chain from guidance encoding to target representation, interaction, multiplicity-preserving evidence, and numerical decoding. This mechanism-level view exposes distinct bottlenecks, including support contamination and prototype drift, global distractor propagation, proposal and instance-separation errors, and the semantic-enumeration gap. Published MAE/RMSE results are interpreted as protocol-conditioned evidence rather than a universal leaderboard. Reliability and computational claims are likewise separated by evidence type, with source-reported robustness and efficiency information documented in the Supplementary Material. We conclude with mechanism-derived requirements for uncertainty, auditability, selective verification, and controlled failure in open-world numerical perception.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-31T06:35:04Z",
+      "authors": [
+        "Gang Lyu",
+        "Kai Jiang",
+        "Qiang Chen"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-31",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.49900",
+      "paperUrl": "https://arxiv.org/abs/2612.49900",
+      "pdfUrl": "https://arxiv.org/pdf/2612.49900",
+      "priority": "explore",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "需核实作者如何量化“支持污染”（support contamination）以及对应的实验设置细节。",
+      "relevance": "在标注预算实验中，可对比不同数量的少样本示例（如1、3、5 张）对计数准确性（MAE）和不确定性度量的影响，以验证文中提出的支持污染和原型漂移对预算敏感性的假设。",
+      "score": 6.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.49900"
+      ],
+      "summary": "针对少样本目标计数（FSOC）和类别无关计数（CAC）在开放视觉场景中的不确定性与可审计性问题，作者提出以目标引导形式和主导计算机制两条轴线的框架，将现有方法归为四类：对应驱动的条件化、全局关系与查询推理、以目标为中心的定位与验证、以及多模态语义融合。通过对引导编码、目标表征、交互、乘数保留证据以及数值解码的全链路分析，指出支持污染、原型漂移、全局干扰传播、提案与实例分离错误以及语义枚举鸿沟等关键瓶颈，并将公开的 MAE/RMSE 结果视为特定协议下的证据而非通用排行榜。文献还整理了源码报告的鲁棒性与效率信息，提出针对开放世界数值感知的可靠性需求，包括不确定性评估、审计、选择性验证和受控失效。",
+      "tags": [
+        "少样本计数",
+        "类别无关计数",
+        "数值感知",
+        "不确定性",
+        "开放世界"
+      ],
+      "title": "Few-Shot and Class-Agnostic Object Counting: A Mechanism-Driven Survey toward Reliable Open-World Numerical Perception",
+      "titleZh": "少样本与类别无关目标计数：机制驱动的综述",
+      "topic": "openworld",
+      "updatedAt": "2026-12-31T06:35:04Z"
+    },
+    {
+      "abstract": "We study one-pass learning from $T$ independent uniform inputs. Each label is independently replaced by a uniform label with probability $1-δ$. For a uniform target among the $2^n$ polynomial functions of degree at most $d$ on $\\mathbb{F}_q^m$, the optimal memory is $Θ(n+(m-\\log_q T)_+^{d+1})$ bits, both for recovery with probability at least $2/3$ and for prediction at any fixed expected clean accuracy in $(1/q,1)$. Here $q,d\\ge2$ are fixed, $δ\\geδ_0>0$, $T\\ge Cn/δ^2$ for sufficiently large $C$, and $\\log T=o(n)$. For arbitrary $0<δ\\le1$, both costs are $Θ_\\varepsilon(mn/δ^2)$ when $Cn/δ^2\\le T\\le q^{(1-\\varepsilon)m}$ for fixed $0<\\varepsilon<1$. The algorithms work for every target. We also resolve the noisy parity conjecture of Garg, Kothari, Liu, and Raz (2021). For a uniform $n$-bit parity and fixed $0<b<1/2$, any learner using at most $2^{bn}$ samples and at most $a_b n^2/δ^2$ bits has recovery probability at most $2^{-Ω_b(n)}$ for sufficiently small $a_b>0$ and all $0<δ\\le1$. The same bound holds for the expected advantage of the best classifier visited, with one classifier fixed in advance for each time and state. For general learning matrices and input distributions, we give a memory lower bound in terms of posterior agreement.",
+      "analysisModel": "@cf/openai/gpt-oss-120b",
+      "analysisStatus": "ai-enriched",
+      "analysisUpdatedAt": "2026-12-31T16:02:28Z",
+      "authors": [
+        "Zicheng Lyu",
+        "Zengfeng Huang"
+      ],
+      "codeUrl": null,
+      "date": "2026-12-31",
+      "dateType": "arXiv 首次提交",
+      "hasMoreAuthors": false,
+      "id": "arxiv-2612.50783",
+      "paperUrl": "https://arxiv.org/abs/2612.50783",
+      "pdfUrl": "https://arxiv.org/pdf/2612.50783",
+      "priority": "focus",
+      "publicationNote": "arXiv 预印本 · 解读仅基于公开摘要，录用与代码信息未核验",
+      "readBasis": "abstract",
+      "readingHint": "作者在噪声奇偶函数下界的推导中，具体如何利用样本数上限 2^{b n} 与内存上限 a_b n^2/δ^2 推导出恢复概率 ≤ 2^{-Ω_b(n)} 的？",
+      "relevance": "在标注预算受限的实验中，可尝试基于本文给出的样本上限与内存需求关系，设计不同的选样策略，以验证记忆约束对一次通道学习成功率的影响。",
+      "score": 5.0,
+      "sources": [
+        "https://arxiv.org/abs/2612.50783"
+      ],
+      "summary": "本文研究在每个标签以概率1‑δ被随机替换的噪声环境下，一次通道从 T 个独立均匀输入中学习的样本‑内存权衡。对 F_q^m 上度至多 d 的多项式目标，作者在 q,d≥2、δ≥δ₀>0、T≥C n/δ²、log T=o(n) 条件下证明恢复或任意固定期望清洁准确率的预测均需 Θ(n+(m‑log_q T)_+^{d+1}) 位内存；当 δ 任意且 C n/δ²≤T≤q^{(1‑ε)m} 时，成本为 Θ_ε(m n/δ²)。此外，作者解决噪声奇偶函数猜想，展示使用至多 2^{b n} 样本且内存 ≤ a_b n²/δ² 的学习者恢复概率至多 2^{-Ω_b(n)}，同样限制最佳访问分类器的期望优势。所有算法对每个目标均有效，并给出基于后验一致性的通用记忆下界。",
+      "tags": [
+        "一次通道学习",
+        "噪声标签",
+        "记忆-样本权衡",
+        "多项式学习",
+        "下界分析"
+      ],
+      "title": "Sample--Memory Tradeoffs for One-Pass Learning with Noisy Labels",
+      "titleZh": "一次通道学习的样本‑内存权衡（含噪声标签）",
+      "topic": "noise",
+      "updatedAt": "2026-12-31T16:02:28Z"
+    }
+  ],
+  "searchWindow": "arXiv 检索范围为 2026-12-26 至 2027-01-01，按论文编号合并版本。",
+  "selection": {
+    "candidates": 96,
+    "limit": 18,
+    "windowDays": 7
+  },
+  "summary": "本期收录 4 篇，建议先读《伪标签可靠性非监督价值：DiPat 多源一致性与决策边界效应》。作者发现，多源一致性过滤器把一致视为可靠，但在难处理的共识节点上失效。DiPat 在 PubMed、Cora、CiteSeer 上比仅监督提升 2.44–3.39pp；移除 20% 共识节点未超越。去除“自信错误”共识节点的 oracle 过滤可额外提升 1.10–2.91pp。重新标注错误共识节点降低准确率，混合标签在部分数据集上可逆转趋势。损失分解表明该现象等价于零间距 log‑cosh 目标，且最佳 margin 与节点群体相关。标签无关的探测过滤和软加权未显著优于随机基线，说明监督价值更取决于节点相对决策边界的位置，而非伪标签是否正确。 作者如何定义并实现“自信错误”共识节点的 oracle 过滤？其判定标准和实现细节有哪些？"
+}
